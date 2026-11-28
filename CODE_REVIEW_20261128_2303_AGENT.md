@@ -1,0 +1,2564 @@
+# Code Review Report: lega-attention
+**Date:** 2026-11-28 23:03
+**Reviewer:** Automated Code Review Agent
+
+## Summary
+- **Total Issues:** 1272
+  - Errors: 0
+  - Warnings: 2
+  - Info: 1270
+- **Auto-fixes Applied:** 0
+
+## Bug Risk Issues (59)
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/reports.py:44** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/lega/model.py:1140** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/lega/model.py:1152** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/lega/train.py:1659** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:713** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:467** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:545** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:621** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:692** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:1270** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:1303** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:1493** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:1504** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:1509** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:1621** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_budget_sensitivity.py:234** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_budget_sensitivity.py:278** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:561** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design.py:975** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design.py:981** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_doc_strata.py:189** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_doc_structure.py:284** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_doc_structure.py:289** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_doc_structure.py:294** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_early_stop.py:345** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_early_stop.py:357** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_early_stop.py:382** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_length_effect.py:305** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_length_effect.py:380** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_length_effect.py:414** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_length_effect.py:443** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_length_effect.py:505** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_length_effect.py:880** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_model.py:376** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_model.py:396** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nan_checklist.py:743** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ngram.py:374** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ngram.py:404** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_audit.py:411** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_audit.py:854** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_baselines.py:267** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_baselines.py:1205** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_baselines.py:1308** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_baselines.py:1359** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_baselines.py:1421** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py:100** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py:1269** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py:1289** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_ruler.py:98** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_ruler.py:826** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_sampling.py:374** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_sampling.py:726** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_sampling.py:827** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sample_efficiency.py:209** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:218** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:251** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:253** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🟡 **/root/userdata/workspace/lega-attention/lega/datacheck/text.py:208** — while True loop without visible break/return/raise
+  - Suggestion: Ensure there's a termination condition
+- 🟡 **/root/userdata/workspace/lega-attention/lega/datacheck/text.py:334** — while True loop without visible break/return/raise
+  - Suggestion: Ensure there's a termination condition
+
+## Methodology Issues (222)
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ablate.py:1103** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ablate.py:1208** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/lega/artifacts.py:486** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/lega/attention.py:0** — Metrics reported without statistical significance testing
+  - Suggestion: Consider adding confidence intervals, p-values, or bootstrap tests
+- 🔵 **/root/userdata/workspace/lega-attention/lega/design/planning.py:1417** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/lega/design/planning.py:2491** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/lega/heterogeneity.py:473** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/lega/lengthcalib.py:577** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/lega/lengtheffect.py:0** — Metrics reported without statistical significance testing
+  - Suggestion: Consider adding confidence intervals, p-values, or bootstrap tests
+- 🔵 **/root/userdata/workspace/lega-attention/lega/lengthppl.py:847** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/lega/model.py:0** — Metrics reported without statistical significance testing
+  - Suggestion: Consider adding confidence intervals, p-values, or bootstrap tests
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/comparisons.py:1093** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/lega/probe.py:0** — Metrics reported without statistical significance testing
+  - Suggestion: Consider adding confidence intervals, p-values, or bootstrap tests
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ranking.py:340** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ranking.py:435** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ranking.py:557** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:301** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:316** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:333** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:376** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:399** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:415** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:564** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:569** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:938** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_analysis.py:42** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_analysis.py:79** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_analysis.py:97** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_analysis.py:280** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_analysis.py:292** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_analysis.py:304** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_analysis.py:351** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_analysis.py:413** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_analysis.py:554** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_analysis.py:723** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_artifacts.py:64** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_artifacts.py:100** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_artifacts.py:140** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_artifacts.py:160** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_artifacts.py:190** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_artifacts.py:225** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_artifacts.py:252** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_artifacts.py:279** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_artifacts.py:302** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_artifacts.py:345** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_artifacts.py:438** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_artifacts.py:470** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_artifacts.py:504** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_artifacts.py:530** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_artifacts.py:557** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_artifacts.py:611** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_attention.py:0** — Metrics reported without statistical significance testing
+  - Suggestion: Consider adding confidence intervals, p-values, or bootstrap tests
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_attention.py:45** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_attention.py:155** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_attention.py:170** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_attention.py:227** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_attention.py:230** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_attention.py:288** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_attention.py:307** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_attention.py:324** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_attention.py:357** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_attention.py:378** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_attention.py:392** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_attention.py:418** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_attention.py:441** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_attention.py:482** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_attention.py:510** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_attention.py:544** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_attention.py:642** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_attention.py:644** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_attention.py:694** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_attention.py:704** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_attention.py:784** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:0** — Metrics reported without statistical significance testing
+  - Suggestion: Consider adding confidence intervals, p-values, or bootstrap tests
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:54** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:691** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:979** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:983** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:1241** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:1247** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:1296** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:58** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:854** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:860** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:908** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design.py:112** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design.py:1424** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design.py:1509** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design.py:1513** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design.py:1516** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design_pilot.py:176** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design_pilot.py:195** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_dose_response.py:330** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_early_stop.py:667** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_evaluate.py:33** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_evaluate.py:97** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_evaluate.py:344** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_evaluate.py:467** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_evaluate.py:591** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_evaluate.py:668** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_evaluate.py:735** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_evaluate.py:821** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_experiment.py:0** — Metrics reported without statistical significance testing
+  - Suggestion: Consider adding confidence intervals, p-values, or bootstrap tests
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_experiment.py:692** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_experiment.py:709** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_experiment.py:1031** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_heterogeneity.py:104** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_heterogeneity.py:107** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_latency.py:54** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_latency.py:76** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_latency.py:114** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_latency.py:163** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_latency.py:192** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_length_effect.py:787** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_length_effect.py:806** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_length_effect.py:814** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_length_effect.py:829** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_lengthcalib.py:90** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_lengthcalib.py:111** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_lengthcalib.py:122** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_model.py:21** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_model.py:163** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_model.py:213** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_model.py:268** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_model.py:409** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_model.py:432** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_model.py:565** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_model.py:592** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_model.py:613** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_model.py:650** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_model.py:680** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_model.py:717** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_model.py:804** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_multiverse.py:95** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nan_checklist.py:0** — Metrics reported without statistical significance testing
+  - Suggestion: Consider adding confidence intervals, p-values, or bootstrap tests
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nan_checklist.py:17** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nested.py:63** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nested.py:94** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nested.py:243** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nested.py:260** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nested.py:337** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ngram.py:36** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_output_ablation.py:14** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_audit.py:464** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_audit.py:472** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_audit.py:846** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_datacheck.py:454** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_datacheck.py:489** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_ruler.py:1269** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_ruler.py:1280** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_sampling.py:527** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_sampling.py:537** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_train.py:346** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_plots.py:0** — Metrics reported without statistical significance testing
+  - Suggestion: Consider adding confidence intervals, p-values, or bootstrap tests
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:0** — Metrics reported without statistical significance testing
+  - Suggestion: Consider adding confidence intervals, p-values, or bootstrap tests
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:37** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:89** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:105** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:108** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:120** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:134** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:138** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:178** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:187** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:215** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:220** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:245** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:247** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:395** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:401** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:435** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:439** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:461** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:534** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:535** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:557** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ranking.py:105** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ranking.py:106** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ranking.py:125** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ranking.py:143** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ranking.py:164** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ranking.py:173** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_reparameterization.py:38** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_reparameterization.py:112** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_repro.py:429** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_repro.py:547** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_repro.py:1094** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_repro.py:1481** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:271** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:317** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:388** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:446** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:632** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:772** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sanity.py:20** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sanity.py:90** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sanity.py:94** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sanity.py:95** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sanity.py:122** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sanity.py:204** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sanity.py:239** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sanity.py:262** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sanity.py:306** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sanity.py:329** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sanity.py:363** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sanity.py:411** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sanity.py:428** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sanity.py:445** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sanity.py:452** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sanity.py:475** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sanity.py:491** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sanity.py:504** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sanity.py:540** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sanity.py:574** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_tuning.py:305** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_tuning.py:307** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_tuning.py:326** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_tuning.py:336** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_tuning.py:345** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_tuning.py:385** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:893** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:894** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+
+## Performance Issues (2)
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/comparisons.py:312** — String concatenation in loop (O(n²) complexity)
+  - Suggestion: Use list.append() and ''.join() instead
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/report/sections.py:1855** — String concatenation in loop (O(n²) complexity)
+  - Suggestion: Use list.append() and ''.join() instead
+
+## Quality Issues (4)
+- 🔵 **/root/userdata/workspace/lega-attention/lega/data.py:0** — Multiple potentially unused imports: doc_aligned_windows, grid_window_starts, structure_document_stats, token_boundary_positions, window_boundary_stats
+  - Suggestion: Review and remove unused imports
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/_shared.py:0** — Multiple potentially unused imports: json, math, os, strict_int, time...
+  - Suggestion: Review and remove unused imports
+- 🔵 **/root/userdata/workspace/lega-attention/lega/design/_shared.py:0** — Multiple potentially unused imports: Real, annotations, argparse, hashlib, json...
+  - Suggestion: Review and remove unused imports
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/_shared.py:0** — Multiple potentially unused imports: ABLATION_LESION_BY_ID, ABLATION_LESION_ORDER, ALLOWED_MULTI_FACTOR_PAIRS, ALLOW_ENV, ALT_CONC_STATS...
+  - Suggestion: Review and remove unused imports
+
+## Style Issues (985)
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ablate.py:377** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ablate.py:962** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ablate.py:1324** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ablate.py:1324** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ablate.py:1334** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ablate.py:1334** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ablate.py:1336** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ablate.py:1338** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ablate.py:1373** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ablate.py:1548** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/analysis.py:443** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/analysis.py:446** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/analysis.py:462** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/analysis.py:462** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/analysis.py:558** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/analysis.py:559** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/analysis.py:618** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/analysis.py:632** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/analysis.py:632** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/analysis.py:649** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/analysis.py:650** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/analysis.py:684** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/analysis.py:685** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/analysis.py:689** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/analysis.py:690** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/analysis.py:1345** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/analysis.py:1361** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/attention.py:515** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/attention.py:536** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/attention.py:559** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/attention.py:878** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/attention.py:922** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/attention.py:1413** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/attention.py:1540** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/attention.py:1637** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/attention.py:1654** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/attention.py:1984** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/badcase.py:258** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/badcase.py:946** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/bayes.py:109** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/bayes.py:134** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/bayes.py:135** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/bayes.py:209** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/bayes.py:461** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/budget_sensitivity.py:254** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/budget_sensitivity.py:260** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/budget_sensitivity.py:268** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/budget_sensitivity.py:272** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/budget_sensitivity.py:272** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/budget_sensitivity.py:290** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/budget_sensitivity.py:294** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/curves.py:134** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/curves.py:342** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/curves.py:437** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/curves.py:444** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/curves.py:564** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/data.py:1231** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/data.py:1422** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/reports.py:782** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/reports.py:783** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/reports.py:784** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/reports.py:904** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/reports.py:904** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/structure.py:454** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/structure.py:455** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/structure.py:456** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/structure.py:843** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/text.py:344** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/text.py:573** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/text.py:592** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/text.py:609** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/text.py:609** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/text.py:625** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/text.py:625** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/tokens.py:94** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/tokens.py:133** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/tokens.py:182** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/tokens.py:194** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/tokens.py:235** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/tokens.py:384** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/tokens.py:468** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/tokens.py:511** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/tokens.py:630** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/tokens.py:682** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/tokens.py:689** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/datacheck/tokens.py:716** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/design/budget.py:129** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/design/calibration.py:327** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/design/calibration.py:379** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/design/conformance.py:818** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/design/power.py:171** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/design/power.py:232** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/design/power.py:233** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/design/power.py:706** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/design/preparation.py:172** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/discovery.py:152** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/discovery.py:176** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/dose_response.py:461** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/dose_response.py:465** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/equivalence.py:370** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/equivalence.py:425** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/equivalence.py:450** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/equivalence.py:467** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/equivalence.py:596** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/equivalence.py:603** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/equivalence.py:606** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/equivalence.py:677** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/evaluate.py:466** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/evaluate.py:895** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/experiment.py:494** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/experiment.py:713** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/experiment.py:763** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/factorial.py:160** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/heterogeneity.py:92** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/heterogeneity.py:289** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/heterogeneity.py:549** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/heterogeneity.py:555** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/latency.py:91** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ledger.py:129** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/length_null.py:73** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/lengtheffect.py:311** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/lengtheffect.py:359** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/lengtheffect.py:389** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/lengthppl.py:337** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/missingness.py:469** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/missingness.py:485** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/missingness.py:520** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/model.py:56** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/model.py:553** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/model.py:717** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/model.py:975** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/model.py:981** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/multiverse.py:250** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/multiverse.py:251** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/multiverse.py:265** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/multiverse.py:277** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/multiverse.py:277** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/multiverse.py:302** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/multiverse.py:313** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/multiverse.py:327** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/multiverse.py:346** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/nested.py:483** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/nested.py:485** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/nested.py:509** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/nested.py:509** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/nested.py:514** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/nested.py:514** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/nested.py:519** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/nested.py:519** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/nested.py:524** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/nested.py:524** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/nested.py:563** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/nested.py:568** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/nested.py:688** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/nested.py:688** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/nested.py:693** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/nested.py:693** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/nested.py:698** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/nested.py:698** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/nested.py:703** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/nested.py:703** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ngram.py:71** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ngram.py:73** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ngram.py:149** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ngram.py:149** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ngram.py:167** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ngram.py:198** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ngram.py:423** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ngram.py:590** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ngram.py:617** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/output_ablation.py:153** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/common.py:559** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/common.py:564** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/common.py:832** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/common.py:1274** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/common.py:2329** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/common.py:2341** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/baselines.py:359** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/comparisons.py:332** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/comparisons.py:364** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/comparisons.py:632** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/comparisons.py:1802** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/comparisons.py:1802** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/curves.py:104** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/factorial.py:73** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/factorial.py:94** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/factorial.py:1165** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/quality.py:88** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/quality.py:195** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/quality.py:206** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/quality.py:372** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/stats.py:1209** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/stats.py:1273** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/stats.py:1325** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/stats.py:1448** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/stats.py:1578** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/stats.py:1578** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/stats.py:1580** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/stats.py:1580** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/stats.py:1582** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/stats.py:1582** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/stats.py:1639** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/stats.py:1729** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/stats.py:1730** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/windows.py:41** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/windows.py:109** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/windows.py:156** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/windows.py:159** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/windows.py:203** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/windows.py:206** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/windows.py:312** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/windows.py:327** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/windows.py:363** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/windows.py:367** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/eval/windows.py:389** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/report/sections.py:1054** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/report/summary.py:866** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/report/summary.py:866** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/report/summary.py:883** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/report/summary.py:883** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/pipeline/report/summary.py:1098** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/plots.py:380** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/plots.py:804** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/plots.py:807** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/plots.py:808** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/plots.py:1182** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/plots.py:1194** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/positional.py:76** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/positional.py:194** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/positional.py:340** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/postrun.py:258** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/probe.py:169** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/probe.py:169** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/probe.py:199** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/probe.py:270** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/probe.py:286** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/probe.py:286** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/probe.py:316** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/probe.py:319** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/probe.py:338** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/probe.py:345** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/probe.py:351** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/probe.py:358** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/probe.py:373** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/probe.py:373** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/probe.py:442** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/probe.py:473** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/probe.py:513** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/probe.py:618** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/probe.py:618** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/probe.py:624** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/probe.py:625** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/probe.py:651** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/probe.py:753** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/probe.py:755** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ranking.py:177** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ranking.py:201** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ranking.py:324** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ranking.py:326** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/ranking.py:418** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/reparameterization.py:223** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/reparameterization.py:223** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/reparameterization.py:269** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/reparameterization.py:269** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/reparameterization.py:292** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/reparameterization.py:293** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/reparameterization.py:388** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/reparameterization.py:389** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/replication.py:148** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/replication.py:148** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/replication.py:214** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/replication.py:240** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/replication.py:242** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/replication.py:245** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/replication.py:246** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/replication.py:285** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/repro.py:372** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/repro.py:381** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/sample_efficiency.py:178** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/sample_efficiency.py:206** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/sanity.py:208** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/sanity.py:336** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/sanity.py:606** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/sanity.py:613** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/sanity.py:620** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/sanity.py:624** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/sanity.py:624** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/sanity.py:627** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/train.py:236** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/train.py:293** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/train.py:623** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/train.py:737** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/train.py:773** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/train.py:843** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/train.py:843** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/train.py:1016** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/train.py:1914** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/train.py:1948** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/train.py:1948** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/train.py:2062** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/tuning.py:325** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/tuning.py:446** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/tuning.py:851** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/tuning.py:863** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/tuning.py:897** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:845** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:845** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:848** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:848** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:915** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:918** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:939** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1125** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1255** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1260** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1263** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1283** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1316** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1317** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1320** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1331** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1335** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1387** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1398** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1456** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1563** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1670** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1717** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1717** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1719** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1719** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1720** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1720** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1753** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1753** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1755** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1756** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1791** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1792** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1888** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1888** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1895** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1918** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1951** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:1984** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/lega/utils.py:2079** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/scripts/check_requirements_lock.py:171** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/scripts/check_requirements_lock.py:173** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/scripts/make_dummy_data.py:115** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/scripts/prepare_data.py:123** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/scripts/prepare_data.py:673** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:244** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:246** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:248** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:444** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:445** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:446** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:507** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:647** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:651** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:674** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:680** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:759** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:769** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:804** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:946** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:1109** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:1117** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:1118** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:1139** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:1140** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:1147** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:1226** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:1227** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py:1257** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_analysis.py:57** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_analysis.py:203** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_analysis.py:248** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_analysis.py:479** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_analysis.py:479** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_analysis.py:483** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_analysis.py:489** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_analysis.py:490** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_analysis.py:547** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_analysis.py:553** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_artifacts.py:119** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_artifacts.py:200** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_artifacts.py:382** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_artifacts.py:384** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_artifacts.py:416** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_artifacts.py:451** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_attention.py:596** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_attention.py:599** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_attention.py:604** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_attention.py:732** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:239** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:324** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:325** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:331** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:347** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:348** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:349** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:350** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:446** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:526** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:527** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:528** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:618** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:626** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:645** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:647** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:649** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:654** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:689** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:697** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:863** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:937** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:952** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:953** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:958** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:965** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:966** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:1084** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:1085** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:1115** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:1116** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:1171** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:1187** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:1214** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:1286** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:1334** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:1381** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:1381** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:1396** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:1416** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:1418** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:1427** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:1429** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:1430** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:1432** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:1640** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_badcase.py:1736** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_bayes.py:102** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_bayes.py:103** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_bayes.py:172** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_bayes.py:173** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_bayes.py:188** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_bayes.py:189** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_bayes.py:204** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_budget_sensitivity.py:72** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_budget_sensitivity.py:73** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_budget_sensitivity.py:91** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_budget_sensitivity.py:136** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_budget_sensitivity.py:280** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_capacity.py:26** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_capacity.py:36** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_controlled_dimension.py:195** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_curves.py:210** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_curves.py:215** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_curves.py:371** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_curves.py:428** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_curves.py:451** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_curves.py:451** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_curves.py:473** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_curves.py:705** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_curves.py:728** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_curves.py:962** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:539** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:725** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:776** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:776** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:872** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:873** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:890** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:916** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:941** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:944** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:951** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:980** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:1019** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:1021** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:1034** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:1113** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:1242** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:1297** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:1371** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:1381** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:1435** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py:1468** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_exact_ngram.py:24** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_exact_ngram.py:33** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_exact_ngram.py:34** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_exact_ngram.py:40** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_exact_ngram.py:70** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_exact_ngram.py:71** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:75** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:96** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:139** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:202** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:216** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:488** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:502** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:503** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:504** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:535** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:537** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:538** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:539** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:553** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:554** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:555** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:564** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:565** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:587** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:588** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:611** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:612** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:631** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:632** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:648** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:652** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:670** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:673** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:692** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:717** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:718** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:732** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:733** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:749** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:845** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:861** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:872** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:873** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:897** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:909** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:948** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:957** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:957** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:961** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:1052** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:1056** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:1065** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:1067** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:1092** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:1095** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:1187** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:1198** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:1199** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:1209** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:1237** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:1278** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:1291** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:1291** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:1345** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:1430** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:1474** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py:1476** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_datacheck_provenance.py:233** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design.py:719** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design.py:802** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design.py:830** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design.py:1087** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design.py:1428** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design.py:1432** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design.py:1433** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design.py:1436** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design.py:1443** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design.py:1454** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design.py:1459** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design.py:1461** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design.py:1493** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design.py:1497** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design.py:1499** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design.py:1622** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design.py:1935** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design.py:1959** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_design_pilot.py:123** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_determinism.py:42** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_determinism.py:123** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_determinism.py:144** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_determinism.py:149** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_determinism.py:152** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_determinism.py:167** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_determinism.py:168** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_discovery.py:98** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_discovery.py:99** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_discovery.py:110** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_doc_strata.py:69** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_doc_strata.py:93** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_doc_strata.py:94** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_doc_strata.py:135** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_doc_strata.py:140** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_doc_structure.py:80** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_docker_repro.py:206** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_docker_repro.py:208** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_dose_response.py:86** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_dose_response.py:102** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_dose_response.py:118** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_dose_response.py:138** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_dose_response.py:243** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_dose_response.py:255** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_dose_response.py:263** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_dose_response.py:277** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_early_stop.py:35** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_early_stop.py:38** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_early_stop.py:41** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_early_stop.py:52** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_early_stop.py:55** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_early_stop.py:58** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_early_stop.py:62** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_early_stop.py:65** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_early_stop.py:69** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_early_stop.py:72** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_early_stop.py:75** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_early_stop.py:79** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_early_stop.py:94** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_early_stop.py:146** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_early_stop.py:181** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_early_stop.py:182** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_early_stop.py:347** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_early_stop.py:355** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_early_stop.py:367** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_early_stop.py:398** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_early_stop.py:532** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_early_stop.py:534** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_equivalence.py:56** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_equivalence.py:60** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_equivalence.py:104** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_equivalence.py:122** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_equivalence.py:509** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_equivalence.py:628** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_equivalence.py:636** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_equivalence.py:640** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_equivalence.py:640** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_equivalence.py:643** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_equivalence.py:643** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_equivalence.py:644** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_equivalence.py:647** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_equivalence.py:655** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_evaluate.py:639** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_evaluate.py:714** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_evaluate.py:724** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_experiment.py:360** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_heterogeneity.py:69** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_heterogeneity.py:190** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_heterogeneity.py:193** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_hypotheses.py:145** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_hypotheses.py:330** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_hypotheses.py:487** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_hypotheses.py:487** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_hypotheses.py:512** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_hypotheses.py:518** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_hypotheses.py:522** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_hypotheses.py:577** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_latency.py:34** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_latency.py:154** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_latency.py:182** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_latency.py:186** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ledger_integrity.py:47** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ledger_integrity.py:93** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ledger_integrity.py:212** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_length_effect.py:230** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_length_effect.py:231** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_length_effect.py:445** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_length_effect.py:787** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_length_effect.py:806** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_length_effect.py:807** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_length_effect.py:837** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_lengthcalib.py:93** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_lengthcalib.py:94** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_lengthcalib.py:149** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_lengthcalib.py:213** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_lengthppl.py:85** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_lengthppl.py:134** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_lengthppl.py:165** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_lengthppl.py:176** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_lengthppl.py:186** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_lengthppl.py:190** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_lengthppl.py:261** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_missingness.py:39** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_missingness.py:39** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_missingness.py:73** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_missingness.py:104** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_missingness.py:125** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_missingness.py:250** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_missingness.py:252** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_missingness.py:253** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_missingness.py:254** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_missingness.py:255** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_missingness.py:256** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_missingness.py:257** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_missingness.py:306** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_missingness.py:308** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_missingness.py:326** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_missingness.py:327** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_model.py:516** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_model.py:625** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_model.py:744** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_model.py:746** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_model.py:847** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_model.py:847** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_model.py:861** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_multiverse.py:80** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_multiverse.py:82** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_multiverse.py:100** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_multiverse.py:124** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_multiverse.py:125** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_multiverse.py:131** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_multiverse.py:131** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_multiverse.py:203** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nan_checklist.py:89** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nan_checklist.py:201** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nan_checklist.py:287** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nan_checklist.py:381** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nan_checklist.py:385** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nan_checklist.py:617** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nan_checklist.py:812** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nested.py:66** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nested.py:67** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nested.py:68** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nested.py:80** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nested.py:82** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nested.py:110** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nested.py:111** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nested.py:173** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nested.py:174** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nested.py:177** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nested.py:181** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nested.py:222** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nested.py:267** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nested.py:268** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_nested.py:380** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ngram.py:378** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_audit.py:460** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_audit.py:468** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_audit.py:814** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_audit.py:851** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_baselines.py:361** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_baselines.py:377** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_baselines.py:1361** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_baselines.py:1362** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_datacheck.py:109** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_datacheck.py:114** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_datacheck.py:412** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_datacheck.py:415** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_factorial.py:119** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_factorial.py:476** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_factorial.py:587** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_factorial.py:1114** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py:108** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py:109** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py:111** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py:767** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py:1039** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py:1264** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py:1387** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py:1418** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py:1526** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py:1529** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py:1581** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py:1610** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py:1611** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py:1708** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py:1710** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py:1793** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py:1794** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py:1795** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py:1981** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py:1982** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py:1982** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py:2051** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py:2052** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py:2061** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_ruler.py:212** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_ruler.py:216** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_ruler.py:332** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_ruler.py:335** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_sampling.py:42** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_sampling.py:76** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_sampling.py:78** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_sampling.py:81** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_sampling.py:85** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_sampling.py:179** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_sampling.py:193** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_sampling.py:211** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_sampling.py:253** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_sampling.py:254** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_sampling.py:375** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_sampling.py:380** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_sampling.py:381** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_sampling.py:382** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_sampling.py:538** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_sampling.py:539** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_sampling.py:572** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_train.py:65** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_train.py:69** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_train.py:261** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_pipeline_train.py:364** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_plots.py:115** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_plots.py:220** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_plots.py:468** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_plots.py:699** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_plots.py:700** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_plots.py:782** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:76** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:76** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:92** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:181** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:199** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:200** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:209** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:218** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:241** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:397** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:399** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:450** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:465** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:465** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:469** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_probe.py:528** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ranking.py:33** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ranking.py:58** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ranking.py:113** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ranking.py:145** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ranking.py:145** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ranking.py:147** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_reparameterization.py:170** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_reparameterization.py:173** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_replication.py:87** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_replication.py:123** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_repo_hygiene.py:69** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_repro.py:90** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_repro.py:132** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_repro.py:496** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_repro.py:506** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_repro.py:532** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_repro.py:902** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_repro.py:931** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_repro.py:1007** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_repro.py:1055** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_repro.py:1600** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_repro.py:1700** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_repro.py:1794** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_repro.py:1811** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_repro.py:1979** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:196** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:198** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:201** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:219** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:230** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:233** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:236** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:239** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:244** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:245** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:247** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:247** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:248** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:248** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:251** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:251** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:255** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:258** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:258** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:258** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:349** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:611** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:618** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:831** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:837** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:838** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:839** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_ruler.py:840** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_run_tests.py:31** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sample_efficiency.py:71** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sample_efficiency.py:71** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sample_efficiency.py:72** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sample_efficiency.py:94** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sample_efficiency.py:109** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sample_efficiency.py:125** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sample_efficiency.py:134** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sanity.py:251** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_sanity.py:251** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_tuning.py:110** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_tuning.py:212** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_tuning.py:329** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_tuning.py:330** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_tuning.py:486** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_tuning.py:499** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_tuning.py:509** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_tuning.py:539** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_tuning.py:544** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_tuning.py:551** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_tuning.py:552** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_tuning.py:560** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_tuning.py:561** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_tuning.py:562** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_tuning.py:606** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_tuning.py:607** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_tuning.py:617** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_tuning.py:643** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_tuning.py:710** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_uncertainty.py:60** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_uncertainty.py:60** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_uncertainty.py:63** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_uncertainty.py:63** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_uncertainty.py:64** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_uncertainty.py:121** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_uncertainty.py:124** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_uncertainty.py:153** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_uncertainty.py:159** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_uncertainty.py:160** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_uncertainty.py:211** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_uncertainty.py:328** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_uncertainty.py:334** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_uncertainty.py:351** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_uncertainty.py:352** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:48** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:49** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:263** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:264** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:270** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:346** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:348** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:403** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:404** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:581** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:582** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:635** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:636** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:642** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:654** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:666** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:666** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:669** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:672** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:675** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:690** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:692** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:692** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:693** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:695** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:716** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:719** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:724** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:732** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:779** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:803** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:815** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:818** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:819** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:822** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:824** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:833** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:833** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:853** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:862** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:985** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:987** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:1024** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:1026** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:1040** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:1040** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:1040** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:1041** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:1042** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:1042** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:1055** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:1062** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:1088** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:1100** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:1103** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:1160** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:1160** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:1173** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:1175** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:1181** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:1182** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:1212** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:1213** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:1242** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:1248** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:1249** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:1250** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/lega-attention/tests/test_utils.py:1252** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
