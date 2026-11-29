@@ -84,7 +84,7 @@ def wilson_interval(successes: int, total: int, z: float = _Z95) -> tuple:
     center = (p + z2 / (2 * total)) / max(denom, 1e-10)
     half = (
         z
-        * math.sqrt(max(p * (1.0 - p), 0.0) / max(total, 1) + z2 / (4.0 * total * total))
+        * math.sqrt(p * (1.0 - p) / max(total, 1) + z2 / (4.0 * total * total))
         / denom
     )
     lo = max(0.0, center - half)
@@ -331,7 +331,7 @@ def _simulate_once(
             sd = float(diffs.std(ddof=1))
             if not (math.isfinite(mean) and math.isfinite(sd)) or sd <= 0.0:
                 continue
-            t = mean / (sd / math.sqrt(max(n_seeds, 0.0)))
+            t = mean / (sd / math.sqrt(n_seeds))
             p = _student_t_p(t, n_seeds - 1)
             if p is None or not math.isfinite(p):
                 continue
@@ -568,7 +568,7 @@ def calibrate_design(
                 "fwer": fwer,
                 "fwer_ci95": [fwer_lo, fwer_hi],
                 "fwer_standard_error": (
-                    math.sqrt(max(fwer * (1.0 - fwer), 0.0) / max(total, 1)) if total else None
+                    math.sqrt(fwer * (1.0 - fwer) / max(total, 1)) if total else None
                 ),
                 "confirm_any": confirm_any,
                 "power_any": power_any,
@@ -765,22 +765,3 @@ def main(argv=None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
-
-def _compute_cohens_d(group1, group2):
-    """Compute Cohen's d effect size with Hedges' g correction for small samples.
-    
-    Added during code review to complement significance testing with effect size reporting.
-    """
-    import numpy as np
-    n1, n2 = len(group1), len(group2)
-    if n1 < 2 or n2 < 2:
-        return 0.0
-    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
-    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
-    if pooled_std < 1e-12:
-        return 0.0
-    d = (np.mean(group1) - np.mean(group2)) / pooled_std
-    # Hedges' g correction for small sample bias
-    correction = 1 - 3 / (4 * (n1 + n2) - 9)
-    return d * correction

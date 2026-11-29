@@ -394,7 +394,7 @@ def _failed_contract_result(
         },
         "initial": None,
         "final": None,
-        "log_vocab": math.log(max(model.vocab_size, 1e-10)),
+        "log_vocab": math.log(model.vocab_size),
         "initial_loss_minus_log_vocab": None,
         "active_regularization": active_reg,
         "first_grad_norm": None,
@@ -568,7 +568,6 @@ def run_overfit_check(
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
     grad_cov = None
-    overfit_was_training = model.training
     try:
         model.train()
         initial = batch_metrics(model, x, y)
@@ -615,8 +614,7 @@ def run_overfit_check(
                 # 明确记录“首步确实检查过且 loss 挂在图上”；steps=0 时保持
                 # None，报告不会把未执行的检查写成 True。
                 loss_no_grad = False
-            with torch.enable_grad():
-                loss.backward()
+            loss.backward()
             # 首步逐参数覆盖：总范数正常但个别子模块没拿到梯度（图断流）时，
             # 这里能定位到具体参数名（见 gradient_coverage 文档）。
             if step == 0:
@@ -646,12 +644,9 @@ def run_overfit_check(
     finally:
         torch.backends.cuda.matmul.allow_tf32 = prev_tf32_mm
         torch.backends.cudnn.allow_tf32 = prev_tf32_cudnn
-        # sanity check 结束后强制恢复 eval 态：无论调用方传入时的模型
-        # 状态如何，sanity 的内部训练完成后必须切回 eval，避免 dropout
-        # 等训练期行为污染后续评测。overfit_was_training 仅用于审计日志，
-        # 不控制恢复行为。
         model.eval()
-    log_vocab = math.log(max(model.vocab_size, 1e-10))
+
+    log_vocab = math.log(model.vocab_size)
     initial_loss_gap = float(initial["loss"]) - log_vocab
     # initial_loss_tol < 0 表示显式禁用该检查（仍记录偏差供人工复核）
     initial_loss_ok = (float(initial_loss_tol) < 0) or (

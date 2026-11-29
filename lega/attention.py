@@ -606,49 +606,48 @@ def probe_gate_factors(
                 variant=variant,
                 use_sdpa_standard=False,
             )
+            m.eval()
+            gen = torch.Generator().manual_seed(int(seed) + 1)
+            x = torch.randn(1, int(n_pos), int(d_model), generator=gen)
             with torch.no_grad():
-                m.eval()
-                gen = torch.Generator().manual_seed(int(seed) + 1)
-                x = torch.randn(1, int(n_pos), int(d_model), generator=gen)
-                with torch.no_grad():
-                    _, _, base = m(x, need_stats=True)
-                    if base is None or base.get("logit") is None:
-                        # 无输出门（standard/null/null_zero）：没有门控 logit 可扰动。
-                        return {
-                            "variant": variant,
-                            "gated": False,
-                            "params": [],
-                            "effective": [],
-                            "bias_effective": None,
-                            "null_component": None,
-                            "use_raw_conc": False,
-                            "conc_mode": None,
-                        }
-                    base_logit = base["logit"].clone()
-                    params = sorted(
-                        name
-                        for _factor, name in _GATE_FACTOR_PROBE_PARAMS
-                        if hasattr(m, name)
-                    )
-                    bias_present = hasattr(m, "gate_d")
-                    bias_effective = None
-                    if bias_present:
-                        before = base_logit
-                        m.gate_d.add_(0.7)
-                        _, _, s = m(x, need_stats=True)
-                        bias_effective = not torch.allclose(before, s["logit"])
-                        m.gate_d.sub_(0.7)
-                    effective = []
-                    for factor, name in _GATE_FACTOR_PROBE_PARAMS:
-                        if not hasattr(m, name):
-                            continue
-                        before = base_logit
-                        param = getattr(m, name)
-                        param.add_(0.7)
-                        _, _, s = m(x, need_stats=True)
-                        if not torch.allclose(before, s["logit"]):
-                            effective.append(factor)
-                        param.sub_(0.7)
+                _, _, base = m(x, need_stats=True)
+                if base is None or base.get("logit") is None:
+                    # 无输出门（standard/null/null_zero）：没有门控 logit 可扰动。
+                    return {
+                        "variant": variant,
+                        "gated": False,
+                        "params": [],
+                        "effective": [],
+                        "bias_effective": None,
+                        "null_component": None,
+                        "use_raw_conc": False,
+                        "conc_mode": None,
+                    }
+                base_logit = base["logit"].clone()
+                params = sorted(
+                    name
+                    for _factor, name in _GATE_FACTOR_PROBE_PARAMS
+                    if hasattr(m, name)
+                )
+                bias_present = hasattr(m, "gate_d")
+                bias_effective = None
+                if bias_present:
+                    before = base_logit
+                    m.gate_d.add_(0.7)
+                    _, _, s = m(x, need_stats=True)
+                    bias_effective = not torch.allclose(before, s["logit"])
+                    m.gate_d.sub_(0.7)
+                effective = []
+                for factor, name in _GATE_FACTOR_PROBE_PARAMS:
+                    if not hasattr(m, name):
+                        continue
+                    before = base_logit
+                    param = getattr(m, name)
+                    param.add_(0.7)
+                    _, _, s = m(x, need_stats=True)
+                    if not torch.allclose(before, s["logit"]):
+                        effective.append(factor)
+                    param.sub_(0.7)
     except Exception as e:  # pragma: no cover - 只在极端环境（无 CPU 张量）发生
         return {
             "variant": variant,
@@ -932,7 +931,7 @@ class CausalSelfAttention(nn.Module):
         self.variant = variant
         self.attn_dropout = attn_dropout
         self.use_sdpa = use_sdpa_standard
-        self.scale = 1.0 / math.sqrt(max(self.d_head, 0.0))
+        self.scale = 1.0 / math.sqrt(self.d_head)
 
         self.wq = nn.Linear(d_model, d_model, bias=False)
         self.wk = nn.Linear(d_model, d_model, bias=False)
@@ -1908,7 +1907,7 @@ class CausalSelfAttention(nn.Module):
                     ).float()
 
                 # 诊断统计（null 变体的 max_p/argmax/p_null 等）必须基于 dropout 之前的
-                # softmax 分布，否则会因 dropout 的 1 / max(1 - p, 1e-12) 重标定与置零而失真；
+                # softmax 分布，否则会因 dropout 的 1/(1-p) 重标定与置零而失真；
                 # dropout 只作用于实际输出路径，因此保留一份 dropout 前的引用。
                 # 无完整统计需求时不保留该引用。
                 p_pre = p if full_stats else None

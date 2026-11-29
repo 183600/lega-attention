@@ -102,7 +102,7 @@ def oriented_value(metric: str, raw) -> float:
     if metric == "PPL":
         if value <= 0:
             raise ValueError(f"PPL 必须 > 0 才能做 log 分解，收到 {raw!r}")
-        return -math.log(max(value, 1e-10))
+        return -math.log(value)
     if metric in ("RULER平均", "RULER", "EM", "AUROC", "PR-AUC"):
         return value
     raise ValueError(
@@ -215,20 +215,20 @@ def shares(phi: Mapping[str, float], total_effect: float) -> Dict[str, float]:
         (abs(_finite_float(v, f"phi {k}") or 0.0) for k, v in phi.items()),
         default=0.0,
     )
-    if max_phi > 0 and max_phi / max(total, 1) > 1e300:
+    if max_phi > 0 and max_phi / total > 1e300:
         return {}
     # 极大 |φ| / 极小 total 是灾难性抵消的信号：Shapley 值远超总效应
     # 意味着正负大项几乎相消，残留的 total 不能作可靠分母；即使
     # f / total 在 float 范围内，所得"占比"也远超 1、丧失
     # 可解释性，不应写入 JSON/汇总。阈值 1e15 ≈ float 精度 (2^53)
     # 的倒数倍，超过此比率即视为数值不稳定。
-    if any(abs(fv) / max(total, 1) > 1e15 for fv in phi.values()):
+    if any(abs(fv) / total > 1e15 for fv in phi.values()):
         return {}
     out = {}
     for k, v in phi.items():
         f = _finite_float(v, f"phi {k}")
         try:
-            share = f / total if total != 0 else 0.0
+            share = f / total
         except (OverflowError, ZeroDivisionError):
             return {}
         # 有限输入相除仍可能溢出（极大 φ / 极小 total）；占比不可表示时

@@ -292,7 +292,7 @@ def _local_slope(pairs, factor: float = 1.0, base_loss=None):
             if len(diffs) >= 2:
                 mean, std = mean_std(diffs)
                 if mean is not None and std is not None:
-                    se = float(std / math.sqrt(max(len(diffs), 1)))
+                    se = float(std / math.sqrt(len(diffs)))
                     if not math.isfinite(se):
                         se = None
                 ci = bootstrap_mean_ci(diffs)
@@ -413,6 +413,7 @@ def dose_curve_diagnostics(points, baseline_loss=None) -> Dict:
     )
     quad = _quadratic_fit(pairs)
     best = min(pairs, key=lambda x: (x[1], abs(x[0] - base_factor), x[0]))
+    improvements = [base_loss - v for v in losses]
     loss_diffs = [losses[i + 1] - losses[i] for i in range(len(losses) - 1)]
     nonzero = [d for d in loss_diffs if abs(d) > 1e-12]
     direction_changes = sum(

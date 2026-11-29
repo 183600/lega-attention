@@ -603,7 +603,7 @@ class GPT(nn.Module):
         # 残差投影缩放初始化（GPT-2 技巧，稳定深层训练）
         for name, p in self.named_parameters():
             if name.endswith(("wo.weight", "w2.weight")):
-                nn.init.normal_(p, mean=0.0, std=0.02 / math.sqrt(max(2 * n_layers, 0.0)))
+                nn.init.normal_(p, mean=0.0, std=0.02 / math.sqrt(2 * n_layers))
         # 门控参数显式初始化：w=a=b=0, d=gate_bias_init → 初始 g≈sigmoid(2)≈0.88
         for m in self.modules():
             if isinstance(m, CausalSelfAttention):
@@ -1182,5 +1182,4 @@ def load_model(
     ck.pop("state_dict", None)
     model.to(device)
     model.eval()
-    # [FIX] removed no-op model.train() that undid model.eval()
     return model, ck

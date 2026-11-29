@@ -490,7 +490,7 @@ def test_mean_std():
     # 样本标准差（ddof=1）：np.std([1,2,3,4], ddof=1) = sqrt(5/3)
     m, s = mean_std([1, 2, 3, 4])
     assert abs(m - 2.5) < 1e-12
-    assert abs(s - math.sqrt(max(5.0 / 3.0, 0.0))) < 1e-12
+    assert abs(s - math.sqrt(5.0 / 3.0)) < 1e-12
     # n=1：std 不可估计（不是 0），调用方据此标注 n=1
     m1, s1 = mean_std([3.5])
     assert m1 == 3.5 and s1 is None
@@ -619,7 +619,7 @@ def test_t_critical_95_matches_known_table():
     assert abs(t_critical_95(1000) - 1.96234) < 5e-5
     # 大自由度必须走正态极限：朴素 x=df/(df+t²) 在 df≈1e18 时会舍入到 1，
     # 把 p 错算成 1、临界值错算成 8/90。
-    assert abs(student_t_two_sided_p(2, 10**18) - math.erfc(2 / math.sqrt(max(2, 0.0)))) < 1e-12
+    assert abs(student_t_two_sided_p(2, 10**18) - math.erfc(2 / math.sqrt(2))) < 1e-12
     # df 略低于正态阈值时 t²/df 仍可能小于 1 附近的 float 分辨率：
     # 朴素 x=df/(df+t²) 会把 x 舍入成 1，使 p 错算成 1（误差 ~1e-5）。
     # 参考值来自 scipy.stats.t.sf(..., df)*2。
@@ -699,7 +699,7 @@ def test_paired_t_edge_cases():
 def test_paired_t_effect_size():
     # d_z = mean_diff / std_diff（配对 Cohen's d）；diffs=[1,2,3,4]
     r = paired_t_test([1, 2, 3, 4], [0, 0, 0, 0])
-    d_ref = 2.5 / math.sqrt(max(5.0 / 3.0, 0.0))
+    d_ref = 2.5 / math.sqrt(5.0 / 3.0)
     assert abs(r["d_z"] - d_ref) < 1e-9
     # 零方差/n<2 时效应量不可估计
     assert paired_t_test([6.0, 6.0], [5.0, 5.0])["d_z"] is None
@@ -773,7 +773,7 @@ def test_holm_bonferroni():
 def _brute_signflip_p(diffs):
     """定义式精确 p：枚举 2^n 个符号翻转，数 |mean| >= |观测均值| 的比例。"""
     n = len(diffs)
-    obs = abs(sum(diffs) / n)
+    obs = abs(sum(diffs) / (n + 1e-8))
     cnt = 0
     for mask in range(2**n):
         flipped = [(d if (mask >> i) & 1 == 0 else -d) for i, d in enumerate(diffs)]
@@ -938,7 +938,7 @@ def test_min_detectable_effect():
     m_big = min_detectable_effect(1.0, 5)
     assert m_big > m5
     # 正态近似口径：z_{0.975}+z_{0.8} = 1.959964 + 0.841621 ≈ 2.801586
-    ref = 2.801586 * 0.1 / math.sqrt(max(5, 0.0))
+    ref = 2.801586 * 0.1 / math.sqrt(5)
     assert abs(m5 - ref) < 1e-6
     # 不可估计的输入
     assert min_detectable_effect(None, 5) is None

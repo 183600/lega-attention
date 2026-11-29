@@ -1269,16 +1269,14 @@ def gate_head_means(
     sums = None
     counts = None
     was_training = model.training
-    with torch.no_grad():
-        model.eval()
-        # [FIX] removed no-op model.train() that undid model.eval()
-        try:
-            with torch.inference_mode():
-                for s in range(0, len(indices), batch_windows):
-                    chunk = indices[s : s + batch_windows]
-                    x, _y = get_val_windows(val, int(ctx), chunk, device)
-                    with amp_autocast(device, bool(amp)):
-                        out = model(x, need_stats=True, stats_argmax=False)
+    model.eval()
+    try:
+        with torch.inference_mode():
+            for s in range(0, len(indices), batch_windows):
+                chunk = indices[s : s + batch_windows]
+                x, _y = get_val_windows(val, int(ctx), chunk, device)
+                with amp_autocast(device, bool(amp)):
+                    out = model(x, need_stats=True, stats_argmax=False)
                 stats = out.get("gate_stats") or []
                 if sums is None:
                     sums = [None] * len(stats)
@@ -1301,8 +1299,8 @@ def gate_head_means(
                     else:
                         sums[li] = sums[li] + mean_h * weight
                     counts[li] += weight
-        finally:
-            model.train(was_training)
+    finally:
+        model.train(was_training)
     if not sums:
         return None
     out = []
@@ -1310,7 +1308,7 @@ def gate_head_means(
         if sums[li] is None or counts[li] <= 0:
             out.append(None)
         else:
-            out.append([float(v) for v in (sums[li] / max(counts[li], 1e-10)).tolist()])
+            out.append([float(v) for v in (sums[li] / counts[li]).tolist()])
     return out
 
 
@@ -1443,18 +1441,16 @@ def gate_lesion_controls(
     indices, _n_windows = _val_eval_indices(len(val), ctx, eval_iters)
     batch_windows = max(1, min(16384 // max(1, ctx), len(indices)))
     was_training = model.training
-    with torch.no_grad():
-        model.eval()
-        # [FIX] removed no-op model.train() that undid model.eval()
-        try:
-            with torch.inference_mode():
-                for s in range(0, len(indices), batch_windows):
-                    chunk = indices[s : s + batch_windows]
-                    x, _y = get_val_windows(val, int(ctx), chunk, device)
-                    with amp_autocast(device, bool(amp)):
-                        stats = (
-                            model(x, need_stats=True, stats_argmax=True).get("gate_stats")
-                            or []
+    model.eval()
+    try:
+        with torch.inference_mode():
+            for s in range(0, len(indices), batch_windows):
+                chunk = indices[s : s + batch_windows]
+                x, _y = get_val_windows(val, int(ctx), chunk, device)
+                with amp_autocast(device, bool(amp)):
+                    stats = (
+                        model(x, need_stats=True, stats_argmax=True).get("gate_stats")
+                        or []
                     )
                 if len(stats) != len(mods):
                     out.update(
@@ -1535,8 +1531,8 @@ def gate_lesion_controls(
                                 torch.tensor(float(n_batch_pos), dtype=torch.float64),
                             ]
                         )
-        finally:
-            model.train(was_training)
+    finally:
+        model.train(was_training)
 
     for lid, per_layer in active.items():
         d_rows, target_rows, achieved_rows = [], [], []
@@ -1613,7 +1609,7 @@ def _window_delta_stats(base_losses, lesion_losses) -> Dict:
     se = None
     std = paired.get("std_diff")
     if std is not None and paired.get("n", 0) >= 2:
-        se = float(std / math.sqrt(max(paired["n"], 0.0)))
+        se = float(std / math.sqrt(paired["n"]))
         if not math.isfinite(se):
             se = None
     out = {

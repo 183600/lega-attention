@@ -236,7 +236,7 @@ def replication_forecast(
 
     df = n - 1
     out["df"] = df
-    out["se_mean"] = sd / math.sqrt(max(n, 0.0)) if sd > 0.0 else 0.0
+    out["se_mean"] = sd / math.sqrt(n) if sd > 0.0 else 0.0
     out["zero_variance"] = bool(sd == 0.0)
 
     if sd == 0.0:

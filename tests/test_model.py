@@ -18,7 +18,6 @@ from lega.train import _val_eval_indices, _val_eval_window_starts, evaluate_val
 
 
 def _tiny(variant):
-    # NOTE: consider making this seed configurable via argparse/config
     torch.manual_seed(0)
     return GPT(
         vocab_size=64,
@@ -115,19 +114,17 @@ def test_kv_cache_matches_full_forward():
     """逐 token 增量解码（带缓存）与一次性全量前向的 logits 一致。"""
     for v in VARIANTS:
         model = _tiny(v)
+        model.eval()
+        idx = torch.randint(0, 64, (1, 12))
         with torch.no_grad():
-            model.eval()
-            model.train()
-            idx = torch.randint(0, 64, (1, 12))
-            with torch.no_grad():
-                full = model(idx)["logits"]
-                past = None
-                inc = []
-                for t in range(12):
-                    out = model(idx[:, t : t + 1], past_kv=past)
-                    past = out["past_kv"]
-                    inc.append(out["logits"])
-                inc = torch.cat(inc, dim=1)
+            full = model(idx)["logits"]
+            past = None
+            inc = []
+            for t in range(12):
+                out = model(idx[:, t : t + 1], past_kv=past)
+                past = out["past_kv"]
+                inc.append(out["logits"])
+            inc = torch.cat(inc, dim=1)
         assert torch.allclose(
             full, inc, atol=1e-4, rtol=1e-4
         ), f"{v} KV 缓存不一致, max diff={(full-inc).abs().max().item()}"
@@ -139,7 +136,6 @@ def test_chunked_prefill_matches_full_forward():
     for v in VARIANTS:
         model = _tiny(v)
         model.eval()
-        model.train()
         idx = torch.randint(0, 64, (2, 15))
         with torch.no_grad():
             full = model(idx)["logits"]
@@ -181,7 +177,6 @@ def test_placebo_evidence_uses_absolute_positions():
             elif "gate_w" in name:
                 p.normal_(0, 0.1)
     model.eval()
-    model.train()
     idx = torch.randint(0, 64, (1, 10))
     with torch.no_grad():
         full = model(idx)["logits"]
@@ -236,7 +231,6 @@ def test_variants_share_base_weights_same_seed():
 def test_greedy_generation_deterministic():
     model = _tiny("lega")
     model.eval()
-    model.train()
     idx = torch.randint(0, 64, (1, 5))
     a = model.generate(idx, max_new_tokens=8)
     b = model.generate(idx, max_new_tokens=8)
@@ -247,7 +241,6 @@ def test_greedy_generation_deterministic():
 def test_generate_rejects_invalid_length_and_top_k():
     model = _tiny("standard")
     model.eval()
-    model.train()
     idx = torch.randint(0, 64, (1, 5))
     for bad in (-1, 1.5, True):
         try:
@@ -473,12 +466,10 @@ def test_gate_stats_shapes():
     """need_stats=True 时诊断统计形状正确（standard 也应返回集中度统计供分析用）。"""
     for v in ("lega", "qgate", "null", "standard"):
         model = _tiny(v)
+        model.eval()
+        idx = torch.randint(0, 64, (1, 10))
         with torch.no_grad():
-            model.eval()
-            model.train()
-            idx = torch.randint(0, 64, (1, 10))
-            with torch.no_grad():
-                out = model(idx, need_stats=True)
+            out = model(idx, need_stats=True)
         assert out["gate_stats"] is not None, v
         st = out["gate_stats"][0]
         assert st["max_p"].shape == (1, 2, 10)
@@ -678,23 +669,21 @@ def test_evaluate_val_restores_mode_on_error():
     assert metrics["val_loss"] == metrics["val_loss"]
     assert model.training, "成功评测后也应恢复 train 模式"
 
-    with torch.no_grad():
-        model.eval()
-        evaluate_val(model, val, ctx=10, device="cpu", iters=2, amp=False)
-        assert not model.training, "原本处于 eval 的模型不得被切回 train"
-        print("  [ok] evaluate_val 异常/成功均恢复调用前模式")
+    model.eval()
+    evaluate_val(model, val, ctx=10, device="cpu", iters=2, amp=False)
+    assert not model.training, "原本处于 eval 的模型不得被切回 train"
+    print("  [ok] evaluate_val 异常/成功均恢复调用前模式")
 
 
 def test_per_window_losses_match_individual_forwards():
     """loss_per_window 每行必须等于单独评测该窗口的损失，且均值等于总损失。"""
     torch.manual_seed(0)
     model = _tiny("lega")
-    with torch.no_grad():
-        model.eval()
-        idx = torch.randint(0, 64, (3, 10))
-        y = torch.randint(0, 64, (3, 10))
-        with torch.inference_mode():
-            out = model(idx, targets=y, return_window_losses=True)
+    model.eval()
+    idx = torch.randint(0, 64, (3, 10))
+    y = torch.randint(0, 64, (3, 10))
+    with torch.inference_mode():
+        out = model(idx, targets=y, return_window_losses=True)
     assert out["loss_per_window"].shape == (3,)
     assert abs(float(out["loss"]) - float(out["loss_per_window"].mean())) < 1e-6
     for r in range(3):

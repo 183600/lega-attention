@@ -11,7 +11,6 @@ from lega.output_ablation import (
 
 
 def _tiny():
-    # NOTE: consider making this seed configurable via argparse/config
     torch.manual_seed(0)
     return GPT(
         vocab_size=64,

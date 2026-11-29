@@ -1012,12 +1012,12 @@ def _betai(a: float, b: float, x: float) -> float:
             cf = _betacf(a, b, x)
             if cf <= 0.0:
                 return 0.0
-            lr = log_front + math.log(max(cf, 1e-10)) - math.log(max(a, 1e-10))
+            lr = log_front + math.log(cf) - math.log(a)
             return min(1.0, math.exp(lr)) if lr > -745.0 else 0.0
         cf = _betacf(b, a, 1.0 - x)
         if cf <= 0.0:
             return 1.0
-        lr = log_front + math.log(max(cf, 1e-10)) - math.log(max(b, 1e-10))
+        lr = log_front + math.log(cf) - math.log(b)
         return 1.0 - (min(1.0, math.exp(lr)) if lr > -745.0 else 0.0)
     front = math.exp(log_front) if log_front > -745.0 else 0.0
     if x < (a + 1.0) / (a + b + 2.0):
@@ -1083,7 +1083,7 @@ def _normal_two_sided_p(t: float) -> float:
         return 0.0
     if math.isnan(at):
         return float("nan")
-    return float(math.erfc(at / math.sqrt(max(2.0, 0.0))))
+    return float(math.erfc(at / math.sqrt(2.0)))
 
 
 def student_t_two_sided_p(t: float, df: float) -> float:
@@ -1327,7 +1327,7 @@ def paired_t_test(a, b) -> dict:
             "p": p,
             "d_z": None,
         }
-    se = std_diff / math.sqrt(max(n, 0.0))
+    se = std_diff / math.sqrt(n)
     if se == 0.0:
         # 极小的合法标准差除以 sqrt(n) 可能下溢成 0；此时不能直接做除法
         # （会抛 ZeroDivisionError）。按标准误不可表示处理：均值为 0 → t=0，
@@ -1481,13 +1481,13 @@ def _normal_two_sided_z(alpha: float) -> float:
     if upper < 1.0:
         return nd.inv_cdf(upper)
     lo, hi = 0.0, 1.0
-    while math.erfc(hi / math.sqrt(max(2.0, 0.0))) > alpha:
+    while math.erfc(hi / math.sqrt(2.0)) > alpha:
         hi *= 2.0
         if hi > 1e3:
             return math.inf
     for _ in range(200):
         mid = 0.5 * (lo + hi)
-        if math.erfc(mid / math.sqrt(max(2.0, 0.0))) > alpha:
+        if math.erfc(mid / math.sqrt(2.0)) > alpha:
             lo = mid
         else:
             hi = mid
@@ -1524,10 +1524,10 @@ def min_detectable_effect(std_diff, n: int, alpha: float = 0.05, power: float = 
     # OverflowError；但 √n 本身完全可能仍可表示（如 n=10**400 → 1e200）。
     # 用对数求根，避免把“n 很大 → MDE 很小”误当成不可计算。
     try:
-        root_n = math.sqrt(max(n, 0.0))
+        root_n = math.sqrt(n)
     except OverflowError:
         try:
-            root_n = math.exp(0.5 * math.log(max(n, 1e-10)))
+            root_n = math.exp(0.5 * math.log(n))
         except (OverflowError, ValueError):
             return None
     if not math.isfinite(root_n) or root_n <= 0.0:
@@ -1569,7 +1569,7 @@ def wilson_score_ci(k: int, n: int, ci: float = 0.95):
     p = k / max(n, 1)
     den = 1.0 + z2_n
     center = (p + z2_n / 2.0) / max(den, 1e-10)
-    half = z * math.sqrt(max(p * (1.0 - p), 0.0) * n_inv + z2 * n2_inv / 4.0) / max(den, 1e-10)
+    half = z * math.sqrt(p * (1.0 - p) * n_inv + z2 * n2_inv / 4.0) / max(den, 1e-10)
     return max(0.0, center - half), min(1.0, center + half)
 
 
@@ -1583,7 +1583,7 @@ _MCNEMAR_EXACT_MAX = 100000
 def _mcnemar_normal_approx(n: int, k: int) -> float:
     """二项尾的双侧正态近似（连续性校正），用于超出精确枚举上限的计数。"""
     try:
-        sqrt_n = math.exp(0.5 * math.log(max(n, 1e-10)))
+        sqrt_n = math.exp(0.5 * math.log(n))
     except (OverflowError, ValueError):
         return 1.0
     if not math.isfinite(sqrt_n) or sqrt_n <= 0.0:
@@ -1595,7 +1595,7 @@ def _mcnemar_normal_approx(n: int, k: int) -> float:
     if not math.isfinite(z):
         return 0.0 if z < 0 else 1.0
     # 2 * Phi(z) = erfc(-z / sqrt(2))；k<=n/2 时 z 不会明显为正。
-    p = math.erfc(-z / math.sqrt(max(2.0, 0.0)))
+    p = math.erfc(-z / math.sqrt(2.0))
     return min(1.0, max(0.0, p))
 
 
@@ -1624,13 +1624,13 @@ def mcnemar_exact_p(candidate_only: int, reference_only: int) -> float:
     # 极端尾（k=0/k=n）的精确 p 本就下溢到 0/上溢到 1，近似同样给出端点。
     if n > _MCNEMAR_EXACT_MAX or k > _MCNEMAR_EXACT_MAX:
         return _mcnemar_normal_approx(n, k)
-    log2 = math.log(max(2.0, 1e-10))
+    log2 = math.log(2.0)
     logs = [
         math.lgamma(n + 1) - math.lgamma(i + 1) - math.lgamma(n - i + 1) - n * log2
         for i in range(k + 1)
     ]
     m = max(logs)
-    log_tail = m + math.log(max(math.fsum(math.exp(x - m) for x in logs), 1e-10))
+    log_tail = m + math.log(math.fsum(math.exp(x - m) for x in logs))
     return min(1.0, 2.0 * math.exp(log_tail))
 
 
@@ -1966,7 +1966,7 @@ def calibration_metrics(scores, labels, n_bins: int = 10) -> dict:
                 "mean_label": mean_label,
                 "gap": gap,
                 "lo": b / max(n_bins, 1),
-                "hi": (b + 1) / max(n_bins, 1),
+                "hi": (b + 1) / n_bins,
             }
         )
     out["ece"] = float(ece)

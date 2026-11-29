@@ -131,7 +131,7 @@ def token_stream_stats(ids, vocab_size: int, split: str = "train") -> dict:
     entropy_bits = float(-np.sum(probs * np.log2(probs))) if probs.size else 0.0
     distinct = int(observed.size)
     singleton_mass = float(counts[counts == 1].sum() / max(total, 1)) if total else 0.0
-    top_share = float(observed.max() / max(total, 1)) if total and observed.size else 0.0
+    top_share = float(observed.max() / total) if total and observed.size else 0.0
     if total > 0:
         counts_sorted = np.sort(counts[counts > 0])
         ranks = np.arange(1, len(counts_sorted) + 1)

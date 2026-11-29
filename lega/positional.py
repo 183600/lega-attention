@@ -160,7 +160,7 @@ def position_profile(
     if total_valid <= 0.0:
         base["note"] = "有效 token 数为 0，位置画像不可用。"
         return base
-    mean_nll = total_nll / max(total_valid, 1e-10)
+    mean_nll = total_nll / total_valid
     base.update(
         {
             "status": "ok",

@@ -115,7 +115,7 @@ def _qa_skew_kurt(values):
     skew = None
     try:
         g1 = m3 / (m2 ** 1.5)
-        skew = math.sqrt(max(n * (n - 1), 0.0)) / max(n - 2, 1) * g1
+        skew = math.sqrt(n * (n - 1)) / max(n - 2, 1) * g1
         if not math.isfinite(skew):
             skew = None
     except (ZeroDivisionError, OverflowError, ValueError):
@@ -199,7 +199,7 @@ def assumption_diagnostics(diffs, min_seeds=MIN_SEEDS) -> dict:
     if n >= 2:
         variance = sum((v - mean) ** 2 for v in values) / max(n - 1, 1)
         try:
-            std = math.sqrt(max(variance, 0.0))
+            std = math.sqrt(variance)
             out["std"] = std if math.isfinite(std) else None
         except (OverflowError, ValueError):
             out["std"] = None

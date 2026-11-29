@@ -93,13 +93,13 @@ def _normal_two_sided_z(alpha: float) -> float:
     if upper < 1.0:
         return nd.inv_cdf(upper)
     lo, hi = 0.0, 1.0
-    while math.erfc(hi / math.sqrt(max(2.0, 0.0))) > alpha:
+    while math.erfc(hi / math.sqrt(2.0)) > alpha:
         hi *= 2.0
         if hi > 1e3:
             return math.inf
     for _ in range(200):
         mid = 0.5 * (lo + hi)
-        if math.erfc(mid / math.sqrt(max(2.0, 0.0))) > alpha:
+        if math.erfc(mid / math.sqrt(2.0)) > alpha:
             lo = mid
         else:
             hi = mid
@@ -108,7 +108,7 @@ def _normal_two_sided_z(alpha: float) -> float:
 
 def _normal_cdf(x: float) -> float:
     """标准正态 CDF；用 erfc 保住 z<-8 的尾部（NormalDist.cdf 会下溢为 0）。"""
-    return 0.5 * math.erfc(-x / math.sqrt(max(2.0, 0.0)))
+    return 0.5 * math.erfc(-x / math.sqrt(2.0))
 
 
 def _z_sum(alpha: float, power: float) -> float:
@@ -119,12 +119,12 @@ def _z_sum(alpha: float, power: float) -> float:
 def _sqrt_count(n: int):
     """√n，允许 n 是超出 float 上限的合法大整数；√n 本身不可表示时返回 None。"""
     try:
-        root = math.sqrt(max(n, 0.0))
+        root = math.sqrt(n)
     except OverflowError:
         # math.sqrt(int) 会先把 n 转成 float；但 √n 仍可能可表示
         # （如 n=10**400 → 1e200）。用对数求根，超出 float 时如实返回 None。
         try:
-            root = math.exp(0.5 * math.log(max(n, 1e-10)))
+            root = math.exp(0.5 * math.log(n))
         except (OverflowError, ValueError):
             return None
     if not (math.isfinite(root) and root > 0.0):
@@ -180,7 +180,7 @@ def paired_t_power_nct(
     import numpy as np
 
     rng = np.random.default_rng(seed)
-    ncp = effect / (sd / math.sqrt(max(n, 0.0)))
+    ncp = effect / (sd / math.sqrt(n))
     df = n - 1
     tcrit = _t_critical(df, alpha)
     z = rng.standard_normal(int(n_sim)) + ncp
@@ -331,7 +331,7 @@ def _normal_cdf_np(x):
     import numpy as np
 
     erfc = np.frompyfunc(math.erfc, 1, 1)
-    return 0.5 * erfc(-np.asarray(x, dtype=np.float64) / math.sqrt(max(2.0, 0.0))).astype(
+    return 0.5 * erfc(-np.asarray(x, dtype=np.float64) / math.sqrt(2.0)).astype(
         np.float64
     )
 
@@ -359,7 +359,7 @@ def _tost_power_normal(
     effect: float, sd: float, n: int, margin: float, alpha: float
 ) -> float:
     """TOST 功效的正态近似（大 n；也是 required_pairs 的搜索起点）。"""
-    se = sd / math.sqrt(max(n, 0.0))
+    se = sd / math.sqrt(n)
     z = _normal_two_sided_z(2.0 * alpha)
     a = (margin - effect) / max(se, 1e-10) - z
     b = (margin + effect) / max(se, 1e-10) - z
@@ -374,7 +374,7 @@ def _tost_power_quadrature(
 
     df = n - 1
     tcrit = _t_critical(df, 2.0 * alpha)  # 单侧 α 临界值
-    c = math.sqrt(max(n, 0.0)) / max(sd, 1e-10)
+    c = math.sqrt(n) / max(sd, 1e-10)
 
     def conditional(v):
         scale = np.sqrt(v / max(df, 1e-10))
@@ -498,7 +498,7 @@ def tost_required_pairs(
 def _noninferiority_power_normal(
     effect: float, sd: float, n: int, margin: float, alpha: float
 ) -> float:
-    se = sd / math.sqrt(max(n, 0.0))
+    se = sd / math.sqrt(n)
     z = _normal_two_sided_z(2.0 * alpha)
     return float(min(1.0, max(0.0, _normal_cdf((margin - effect) / max(se, 1e-10) - z))))
 
@@ -510,7 +510,7 @@ def _noninferiority_power_quadrature(
 
     df = n - 1
     tcrit = _t_critical(df, 2.0 * alpha)
-    c = math.sqrt(max(n, 0.0)) / max(sd, 1e-10)
+    c = math.sqrt(n) / max(sd, 1e-10)
 
     def conditional(v):
         return _normal_cdf_np(c * (margin - effect) - tcrit * np.sqrt(v / max(df, 1e-10)))
@@ -622,7 +622,7 @@ def _mcnemar_critical_exact(m: int, alpha: float) -> int:
         math.lgamma(m + 1)
         - math.lgamma(mode + 1)
         - math.lgamma(m - mode + 1)
-        - m * math.log(max(2.0, 1e-10))
+        - m * math.log(2.0)
     )
     # 以众数 pmf 为尺度求和，避免 0.5^m 下溢。
     total = 0.0
@@ -632,7 +632,7 @@ def _mcnemar_critical_exact(m: int, alpha: float) -> int:
             math.lgamma(m + 1)
             - math.lgamma(k + 1)
             - math.lgamma(m - k + 1)
-            - m * math.log(max(2.0, 1e-10))
+            - m * math.log(2.0)
         )
         v = math.exp(logp - max_log)
         scaled.append(v)
@@ -655,7 +655,7 @@ def _mcnemar_critical_normal(m: int, alpha: float) -> int:
     if m <= 0:
         return -1
     z = _normal_two_sided_z(alpha)
-    k = math.floor(m / 2.0 - 0.5 - z * math.sqrt(max(m, 0.0)) / 2.0)
+    k = math.floor(m / 2.0 - 0.5 - z * math.sqrt(m) / 2.0)
     return int(max(-1, min(m, k)))
 
 
@@ -705,7 +705,7 @@ def _mcnemar_power_normal(n: int, pi: float, effect: float, alpha: float) -> flo
     ncp = (
         (math.inf if effect != 0.0 else 0.0)
         if root_n is None
-        else root_n * abs(effect) / math.sqrt(max(pi, 0.0))
+        else root_n * abs(effect) / math.sqrt(pi)
     )
     out = _normal_cdf(ncp - z) + _normal_cdf(-ncp - z)
     return float(min(1.0, max(0.0, out)))
@@ -807,7 +807,7 @@ def mcnemar_mde(
     root_n = _sqrt_count(n)
     if root_n is None:
         return None
-    out = z * math.sqrt(max(pi, 0.0)) / root_n
+    out = z * math.sqrt(pi) / root_n
     return float(out) if math.isfinite(out) else None
 
 

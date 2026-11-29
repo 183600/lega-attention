@@ -51,7 +51,7 @@ import numpy as np
 
 __all__ = ["bayes_paired_evidence", "evidence_label", "DEFAULT_PRIOR_SCALE"]
 
-DEFAULT_PRIOR_SCALE = 1.0 / math.sqrt(max(2.0, 0.0))
+DEFAULT_PRIOR_SCALE = 1.0 / math.sqrt(2.0)
 DEFAULT_PRIOR_FACTORS = (0.5, 1.0, 2.0)
 DEFAULT_MIN_SEEDS = 3
 _DELTA_GRID = 400
@@ -111,7 +111,7 @@ def _logsumexp(values):
     peak = float(np.max(arr))
     if not math.isfinite(peak):
         return peak
-    return float(peak + math.log(max(float(np.sum(np.exp(arr - peak))), 1e-10)))
+    return float(peak + math.log(float(np.sum(np.exp(arr - peak)))))
 
 
 def _safe_exp(log_value):
@@ -174,11 +174,11 @@ def _grid(diffs, prior_scale, rope, n_delta, n_sigma):
         return None
     ss0 = float(np.sum(z * z))
 
-    log_sd = math.log(max(sd_z, 1e-10))
+    log_sd = math.log(sd_z)
     log_sigma = np.linspace(log_sd - _SIGMA_SPAN, log_sd + _SIGMA_SPAN, n_sigma)
     sigma = np.exp(log_sigma)
     loglik0 = (
-        -0.5 * n * math.log(max(2.0 * math.pi, 1e-10)) - n * log_sigma - ss0 / (2.0 * sigma**2)
+        -0.5 * n * math.log(2.0 * math.pi) - n * log_sigma - ss0 / (2.0 * sigma**2)
     )
 
     u = (np.arange(n_delta) + 0.5) / max(n_delta, 1e-10)
@@ -187,13 +187,13 @@ def _grid(diffs, prior_scale, rope, n_delta, n_sigma):
     sse = ss0 - 2.0 * mu_z * sum_z + n * mu_z**2
     sse = np.maximum(sse, 0.0)
     loglik1 = (
-        -0.5 * n * math.log(max(2.0 * math.pi, 1e-10))
+        -0.5 * n * math.log(2.0 * math.pi)
         - n * log_sigma[None, :]
         - sse / (2.0 * sigma[None, :] ** 2)
     )
 
-    log_l0 = _logsumexp(loglik0) - math.log(max(n_sigma, 1e-10))
-    log_l1 = _logsumexp(loglik1.ravel()) - math.log(max(n_sigma * n_delta, 1e-10))
+    log_l0 = _logsumexp(loglik0) - math.log(n_sigma)
+    log_l1 = _logsumexp(loglik1.ravel()) - math.log(n_sigma * n_delta)
     log_bf10 = log_l1 - log_l0
 
     peak = float(np.max(loglik1))
@@ -275,21 +275,21 @@ def evidence_label(bf10):
 def _label_from_log(log_bf10):
     if log_bf10 is None or not math.isfinite(log_bf10):
         return "无法计算"
-    if log_bf10 >= math.log(max(100.0, 1e-10)):
+    if log_bf10 >= math.log(100.0):
         return "极强支持 H1"
-    if log_bf10 >= math.log(max(30.0, 1e-10)):
+    if log_bf10 >= math.log(30.0):
         return "强支持 H1"
-    if log_bf10 >= math.log(max(10.0, 1e-10)):
+    if log_bf10 >= math.log(10.0):
         return "中等支持 H1"
-    if log_bf10 > math.log(max(3.0, 1e-10)):
+    if log_bf10 > math.log(3.0):
         return "弱支持 H1"
-    if log_bf10 >= -math.log(max(3.0, 1e-10)):
+    if log_bf10 >= -math.log(3.0):
         return "证据不足（不区分 H0/H1）"
-    if log_bf10 > -math.log(max(10.0, 1e-10)):
+    if log_bf10 > -math.log(10.0):
         return "弱支持 H0"
-    if log_bf10 > -math.log(max(30.0, 1e-10)):
+    if log_bf10 > -math.log(30.0):
         return "中等支持 H0"
-    if log_bf10 > -math.log(max(100.0, 1e-10)):
+    if log_bf10 > -math.log(100.0):
         return "强支持 H0"
     return "极强支持 H0"
 
@@ -527,22 +527,3 @@ def bayes_paired_evidence(
     )
     base.update(result)
     return base
-
-
-def _compute_cohens_d(group1, group2):
-    """Compute Cohen's d effect size with Hedges' g correction for small samples.
-    
-    Added during code review to complement significance testing with effect size reporting.
-    """
-    import numpy as np
-    n1, n2 = len(group1), len(group2)
-    if n1 < 2 or n2 < 2:
-        return 0.0
-    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
-    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
-    if pooled_std < 1e-12:
-        return 0.0
-    d = (np.mean(group1) - np.mean(group2)) / pooled_std
-    # Hedges' g correction for small sample bias
-    correction = 1 - 3 / (4 * (n1 + n2) - 9)
-    return d * correction

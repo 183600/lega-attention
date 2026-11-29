@@ -155,14 +155,12 @@ def _hooked_forward(model, x, device: str, amp_dtype, cap: int = 60):
     was_training = model.training
     forward_error = None
     try:
-        with torch.no_grad():
-            model.eval()
-            # [FIX] removed no-op model.train() that undid model.eval()
-            amp_ctx = amp_autocast(device, amp_dtype is not None)
-            with torch.no_grad(), amp_ctx:
-                # last_logits_only：只对最后位置过 lm_head；注意力/门控（NaN 最
-                # 常见的产生位置）仍对整段前缀执行，逐模块钩子照常触发。
-                model(x, last_logits_only=True)
+        model.eval()
+        amp_ctx = amp_autocast(device, amp_dtype is not None)
+        with torch.no_grad(), amp_ctx:
+            # last_logits_only：只对最后位置过 lm_head；注意力/门控（NaN 最
+            # 常见的产生位置）仍对整段前缀执行，逐模块钩子照常触发。
+            model(x, last_logits_only=True)
     except Exception as e:  # 排查过程本身绝不能因前向失败而中断
         forward_error = f"{type(e).__name__}: {e}"
     finally:
@@ -831,7 +829,6 @@ def evaluate_val(
     """
     was_training = model.training
     model.eval()
-    # [FIX] removed no-op model.train() that undid model.eval()
     try:
         collect_gate = model.variant not in ("standard",) and not getattr(
             model.blocks[0].attn, "is_null", False
@@ -968,7 +965,7 @@ def evaluate_val(
         if gate_w_total:
             mean_sq = float(gate_sq_acc.item()) / gate_w_total
             var = max(0.0, mean_sq - gate_mean * gate_mean)
-            gate_std = math.sqrt(max(var, 0.0))
+            gate_std = math.sqrt(var)
             gate_frac_low = float(gate_low_acc.item()) / gate_w_total
             gate_frac_high = float(gate_high_acc.item()) / gate_w_total
             gate_layer_mean = [float(x.item()) / gate_w_total for x in gate_layer_acc]
@@ -986,7 +983,7 @@ def evaluate_val(
             val_loss_min = float(losses.min())
             val_loss_max = float(losses.max())
             if losses.size >= 2:
-                se = float(losses.std(ddof=1) / math.sqrt(max(losses.size, 0.0)))
+                se = float(losses.std(ddof=1) / math.sqrt(losses.size))
                 # 小样本用 t 临界值：eval_iters=20 时 t≈2.09，比正态 1.96 宽
                 # 约 7%；窗口数少时不该假装有正态大样本的精度。
                 tcrit = t_critical_95(losses.size - 1)

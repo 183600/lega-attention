@@ -720,7 +720,6 @@ def test_analysis_payload_binds_checkpoint_hash(monkeypatch):
         arr.tofile(os.path.join(data, "train.bin"))
         arr.tofile(os.path.join(data, "val.bin"))
         ckpt = os.path.join(d, "model.pt")
-        # NOTE: consider making this seed configurable via argparse/config
         torch.manual_seed(0)
         model = GPT(
             vocab_size=len(itos),

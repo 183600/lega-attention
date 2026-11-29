@@ -33,7 +33,6 @@ import random as _rnd
 _rnd.seed(42)
 try:
     import numpy as _np
-    # NOTE: consider making this seed configurable via argparse/config
     _np.random.seed(42)
 except ImportError:
     pass
@@ -59,7 +58,7 @@ def test_ppl_unigram_matches_closed_form():
     uni = np.array([2.0, 1.0, 0.0])
     # eval=[0,1], α=1：P(0)=3/6=0.5，P(1)=2/6=1/3 → PPL=sqrt(6)
     out = ppl_unigram(np.array([0, 1]), uni, alpha=1.0)
-    assert math.isclose(out["ppl"], math.sqrt(max(6.0, 0.0)), rel_tol=1e-12)
+    assert math.isclose(out["ppl"], math.sqrt(6.0), rel_tol=1e-12)
     assert out["n_tokens"] == 2
     # 空评测集：None 而不是崩溃
     assert ppl_unigram(np.array([]), uni, alpha=1.0)["ppl"] is None

@@ -40,29 +40,27 @@ def test_collect_worst_windows():
         n_heads=2,
         variant="lega",
     )
-    with torch.no_grad():
-        model.eval()
-        model.train()
-        # 合成验证流：64 token 窗口 × 32 个
-        val = np.random.default_rng(0).integers(0, len(tok.itos), size=64 * 33)
-        val = val.astype(np.uint16)
-        rows = collect_worst_windows(
-            model, val, ctx=64, device="cpu", tok=tok, n_worst=3, max_windows=32
-        )
-        assert len(rows) == 3
-        assert all(
-            set(r) >= {"window", "loss", "context_tail", "gold_next", "pred_top5"}
-            for r in rows
-        )
-        assert rows[0]["loss"] >= rows[1]["loss"] >= rows[2]["loss"]
-        assert all(len(r["pred_top5"]) == 5 for r in rows)
-        # top-5 为全词表 softmax 的截断：逐项概率降序、均在 (0,1]，总和不超过 1
-        for r in rows:
-            probs = [p for _, p in r["pred_top5"]]
-            assert all(0.0 < p <= 1.0 for p in probs), probs
-            assert sum(probs) <= 1.0 + 1e-9, probs
-            assert probs == sorted(probs, reverse=True)
-            assert r["context_tail"] and isinstance(r["gold_next"], str)
+    model.eval()
+    # 合成验证流：64 token 窗口 × 32 个
+    val = np.random.default_rng(0).integers(0, len(tok.itos), size=64 * 33)
+    val = val.astype(np.uint16)
+    rows = collect_worst_windows(
+        model, val, ctx=64, device="cpu", tok=tok, n_worst=3, max_windows=32
+    )
+    assert len(rows) == 3
+    assert all(
+        set(r) >= {"window", "loss", "context_tail", "gold_next", "pred_top5"}
+        for r in rows
+    )
+    assert rows[0]["loss"] >= rows[1]["loss"] >= rows[2]["loss"]
+    assert all(len(r["pred_top5"]) == 5 for r in rows)
+    # top-5 为全词表 softmax 的截断：逐项概率降序、均在 (0,1]，总和不超过 1
+    for r in rows:
+        probs = [p for _, p in r["pred_top5"]]
+        assert all(0.0 < p <= 1.0 for p in probs), probs
+        assert sum(probs) <= 1.0 + 1e-9, probs
+        assert probs == sorted(probs, reverse=True)
+        assert r["context_tail"] and isinstance(r["gold_next"], str)
     # n_worst=0 表示关闭：返回空列表，而不是“至少转储一条”
     assert (
         collect_worst_windows(
@@ -115,7 +113,6 @@ def test_collect_worst_windows_forces_eval_and_restores_mode():
     )
     assert model.training, "调用方模式必须恢复"
     model.eval()
-    model.train()
     rows_eval = collect_worst_windows(
         model, val, ctx=64, device="cpu", tok=tok, n_worst=3, max_windows=32
     )
@@ -355,7 +352,6 @@ def test_collect_worst_windows_gold_in_context_uses_full_window():
         variant="lega",
     )
     model.eval()
-    model.train()
     val = np.random.default_rng(0).integers(0, len(tok.itos), size=64 * 33)
     val = val.astype(np.uint16)
     rows = collect_worst_windows(
@@ -479,7 +475,6 @@ def test_collect_worst_windows_small_vocab_clamps_topk():
         variant="standard",
     )
     model.eval()
-    model.train()
     val = np.zeros(16 * 33, dtype=np.uint16)
     rows = collect_worst_windows(
         model, val, ctx=16, device="cpu", tok=tok, n_worst=2, max_windows=4

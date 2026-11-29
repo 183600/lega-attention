@@ -158,7 +158,7 @@ def _pilot_chi2_quantile(df: int, p: float) -> float:
         return None
     z = _pilot_normal_quantile(p)
     a = 2.0 / (9.0 * df)
-    base = 1.0 - a + z * math.sqrt(max(a, 0.0))
+    base = 1.0 - a + z * math.sqrt(a)
     if base <= 0.0:
         return None
     return df * base**3
@@ -179,7 +179,7 @@ def pilot_sd_upper(sd, n: int, confidence: float = SD_UPPER_CONFIDENCE):
     lower = _pilot_chi2_quantile(n - 1, 1.0 - float(confidence))
     if lower is None or lower <= 0.0:
         return None
-    out = sd_val * math.sqrt(max((n - 1, 0.0)) / lower)
+    out = sd_val * math.sqrt((n - 1) / lower)
     return out if math.isfinite(out) else None
 
 
@@ -433,6 +433,7 @@ def _pilot_relative_diff(cand, ref):
 
 def _pilot_contrast_diffs(contrast: dict, series: dict):
     """按对照口径取配对差（候选 − 参照，方向与登记一致）。"""
+    metric = contrast["metric"]
     kind = contrast["kind"]
     candidate = contrast.get("candidate")
     reference = contrast.get("reference")

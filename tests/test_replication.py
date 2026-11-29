@@ -35,7 +35,7 @@ def test_prediction_interval_is_wider_than_mean_confidence_interval():
     assert _close((lo + hi) / 2.0, 3.0)
     # 单次复现要加上种子自身方差：PI 半宽 = t·sd·sqrt(1+1/n)
     # 均值 CI 半宽 = t·sd/sqrt(n)，前者严格更宽。
-    mean_ci_half = 2.7764451051977987 * r["sd_diff"] / math.sqrt(max(5, 0.0))
+    mean_ci_half = 2.7764451051977987 * r["sd_diff"] / math.sqrt(5)
     assert hi - 3.0 > mean_ci_half * 1.5
     assert r["pi_excludes_zero"] is False
     assert 0.90 < r["prob_same_sign"] < 0.94

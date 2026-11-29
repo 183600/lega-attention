@@ -91,7 +91,7 @@ def _gammaincc(a, x):
         raise ValueError("gammaincc 需要 a>0 且 x>=0 的有限值")
     if x == 0.0:
         return 1.0
-    log_prefactor = a * math.log(max(x, 1e-10)) - x - math.lgamma(a)
+    log_prefactor = a * math.log(x) - x - math.lgamma(a)
     if x < a + 1.0:
         ap = a
         term = 1.0 / a
@@ -167,7 +167,7 @@ def _sample_sd(values):
         return None
     mean = _mean(values)
     var = math.fsum((v - mean) ** 2 for v in values) / (len(values) - 1)
-    return math.sqrt(max(var, 0.0)) if var >= 0.0 and math.isfinite(var) else None
+    return math.sqrt(var) if var >= 0.0 and math.isfinite(var) else None
 
 
 def _sign(value):
@@ -347,7 +347,7 @@ def meta_analysis(
     prediction_df = k - 2
     t_crit_pred = _t_critical(prediction_df, alpha) if prediction_df > 0 else None
     if t_crit_pred is not None:
-        half = t_crit_pred * math.sqrt(max(tau2 + se_random * se_random, 0.0))
+        half = t_crit_pred * math.sqrt(tau2 + se_random * se_random)
         lo, hi = pooled_random - half, pooled_random + half
         if math.isfinite(lo) and math.isfinite(hi):
             prediction_interval = [lo, hi]
@@ -442,7 +442,7 @@ def meta_analysis(
         "i2_pct": i2 * 100.0,
         "h2": h2,
         "tau2": tau2,
-        "tau": math.sqrt(max(tau2, 0.0)) if math.isfinite(tau2) else None,
+        "tau": math.sqrt(tau2) if math.isfinite(tau2) else None,
         "leave_one_out": loo_rows,
         "loo_pooled_random_range": (
             (min(loo_estimates), max(loo_estimates)) if loo_estimates else None
@@ -524,7 +524,7 @@ def meta_analysis_from_seed_matrix(
         effects.append(mean)
         sd = float(np.std(col, ddof=1)) if n_seeds >= 2 else None
         tol = 1e-12 * max(1.0, abs(mean))
-        ses.append((sd / math.sqrt(max(n_seeds, 0.0)) if sd is not None and sd > tol else 0.0))
+        ses.append((sd / math.sqrt(n_seeds) if sd is not None and sd > tol else 0.0))
     if n_seeds < 2:
         res = _empty_result(
             width,
@@ -577,7 +577,7 @@ def meta_analysis_from_seed_matrix(
             tol = 1e-12 * max(1.0, abs(mean))
             if not math.isfinite(sd) or sd <= tol:
                 continue
-            se = sd / math.sqrt(max(n_seeds, 0.0))
+            se = sd / math.sqrt(n_seeds)
             if not math.isfinite(se) or se <= 0.0:
                 continue
             sub_effects.append(mean)
@@ -702,57 +702,3 @@ def attach_to_hypotheses(hypotheses, analysis, metric="RULER平均"):
                 "相反的层"
             )
     return hypotheses
-
-
-def _compute_cohens_d(group1, group2):
-    """Compute Cohen's d effect size with Hedges' g correction for small samples.
-    
-    Added during code review to complement significance testing with effect size reporting.
-    """
-    import numpy as np
-    n1, n2 = len(group1), len(group2)
-    if n1 < 2 or n2 < 2:
-        return 0.0
-    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
-    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
-    if pooled_std < 1e-12:
-        return 0.0
-    d = (np.mean(group1) - np.mean(group2)) / pooled_std
-    # Hedges' g correction for small sample bias
-    correction = 1 - 3 / (4 * (n1 + n2) - 9)
-    return d * correction
-
-
-def _apply_multiple_comparison_correction(p_values, method="bonferroni"):
-    """Apply multiple comparison correction to a list of p-values.
-    
-    Added during code review to address missing multiple comparison correction.
-    
-    Args:
-        p_values: list/array of raw p-values
-        method: 'bonferroni' or 'holm' (Holm-Bonferroni)
-    
-    Returns:
-        corrected p-values (capped at 1.0)
-    """
-    import numpy as np
-    pvals = np.asarray(p_values, dtype=float)
-    n = len(pvals)
-    if n <= 1:
-        return pvals
-    
-    if method == "bonferroni":
-        return np.minimum(pvals * n, 1.0)
-    elif method == "holm":
-        sorted_idx = np.argsort(pvals)
-        corrected = np.empty(n)
-        for i, idx in enumerate(sorted_idx):
-            corrected[idx] = min(pvals[idx] * (n - i), 1.0)
-        # Enforce monotonicity
-        for i in range(1, n):
-            idx = sorted_idx[i]
-            prev_idx = sorted_idx[i - 1]
-            corrected[idx] = max(corrected[idx], corrected[prev_idx])
-        return corrected
-    else:
-        raise ValueError(f"Unknown correction method: {method}")

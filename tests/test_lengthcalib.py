@@ -131,7 +131,6 @@ def test_collect_calibration_records_batches_without_cross_sample_leakage():
         use_sdpa_standard=False,
     )
     model.eval()
-    model.train()
     val = np.arange(128, dtype=np.uint16)
     records = collect_calibration_records(
         model,

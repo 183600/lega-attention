@@ -62,7 +62,6 @@ def test_latency_bench_runs_on_cpu():
         variant="lega",
     )
     model.eval()
-    model.train()
     ms = bench_prefill(model, "cpu", ctx=32, batch_size=1, iters=1, warmup=1, vocab=64)
     assert ms > 0, f"prefill 数值异常: {ms}"
     dms, pf_len = bench_decode(
@@ -85,7 +84,6 @@ def test_latency_stats_carry_measurement_noise():
         variant="lega",
     )
     model.eval()
-    model.train()
     st = bench_prefill_stats(
         model, "cpu", ctx=16, batch_size=1, iters=3, warmup=1, vocab=64
     )
@@ -195,24 +193,22 @@ def test_efficiency_metrics_on_cpu():
     model = GPT(
         vocab_size=64, block_size=64, d_model=32, n_layers=2, n_heads=2, variant="lega"
     )
-    with torch.no_grad():
-        model.eval()
-        model.train()
-        eff = efficiency_metrics(model, "cpu", [32, 64])
-        assert eff["n_params"] == sum(p.numel() for p in model.parameters())
-        assert eff["params_mb"] > 0
-        # KV 缓存：2(K和V)×层数×头数×d_head×每元素字节（接口按 MB 保留 6 位小数）
-        kv_bytes_expect = 2 * 2 * 2 * 16 * model.blocks[0].attn.wk.weight.element_size()
-        assert abs(eff["kv_cache_mb_per_tok"] - kv_bytes_expect / 2**20) < 1e-6
-        assert set(eff["flops_per_tok"]) == {"32", "64"}
-        assert all(v["total_flops_per_tok"] > 0 for v in eff["flops_per_tok"].values())
-        assert all(
-            v is None for v in eff["peak_mem_mb_prefill"].values()
-        ), "CPU 环境不应伪造 CUDA 分配数值"
-        print(
-            f"  [ok] efficiency_metrics（params={eff['n_params']:,}，"
-            f"KV={eff['kv_cache_mb_per_tok']*2**20:.0f}B/tok）"
-        )
+    model.eval()
+    eff = efficiency_metrics(model, "cpu", [32, 64])
+    assert eff["n_params"] == sum(p.numel() for p in model.parameters())
+    assert eff["params_mb"] > 0
+    # KV 缓存：2(K和V)×层数×头数×d_head×每元素字节（接口按 MB 保留 6 位小数）
+    kv_bytes_expect = 2 * 2 * 2 * 16 * model.blocks[0].attn.wk.weight.element_size()
+    assert abs(eff["kv_cache_mb_per_tok"] - kv_bytes_expect / 2**20) < 1e-6
+    assert set(eff["flops_per_tok"]) == {"32", "64"}
+    assert all(v["total_flops_per_tok"] > 0 for v in eff["flops_per_tok"].values())
+    assert all(
+        v is None for v in eff["peak_mem_mb_prefill"].values()
+    ), "CPU 环境不应伪造 CUDA 分配数值"
+    print(
+        f"  [ok] efficiency_metrics（params={eff['n_params']:,}，"
+        f"KV={eff['kv_cache_mb_per_tok']*2**20:.0f}B/tok）"
+    )
 
 
 def test_latency_wired_into_configs_and_runner():

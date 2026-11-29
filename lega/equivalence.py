@@ -486,7 +486,7 @@ def tost_from_diffs(
             }
         )
     else:
-        se = sd / math.sqrt(max(n, 0.0))
+        se = sd / math.sqrt(n)
         t_low = (mean + margin) / max(se, 1e-10)
         t_high = (mean - margin) / max(se, 1e-10)
         p_low = _one_sided_upper(t_low, df)  # H0: μ <= −margin
@@ -595,14 +595,14 @@ def _margin_for_factor(spec: dict, factor: float) -> float:
             else:
                 if rel == 0.0:
                     return 0.0
-                log_rel = math.log(max(rel, 1e-10))
+                log_rel = math.log(rel)
         else:
             rel = _strict_number(rel, "relative_margin")
             if rel < 0:
                 raise ValueError(f"relative_margin 必须 >= 0，收到 {rel!r}")
             if rel == 0.0:
                 return 0.0
-            log_rel = math.log(max(rel, 1e-10))
+            log_rel = math.log(rel)
         if factor == 0.0:
             return 0.0
         out = _log1p_exp(log_rel + math.log(factor))

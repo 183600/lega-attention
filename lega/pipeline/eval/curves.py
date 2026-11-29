@@ -22,7 +22,7 @@ def diagnose_training_curves(chain, data_dir: str, results_dir: str) -> dict:
                 vocab = _integral_value(json.load(f)["vocab_size"])
             if vocab is None or vocab <= 0:
                 raise ValueError(f"meta.vocab_size 非法: {vocab!r}")
-            log_vocab = _math.log(max(vocab, 1e-10))
+            log_vocab = _math.log(vocab)
         except (OSError, ValueError, KeyError, TypeError):
             log_vocab = None
     diag = {}
@@ -141,7 +141,7 @@ def _noise_floor_pct(base_noise, cand_noise):
     if base_noise is None or cand_noise is None or base_noise < 0.0 or cand_noise < 0.0:
         return None
     try:
-        floor = math.sqrt(max(base_noise * base_noise + cand_noise * cand_noise, 0.0))
+        floor = math.sqrt(base_noise * base_noise + cand_noise * cand_noise)
     except (OverflowError, ValueError):
         return None
     return floor if math.isfinite(floor) and floor >= 0.0 else None

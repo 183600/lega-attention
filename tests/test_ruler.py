@@ -279,7 +279,6 @@ def test_run_ruler_dedupes_clamped_ctx():
         variant="standard",
     )
     model.eval()
-    model.train()
     max_new = 12
     room = 320 - max_new - 1
     res = run_ruler(
@@ -327,7 +326,6 @@ def test_run_ruler_collects_badcases():
         variant="standard",
     )
     model.eval()
-    model.train()
     res = run_ruler(
         model,
         tok,
@@ -398,7 +396,6 @@ def test_run_ruler_rejects_fractional_and_bool_params():
         variant="standard",
     )
     model.eval()
-    model.train()
     base = {
         "ctx_lens": [256],
         "n_samples": 1,
@@ -643,7 +640,6 @@ def test_run_ruler_records_per_sample_outcomes():
         variant="standard",
     )
     model.eval()
-    model.train()
     res = run_ruler(
         model,
         tok,
@@ -773,7 +769,6 @@ def test_ruler_payload_binds_checkpoint_hash(monkeypatch):
         arr.tofile(os.path.join(data, "train.bin"))
         arr.tofile(os.path.join(data, "val.bin"))
         ckpt = os.path.join(d, "model.pt")
-        # NOTE: consider making this seed configurable via argparse/config
         torch.manual_seed(0)
         model = GPT(
             vocab_size=len(itos),

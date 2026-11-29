@@ -14,7 +14,6 @@ from lega.train import _abort_on_nan, audit_activations, run_nan_checklist
 
 
 def _model():
-    # NOTE: consider making this seed configurable via argparse/config
     torch.manual_seed(0)
     return GPT(
         vocab_size=64,
