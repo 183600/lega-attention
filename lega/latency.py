@@ -232,7 +232,9 @@ def efficiency_metrics(model, device: str, ctxs, kv_dtype=None) -> dict:
         )
         # 单次 prefill 前向（batch=1）内记录；CPU 无 CUDA 分配语义，记 None
         if device.startswith("cuda"):
-            x = torch.randint(0, model.vocab_size, (1, ctx), device=device)
+            _bench_gen = torch.Generator(device=device).manual_seed(42)
+            x = torch.randint(0, model.vocab_size, (1, ctx), device=device,
+                             generator=_bench_gen)
             ctxmgr = (
                 torch.autocast("cuda", dtype=kv_dtype)
                 if amp
@@ -261,7 +263,9 @@ def bench_prefill_stats(
     每次前向后同步设备再取墙钟：逐次采样才能给出测量散布。同步对所有
     变体一致，变体间的相对比较不受影响。
     """
-    x = torch.randint(0, vocab, (batch_size, ctx), device=device)
+    _bench_gen = torch.Generator(device=device).manual_seed(42)
+    x = torch.randint(0, vocab, (batch_size, ctx), device=device,
+                      generator=_bench_gen)
     # 测的是生成式推理的 prefill：只需要最后一个位置的 logits。
     # 计算全词表 (B, T, V) logits 会掩盖注意力变体之间的真实差异。
     for _ in range(warmup):
@@ -317,7 +321,9 @@ def bench_decode_stats(
             "至少需要 2 才能包含 1 步纯 decode"
         )
     pf_len = max(1, min(ctx, room))
-    x = torch.randint(0, vocab, (1, pf_len), device=device)
+    _bench_gen = torch.Generator(device=device).manual_seed(42)
+    x = torch.randint(0, vocab, (1, pf_len), device=device,
+                      generator=_bench_gen)
 
     # 静态 KV 缓存：每层一次性预分配 (1, H, pf_len+decode_tokens-1, Dh)，
     # 逐 token 就地写入；与 generate 同源。缓存 dtype 与计算精度一致。
