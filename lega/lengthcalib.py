@@ -193,14 +193,14 @@ def collect_calibration_records(
             q = query_positions
             for layer_stats in stats:
                 layer = _integer(layer_stats.get("layer"), "layer", 0)
-                max_p = layer_stats["max_p"][:, :, -q:].float().cpu().numpy()
-                log_n = layer_stats["log_n"][-q:].float().cpu().numpy()
+                max_p = layer_stats["max_p"][:, :, -q:].detach().float().cpu().numpy()
+                log_n = layer_stats["log_n"][-q:].detach().float().cpu().numpy()
                 gate_g = layer_stats.get("g")
                 gate_logit = layer_stats.get("logit")
                 if gate_g is not None:
-                    gate_g = gate_g[:, :, -q:].float().cpu().numpy()
+                    gate_g = gate_g[:, :, -q:].detach().float().cpu().numpy()
                 if gate_logit is not None:
-                    gate_logit = gate_logit[:, :, -q:].float().cpu().numpy()
+                    gate_logit = gate_logit[:, :, -q:].detach().float().cpu().numpy()
                 for b, start in enumerate(batch_starts):
                     window = b0 + b
                     for head in range(max_p.shape[1]):
