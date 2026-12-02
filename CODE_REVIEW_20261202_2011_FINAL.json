@@ -1,0 +1,1969 @@
+{
+  "repo": "lega-attention",
+  "total_findings": 245,
+  "real_bugs": 245,
+  "methodology": 0,
+  "time": "2026-12-02T20:11:23.340653",
+  "findings": [
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/ablate.py",
+      "line": 2008,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/ablate.py",
+      "line": 2008,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/badcase.py",
+      "line": 122,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/badcase.py",
+      "line": 1194,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/badcase.py",
+      "line": 1196,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/badcase.py",
+      "line": 794,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/badcase.py",
+      "line": 796,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/badcase.py",
+      "line": 814,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/badcase.py",
+      "line": 1311,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/badcase.py",
+      "line": 816,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/curves.py",
+      "line": 857,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/data.py",
+      "line": 184,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/data.py",
+      "line": 1222,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/equivalence.py",
+      "line": 654,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/equivalence.py",
+      "line": 802,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/equivalence.py",
+      "line": 821,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/equivalence.py",
+      "line": 854,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/equivalence.py",
+      "line": 859,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/evaluate.py",
+      "line": 1174,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/evaluate.py",
+      "line": 1203,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/evaluate.py",
+      "line": 103,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/evaluate.py",
+      "line": 779,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/experiment.py",
+      "line": 344,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/experiment.py",
+      "line": 182,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/experiment.py",
+      "line": 286,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/experiment.py",
+      "line": 381,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/experiment.py",
+      "line": 385,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/experiment.py",
+      "line": 388,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/experiment.py",
+      "line": 393,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/experiment.py",
+      "line": 404,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/experiment.py",
+      "line": 425,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/experiment.py",
+      "line": 443,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/experiment.py",
+      "line": 214,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/experiment.py",
+      "line": 228,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/experiment.py",
+      "line": 383,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/missingness.py",
+      "line": 277,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/missingness.py",
+      "line": 280,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/missingness.py",
+      "line": 664,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/missingness.py",
+      "line": 668,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/missingness.py",
+      "line": 596,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/missingness.py",
+      "line": 666,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/missingness.py",
+      "line": 670,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/missingness.py",
+      "line": 283,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/missingness.py",
+      "line": 283,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/multiverse.py",
+      "line": 200,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/multiverse.py",
+      "line": 258,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/multiverse.py",
+      "line": 309,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/multiverse.py",
+      "line": 226,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/ngram.py",
+      "line": 778,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/postrun.py",
+      "line": 203,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/postrun.py",
+      "line": 215,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/preflight.py",
+      "line": 194,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/preflight.py",
+      "line": 170,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/preflight.py",
+      "line": 186,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/preflight.py",
+      "line": 248,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/reparameterization.py",
+      "line": 444,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 281,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 294,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1230,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1666,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 297,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1125,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1125,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1142,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1185,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1237,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1238,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1254,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1553,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1570,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1572,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1574,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1576,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1642,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1652,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1672,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 2040,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 2043,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1108,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1115,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1518,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1583,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1585,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1656,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1960,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 244,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 246,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1963,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1975,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1981,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1054,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1902,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1903,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/repro.py",
+      "line": 1999,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/ruler.py",
+      "line": 1425,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/sanity.py",
+      "line": 670,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/testreuse.py",
+      "line": 103,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/testreuse.py",
+      "line": 175,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/testreuse.py",
+      "line": 183,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/testreuse.py",
+      "line": 203,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/testreuse.py",
+      "line": 205,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/train.py",
+      "line": 1425,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/train.py",
+      "line": 1437,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/tuning.py",
+      "line": 839,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/tuning.py",
+      "line": 465,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/tuning.py",
+      "line": 334,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/datacheck/reports.py",
+      "line": 440,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/datacheck/reports.py",
+      "line": 667,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/datacheck/reports.py",
+      "line": 693,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/datacheck/reports.py",
+      "line": 449,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/datacheck/reports.py",
+      "line": 686,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 212,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 300,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 410,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 552,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 576,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 600,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 665,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 302,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 565,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 588,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 608,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 667,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 676,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 681,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 690,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 698,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 777,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 1401,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 726,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 744,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 1415,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 1423,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 1446,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 1475,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 1428,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 1457,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 1480,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 1546,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/conformance.py",
+      "line": 1548,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/planning.py",
+      "line": 2064,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/preparation.py",
+      "line": 158,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/preparation.py",
+      "line": 167,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/preparation.py",
+      "line": 255,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/preparation.py",
+      "line": 257,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/preparation.py",
+      "line": 259,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/preparation.py",
+      "line": 169,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/preparation.py",
+      "line": 179,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/design/preparation.py",
+      "line": 203,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/common.py",
+      "line": 399,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/common.py",
+      "line": 491,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/common.py",
+      "line": 493,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/common.py",
+      "line": 558,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/common.py",
+      "line": 1207,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/common.py",
+      "line": 2614,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/common.py",
+      "line": 1030,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/common.py",
+      "line": 2477,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/common.py",
+      "line": 2616,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/common.py",
+      "line": 2618,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/common.py",
+      "line": 1225,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/train.py",
+      "line": 18,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/train.py",
+      "line": 611,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/train.py",
+      "line": 617,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/baselines.py",
+      "line": 500,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/baselines.py",
+      "line": 1212,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/baselines.py",
+      "line": 1218,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/baselines.py",
+      "line": 1161,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/baselines.py",
+      "line": 844,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/baselines.py",
+      "line": 1155,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/baselines.py",
+      "line": 1157,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/comparisons.py",
+      "line": 2038,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/comparisons.py",
+      "line": 2940,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/comparisons.py",
+      "line": 2956,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/comparisons.py",
+      "line": 688,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/comparisons.py",
+      "line": 988,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/comparisons.py",
+      "line": 990,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/comparisons.py",
+      "line": 1523,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/comparisons.py",
+      "line": 1919,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/comparisons.py",
+      "line": 1921,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/comparisons.py",
+      "line": 2654,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/comparisons.py",
+      "line": 3128,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/comparisons.py",
+      "line": 3129,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/comparisons.py",
+      "line": 179,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/comparisons.py",
+      "line": 410,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/comparisons.py",
+      "line": 1610,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/comparisons.py",
+      "line": 1925,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/comparisons.py",
+      "line": 1926,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/comparisons.py",
+      "line": 2784,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 1834,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 2056,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 2119,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 1128,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 1485,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 2224,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 2235,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 2263,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 2288,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 2392,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 2036,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 2360,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 513,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 984,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 1185,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 2351,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 822,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 822,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 1039,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 1040,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 1041,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 1042,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 1197,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 962,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 1931,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/quality.py",
+      "line": 360,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/quality.py",
+      "line": 362,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/quality.py",
+      "line": 364,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/quality.py",
+      "line": 391,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/quality.py",
+      "line": 504,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/windows.py",
+      "line": 385,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/eval/windows.py",
+      "line": 378,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/report/sections.py",
+      "line": 2321,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/report/sections.py",
+      "line": 1413,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/report/sections.py",
+      "line": 1415,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/report/sections.py",
+      "line": 1607,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/report/sections.py",
+      "line": 1682,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/report/sections.py",
+      "line": 1716,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/report/sections.py",
+      "line": 1742,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/report/sections.py",
+      "line": 677,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/report/sections.py",
+      "line": 705,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/report/sections.py",
+      "line": 1678,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/report/summary.py",
+      "line": 225,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/report/summary.py",
+      "line": 251,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/report/summary.py",
+      "line": 850,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/report/summary.py",
+      "line": 1431,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/report/summary.py",
+      "line": 1463,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/report/summary.py",
+      "line": 1411,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/report/summary.py",
+      "line": 1449,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/report/summary.py",
+      "line": 1481,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/report/summary.py",
+      "line": 1785,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/report/summary.py",
+      "line": 1790,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/report/summary.py",
+      "line": 1986,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/report/summary.py",
+      "line": 1999,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/report/summary.py",
+      "line": 2004,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/report/summary.py",
+      "line": 1997,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/lega-attention/lega/pipeline/report/tables.py",
+      "line": 43,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    }
+  ]
+}
