@@ -541,7 +541,7 @@ def analyze_nested(payload, base_ctx: Optional[int] = None) -> Dict:
                     }
                 )
 
-        xs = [math.log2(c) for c in ctxs if stats[str(c)]["em"] is not None]
+        xs = [math.log2(max(c, 1e-12)) for c in ctxs if stats[str(c)]["em"] is not None]
         ys = [stats[str(c)]["em"] for c in ctxs if stats[str(c)]["em"] is not None]
         slope = _slope(xs, ys)
         positions = [
@@ -738,7 +738,7 @@ def compare_nested(candidate, reference) -> Dict:
             c_em.append(float(c_cell["em"]) if c_cell.get("em") is not None else None)
             r_em.append(float(r_cell["em"]) if r_cell.get("em") is not None else None)
         if all(v is not None for v in c_em + r_em):
-            xs = [math.log2(c) for c in common_ctx]
+            xs = [math.log2(max(c, 1e-12)) for c in common_ctx]
             cs = _slope(xs, c_em)
             rs = _slope(xs, r_em)
             slopes[growth] = {
