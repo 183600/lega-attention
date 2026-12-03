@@ -1057,7 +1057,7 @@ def run_ruler(
             pin_ev.synchronize()
         if pin_cap < n:
             pin_buf = torch.empty(n, dtype=torch.long, pin_memory=True)
-            # pin_buf.numpy() 与 pin_buf 共享存储；之后 pin_buf 永不重新分配
+            # pin_buf.detach().cpu().numpy() 与 pin_buf 共享存储；之后 pin_buf 永不重新分配
             # （容量不足时整体重建），视图生命周期安全。
             pin_np = pin_buf.cpu().numpy()
             pin_cap = n

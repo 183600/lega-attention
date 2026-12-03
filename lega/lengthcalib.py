@@ -219,9 +219,9 @@ def collect_calibration_records(
                                 "layer": int(layer),
                                 "head": int(head),
                                 "max_p": mp,
-                                "log_max_p": float(math.log(mp)),
+                                "log_max_p": float(math.log(max(mp, 1e-12))),
                                 "log_n": ln,
-                                "c": float(ln + math.log(mp)),
+                                "c": float(ln + math.log(max(mp, 1e-12))),
                             }
                             if gate_g is not None:
                                 g = _finite_float(gate_g[b, head, offset])
@@ -281,7 +281,7 @@ def _slope_from_groups(groups: List[dict]):
         values = np.asarray(group["values"], dtype=np.float64)
         if lengths.size < 2 or values.size != lengths.size:
             continue
-        x = np.log2(lengths)
+        x = np.log2(np.maximum(lengths, 1e-12))
         y = values
         xm = float(x.mean())
         ym = float(y.mean())
