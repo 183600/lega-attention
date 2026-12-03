@@ -181,7 +181,7 @@ def _pair_analysis(
             per_seed.append(rec)
             continue
         ratio = c_hit["step"] / r_hit["step"]
-        rec["log2_ratio"] = math.log2(ratio) if ratio > 0 else None
+        rec["log2_ratio"] = math.log2(max(ratio, 1e-12)) if ratio > 0 else None
         if rec["log2_ratio"] is not None and math.isfinite(rec["log2_ratio"]):
             log_ratios.append(rec["log2_ratio"])
         per_seed.append(rec)

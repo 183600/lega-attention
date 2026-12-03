@@ -1004,7 +1004,7 @@ def _betai(a: float, b: float, x: float) -> float:
     if x >= 1.0:
         return 1.0
     lbeta = math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b)
-    log_front = lbeta + a * math.log(x) + b * math.log1p(-x)
+    log_front = lbeta + a * math.log(max(x, 1e-12)) + b * math.log1p(-x)
     if log_front > 709.0:
         # Prefactor overflows; compute result in log-space to preserve
         # cancellation with the tiny continued fraction.  I_x ∈ [0,1].
@@ -1012,12 +1012,12 @@ def _betai(a: float, b: float, x: float) -> float:
             cf = _betacf(a, b, x)
             if cf <= 0.0:
                 return 0.0
-            lr = log_front + math.log(cf) - math.log(a)
+            lr = log_front + math.log(max(cf, 1e-12)) - math.log(max(a, 1e-12))
             return min(1.0, math.exp(lr)) if lr > -745.0 else 0.0
         cf = _betacf(b, a, 1.0 - x)
         if cf <= 0.0:
             return 1.0
-        lr = log_front + math.log(cf) - math.log(b)
+        lr = log_front + math.log(max(cf, 1e-12)) - math.log(max(b, 1e-12))
         return 1.0 - (min(1.0, math.exp(lr)) if lr > -745.0 else 0.0)
     front = math.exp(log_front) if log_front > -745.0 else 0.0
     if x < (a + 1.0) / (a + b + 2.0):
@@ -1136,7 +1136,7 @@ def student_t_two_sided_p(t: float, df: float) -> float:
     ratio = t2 / df
     if math.isinf(ratio):
         # t²/df 超出 float：x 下溢为 0；与上一种情形同样用 log_x 求值。
-        return _betai_small_x_log(a, 0.5, math.log(df if df > 0.0 else 1e-300) - math.log(t2))
+        return _betai_small_x_log(a, 0.5, math.log(df if df > 0.0 else 1e-300) - math.log(max(t2, 1e-12)))
     x = 1.0 / (1.0 + ratio)
     if x < 1.0:
         # 直接计算 I_x(df/2, 1/2)。不能改用互补量 y=t²/(df+t²) 再算
@@ -1527,7 +1527,7 @@ def min_detectable_effect(std_diff, n: int, alpha: float = 0.05, power: float = 
         root_n = math.sqrt(n)
     except OverflowError:
         try:
-            root_n = math.exp(0.5 * math.log(n))
+            root_n = math.exp(0.5 * math.log(max(n, 1e-12)))
         except (OverflowError, ValueError):
             return None
     if not math.isfinite(root_n) or root_n <= 0.0:
@@ -1583,7 +1583,7 @@ _MCNEMAR_EXACT_MAX = 100000
 def _mcnemar_normal_approx(n: int, k: int) -> float:
     """二项尾的双侧正态近似（连续性校正），用于超出精确枚举上限的计数。"""
     try:
-        sqrt_n = math.exp(0.5 * math.log(n))
+        sqrt_n = math.exp(0.5 * math.log(max(n, 1e-12)))
     except (OverflowError, ValueError):
         return 1.0
     if not math.isfinite(sqrt_n) or sqrt_n <= 0.0:
