@@ -174,7 +174,7 @@ def _grid(diffs, prior_scale, rope, n_delta, n_sigma):
         return None
     ss0 = float(np.sum(z * z))
 
-    log_sd = math.log(sd_z)
+    log_sd = math.log(max(sd_z, 1e-12))
     log_sigma = np.linspace(log_sd - _SIGMA_SPAN, log_sd + _SIGMA_SPAN, n_sigma)
     sigma = np.exp(log_sigma)
     loglik0 = (
@@ -192,7 +192,7 @@ def _grid(diffs, prior_scale, rope, n_delta, n_sigma):
         - sse / (2.0 * sigma[None, :] ** 2)
     )
 
-    log_l0 = _logsumexp(loglik0) - math.log(n_sigma)
+    log_l0 = _logsumexp(loglik0) - math.log(max(n_sigma, 1e-12))
     log_l1 = _logsumexp(loglik1.ravel()) - math.log(n_sigma * n_delta)
     log_bf10 = log_l1 - log_l0
 

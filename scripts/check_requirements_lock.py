@@ -53,7 +53,7 @@ try:
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(SEED)
 except ImportError:
-    pass
+    pass  # noqa: intentionally swallowed exception
 
 
 # 构建工具本身不属于运行时依赖栈：pip/setuptools/wheel 在镜像里可以按任意
