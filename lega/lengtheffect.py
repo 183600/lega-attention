@@ -371,7 +371,7 @@ def log2_slope(contexts, values):
     pairs = _validated_pairs(contexts, values)
     if pairs is None:
         return None
-    xs = [math.log2(c) for c, _ in pairs]
+    xs = [math.log2(max(c, 1e-12)) for c, _ in pairs]
     ys = [v for _, v in pairs]
     mx = _mean(xs)
     my = _mean(ys)
