@@ -1,0 +1,3290 @@
+{
+  "repo": "lega-attention",
+  "files_reviewed": 164,
+  "total_findings": 410,
+  "high": 84,
+  "medium": 249,
+  "low": 77,
+  "findings": [
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 346,
+      "severity": "high",
+      "category": "gradient",
+      "description": ".item() called on tensor in loss computation - breaks gradient flow",
+      "suggestion": "Remove .item() call; use tensor directly for backpropagation"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_model.py",
+      "line": 744,
+      "severity": "high",
+      "category": "gradient",
+      "description": ".item() called on tensor in loss computation - breaks gradient flow",
+      "suggestion": "Remove .item() call; use tensor directly for backpropagation"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/bayes.py",
+      "line": 177,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: log_sd = math.log(sd_z)",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/bayes.py",
+      "line": 177,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: log_sd = math.log(sd_z)",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/bayes.py",
+      "line": 181,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: -0.5 * n * math.log(2.0 * math.pi) - n * log_sigma - ss0 / (2.0 * sigma**2)",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/bayes.py",
+      "line": 181,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: -0.5 * n * math.log(2.0 * math.pi) - n * log_sigma - ss0 / (2.0 * sigma**2)",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/bayes.py",
+      "line": 190,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: -0.5 * n * math.log(2.0 * math.pi)",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/bayes.py",
+      "line": 190,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: -0.5 * n * math.log(2.0 * math.pi)",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/bayes.py",
+      "line": 195,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: log_l0 = _logsumexp(loglik0) - math.log(n_sigma)",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/bayes.py",
+      "line": 195,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: log_l0 = _logsumexp(loglik0) - math.log(n_sigma)",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/bayes.py",
+      "line": 196,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: log_l1 = _logsumexp(loglik1.ravel()) - math.log(n_sigma * n_delta)",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/bayes.py",
+      "line": 196,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: log_l1 = _logsumexp(loglik1.ravel()) - math.log(n_sigma * n_delta)",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/bayes.py",
+      "line": 278,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: if log_bf10 >= math.log(100.0):",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/bayes.py",
+      "line": 278,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: if log_bf10 >= math.log(100.0):",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/bayes.py",
+      "line": 280,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: if log_bf10 >= math.log(30.0):",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/bayes.py",
+      "line": 280,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: if log_bf10 >= math.log(30.0):",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/bayes.py",
+      "line": 282,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: if log_bf10 >= math.log(10.0):",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/bayes.py",
+      "line": 282,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: if log_bf10 >= math.log(10.0):",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/bayes.py",
+      "line": 284,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: if log_bf10 > math.log(3.0):",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/bayes.py",
+      "line": 284,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: if log_bf10 > math.log(3.0):",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/bayes.py",
+      "line": 286,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: if log_bf10 >= -math.log(3.0):",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/bayes.py",
+      "line": 286,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: if log_bf10 >= -math.log(3.0):",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/bayes.py",
+      "line": 288,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: if log_bf10 > -math.log(10.0):",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/bayes.py",
+      "line": 288,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: if log_bf10 > -math.log(10.0):",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/bayes.py",
+      "line": 290,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: if log_bf10 > -math.log(30.0):",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/bayes.py",
+      "line": 290,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: if log_bf10 > -math.log(30.0):",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/bayes.py",
+      "line": 292,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: if log_bf10 > -math.log(100.0):",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/bayes.py",
+      "line": 292,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: if log_bf10 > -math.log(100.0):",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/equivalence.py",
+      "line": 598,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: log_rel = math.log(rel)",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/equivalence.py",
+      "line": 598,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: log_rel = math.log(rel)",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/equivalence.py",
+      "line": 605,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: log_rel = math.log(rel)",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/equivalence.py",
+      "line": 605,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: log_rel = math.log(rel)",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/factorial.py",
+      "line": 105,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: return -math.log(value)",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/factorial.py",
+      "line": 105,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: return -math.log(value)",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/lengthcalib.py",
+      "line": 222,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: \"log_max_p\": float(math.log(mp)),",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/lengthcalib.py",
+      "line": 222,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: \"log_max_p\": float(math.log(mp)),",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/lengthcalib.py",
+      "line": 224,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: \"c\": float(ln + math.log(mp)),",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/lengthcalib.py",
+      "line": 224,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: \"c\": float(ln + math.log(mp)),",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/sanity.py",
+      "line": 397,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: \"log_vocab\": math.log(model.vocab_size),",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/sanity.py",
+      "line": 397,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: \"log_vocab\": math.log(model.vocab_size),",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/sanity.py",
+      "line": 649,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: log_vocab = math.log(model.vocab_size)",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/sanity.py",
+      "line": 649,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: log_vocab = math.log(model.vocab_size)",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/train.py",
+      "line": 1869,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: wb.log(",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/train.py",
+      "line": 2046,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: wb.log(",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/utils.py",
+      "line": 1015,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: lr = log_front + math.log(cf) - math.log(a)",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/utils.py",
+      "line": 1015,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: lr = log_front + math.log(cf) - math.log(a)",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/utils.py",
+      "line": 1020,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: lr = log_front + math.log(cf) - math.log(b)",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/utils.py",
+      "line": 1020,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: lr = log_front + math.log(cf) - math.log(b)",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/utils.py",
+      "line": 1530,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: root_n = math.exp(0.5 * math.log(n))",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/utils.py",
+      "line": 1530,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: root_n = math.exp(0.5 * math.log(n))",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/utils.py",
+      "line": 1586,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: sqrt_n = math.exp(0.5 * math.log(n))",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/utils.py",
+      "line": 1586,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: sqrt_n = math.exp(0.5 * math.log(n))",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py",
+      "line": 293,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: expected = math.log(0.8 / 0.2)",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py",
+      "line": 293,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: expected = math.log(0.8 / 0.2)",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py",
+      "line": 329,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: log_n = torch.full((1, 1, 4), math.log(4.0))",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py",
+      "line": 329,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: log_n = torch.full((1, 1, 4), math.log(4.0))",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 134,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: log_n = torch.full((1, 1, 1), math.log(8.0))",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 134,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: log_n = torch.full((1, 1, 1), math.log(8.0))",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_pipeline_sampling.py",
+      "line": 785,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: \"val_loss\": math.log(17.0),",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_pipeline_sampling.py",
+      "line": 785,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: \"val_loss\": math.log(17.0),",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_pipeline_sampling.py",
+      "line": 863,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: \"val_loss\": math.log(10.0),",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_pipeline_sampling.py",
+      "line": 863,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: \"val_loss\": math.log(10.0),",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_reparameterization.py",
+      "line": 129,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: log_n = torch.full((1, 1, 1), math.log(8.0))",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_reparameterization.py",
+      "line": 129,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: log_n = torch.full((1, 1, 1), math.log(8.0))",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_reparameterization.py",
+      "line": 131,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: (\"lega_raw_conc_only\", 0.5 * math.log(0.25)),",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_reparameterization.py",
+      "line": 131,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: (\"lega_raw_conc_only\", 0.5 * math.log(0.25)),",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_reparameterization.py",
+      "line": 132,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: (\"lega_raw_no_query\", 0.5 * math.log(0.25) - 0.25 * math.log(8.0)),",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_reparameterization.py",
+      "line": 132,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: (\"lega_raw_no_query\", 0.5 * math.log(0.25) - 0.25 * math.log(8.0)),",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/design/power.py",
+      "line": 127,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: root = math.exp(0.5 * math.log(n))",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/design/power.py",
+      "line": 127,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: root = math.exp(0.5 * math.log(n))",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/eval/comparisons.py",
+      "line": 2521,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: (s, math.log(a), math.log(b)) for s, a, b in ppl_obs if a > 0 and b > 0",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/eval/comparisons.py",
+      "line": 2521,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: (s, math.log(a), math.log(b)) for s, a, b in ppl_obs if a > 0 and b > 0",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/eval/curves.py",
+      "line": 25,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: log_vocab = _math.log(vocab)",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/eval/curves.py",
+      "line": 25,
+      "severity": "high",
+      "category": "numerical",
+      "description": "log() call without zero-protection: log_vocab = _math.log(vocab)",
+      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/experiment.py",
+      "line": 1,
+      "severity": "high",
+      "category": "runtime",
+      "description": "File uses torch but doesn't import it",
+      "suggestion": "Add 'import torch' at the top of the file"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/lengtheffect.py",
+      "line": 1,
+      "severity": "high",
+      "category": "runtime",
+      "description": "File uses torch but doesn't import it",
+      "suggestion": "Add 'import torch' at the top of the file"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/positional.py",
+      "line": 1,
+      "severity": "high",
+      "category": "runtime",
+      "description": "File uses torch but doesn't import it",
+      "suggestion": "Add 'import torch' at the top of the file"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_artifacts.py",
+      "line": 1,
+      "severity": "high",
+      "category": "runtime",
+      "description": "File uses torch but doesn't import it",
+      "suggestion": "Add 'import torch' at the top of the file"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_docker_repro.py",
+      "line": 1,
+      "severity": "high",
+      "category": "runtime",
+      "description": "File uses torch but doesn't import it",
+      "suggestion": "Add 'import torch' at the top of the file"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_experiment.py",
+      "line": 1,
+      "severity": "high",
+      "category": "runtime",
+      "description": "File uses torch but doesn't import it",
+      "suggestion": "Add 'import torch' at the top of the file"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_lengthcalib.py",
+      "line": 1,
+      "severity": "high",
+      "category": "runtime",
+      "description": "File uses torch but doesn't import it",
+      "suggestion": "Add 'import torch' at the top of the file"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_pipeline_audit.py",
+      "line": 1,
+      "severity": "high",
+      "category": "runtime",
+      "description": "File uses torch but doesn't import it",
+      "suggestion": "Add 'import torch' at the top of the file"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_pipeline_train.py",
+      "line": 1,
+      "severity": "high",
+      "category": "runtime",
+      "description": "File uses torch but doesn't import it",
+      "suggestion": "Add 'import torch' at the top of the file"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/report/sections.py",
+      "line": 1,
+      "severity": "high",
+      "category": "runtime",
+      "description": "File uses torch but doesn't import it",
+      "suggestion": "Add 'import torch' at the top of the file"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/ablate.py",
+      "line": 954,
+      "severity": "medium",
+      "category": "logic",
+      "description": ".detach() called on already-scalar value - possible logic error",
+      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/lengthcalib.py",
+      "line": 196,
+      "severity": "medium",
+      "category": "logic",
+      "description": ".detach() called on already-scalar value - possible logic error",
+      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/lengthcalib.py",
+      "line": 197,
+      "severity": "medium",
+      "category": "logic",
+      "description": ".detach() called on already-scalar value - possible logic error",
+      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/lengthcalib.py",
+      "line": 201,
+      "severity": "medium",
+      "category": "logic",
+      "description": ".detach() called on already-scalar value - possible logic error",
+      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/lengthcalib.py",
+      "line": 203,
+      "severity": "medium",
+      "category": "logic",
+      "description": ".detach() called on already-scalar value - possible logic error",
+      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/lengthppl.py",
+      "line": 191,
+      "severity": "medium",
+      "category": "logic",
+      "description": ".detach() called on already-scalar value - possible logic error",
+      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/sanity.py",
+      "line": 607,
+      "severity": "medium",
+      "category": "logic",
+      "description": ".detach() called on already-scalar value - possible logic error",
+      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/sanity.py",
+      "line": 636,
+      "severity": "medium",
+      "category": "logic",
+      "description": ".detach() called on already-scalar value - possible logic error",
+      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/sanity.py",
+      "line": 208,
+      "severity": "medium",
+      "category": "logic",
+      "description": ".detach() called on already-scalar value - possible logic error",
+      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/train.py",
+      "line": 929,
+      "severity": "medium",
+      "category": "logic",
+      "description": ".detach() called on already-scalar value - possible logic error",
+      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/train.py",
+      "line": 1024,
+      "severity": "medium",
+      "category": "logic",
+      "description": ".detach() called on already-scalar value - possible logic error",
+      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/train.py",
+      "line": 1027,
+      "severity": "medium",
+      "category": "logic",
+      "description": ".detach() called on already-scalar value - possible logic error",
+      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/train.py",
+      "line": 931,
+      "severity": "medium",
+      "category": "logic",
+      "description": ".detach() called on already-scalar value - possible logic error",
+      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py",
+      "line": 283,
+      "severity": "medium",
+      "category": "logic",
+      "description": ".detach() called on already-scalar value - possible logic error",
+      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py",
+      "line": 288,
+      "severity": "medium",
+      "category": "logic",
+      "description": ".detach() called on already-scalar value - possible logic error",
+      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py",
+      "line": 296,
+      "severity": "medium",
+      "category": "logic",
+      "description": ".detach() called on already-scalar value - possible logic error",
+      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py",
+      "line": 443,
+      "severity": "medium",
+      "category": "logic",
+      "description": ".detach() called on already-scalar value - possible logic error",
+      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 116,
+      "severity": "medium",
+      "category": "logic",
+      "description": ".detach() called on already-scalar value - possible logic error",
+      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_model.py",
+      "line": 861,
+      "severity": "medium",
+      "category": "logic",
+      "description": ".detach() called on already-scalar value - possible logic error",
+      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/ablate.py",
+      "line": 91,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/ablate.py",
+      "line": 1578,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/ablate.py",
+      "line": 1602,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/analysis.py",
+      "line": 411,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: max_p 来自 softmax、g 来自 sigmoid，越界值只可能是损坏/伪造记录。",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/attention.py",
+      "line": 400,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: 训练态显式路径的 softmax 反向依赖其输出，保留的是输出概率本身：AMP",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/attention.py",
+      "line": 401,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: （autocast）与 CPU 下 softmax 强制升 fp32，因此即使输入为 fp16/bf16，",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/attention.py",
+      "line": 1198,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: def _softmax_reuse(self, att: torch.Tensor) -> torch.Tensor:",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/attention.py",
+      "line": 1223,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: 的 max_j p_j（null 变体已按联合 softmax 口径并入空槽）；conc_stat 为",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/attention.py",
+      "line": 1230,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: 全块不可见的尾列既不参与打分也不参与 softmax，数学上与先算全量再做整列",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/attention.py",
+      "line": 1238,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: o = (softmax(att) @ v) * (1 - p_null) + p_null * v_null",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/attention.py",
+      "line": 1239,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: 与先 cat 再做联合 softmax 的语义逐项等价（softmax/cat 的尺度因子恰好",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/attention.py",
+      "line": 1265,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: p = self._softmax_reuse(att)",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/attention.py",
+      "line": 1628,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: S = n_real  # null 槽以 lse(a·w_null) 解析地计入 softmax 归一化",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/attention.py",
+      "line": 1859,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: p = self._softmax_reuse(att)",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/budget_sensitivity.py",
+      "line": 177,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/curves.py",
+      "line": 1033,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: \"训练已失效：按数据 → 代码(log(0)/除零/softmax 溢出) → 混合精度下溢 \"",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/discovery.py",
+      "line": 189,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/discovery.py",
+      "line": 266,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/discovery.py",
+      "line": 284,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/discovery.py",
+      "line": 286,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/doc_strata.py",
+      "line": 45,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/doc_strata.py",
+      "line": 201,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/evaluate.py",
+      "line": 660,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/evaluate.py",
+      "line": 779,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/evaluate.py",
+      "line": 783,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/length_null.py",
+      "line": 49,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: raise ValueError(f\"长度必须 >= 2（否则 softmax 只有一项），收到 {value}\")",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/length_null.py",
+      "line": 109,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: \"\"\"返回 ``n_trials`` 个 c = log(n) + log(max softmax p) 样本。\"\"\"",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/model.py",
+      "line": 131,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: 前向逐块计算 logits 与 loss，并按 softmax - onehot 的闭式解在同一分块",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/model.py",
+      "line": 177,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: \"\"\"逐位置 CE 的闭式计算：softmax 就地写入 lcf，按目标位置取概率再取",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/model.py",
+      "line": 180,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: 与 F.cross_entropy(reduction=\"none\") 数值等价（softmax 内部 max 平移，",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/model.py",
+      "line": 181,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: 数值稳定）。softmax 就地写入 lcf，调用方可直接把它用作 dL/dlogits",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/model.py",
+      "line": 182,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: 的 softmax 项（cross-entropy 对 logits 的梯度 = softmax - onehot），",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/multiverse.py",
+      "line": 23,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/postrun.py",
+      "line": 95,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/postrun.py",
+      "line": 96,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/postrun.py",
+      "line": 309,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/sample_efficiency.py",
+      "line": 47,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/sample_efficiency.py",
+      "line": 245,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/testreuse.py",
+      "line": 69,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/testreuse.py",
+      "line": 79,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/testreuse.py",
+      "line": 108,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/testreuse.py",
+      "line": 109,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/train.py",
+      "line": 106,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: \"\"\"按模块在计算图中的位置给出 log(0)/除零/softmax 溢出的排查指向。\"\"\"",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/train.py",
+      "line": 112,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: \"（已 clamp_min(1e-30)）、score 缩放、除零与 softmax 溢出\"",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/train.py",
+      "line": 177,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: 而来，还是某个算子在**有限输入**上产生（log(0)、除零、softmax 溢出、",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/train.py",
+      "line": 182,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: 排查指向（softmax/log/归一化/投影）；",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/train.py",
+      "line": 184,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: 更早的算子（如 attention 内部的函数式 softmax/log）；",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/train.py",
+      "line": 264,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: \"输入数据，按模块名检查该模块内部的 log/除零/softmax 路径\"",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/train.py",
+      "line": 528,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: \"除零与 softmax 数值溢出路径；注意力核心 → 检查 score 缩放；\"",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/train.py",
+      "line": 531,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: \"交叉熵经 log_softmax（数值稳定），除法处均有 clamp_min 兜底\"",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/train.py",
+      "line": 648,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: \"的模块）再对照非有限参数列表，复核该层 log(0)/除零/softmax 溢出路径\"",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/utils.py",
+      "line": 1368,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_ablation_methods.py",
+      "line": 13,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_analysis.py",
+      "line": 498,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: \"\"\"max_p/g 越界不可能来自 softmax/sigmoid，不能伪造集中率或完美校准。\"\"\"",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 12,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 53,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: torch.nn.init.zeros_(m.wk.weight)  # q·k = 0 → softmax 均匀",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 546,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: \"\"\"null_zero 的 SDPA 快路也必须并入空槽，不能只对真实键做 softmax。",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_controlled_dimension.py",
+      "line": 15,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_controlled_dimension.py",
+      "line": 21,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_controlled_dimension.py",
+      "line": 186,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py",
+      "line": 461,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py",
+      "line": 466,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py",
+      "line": 468,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py",
+      "line": 480,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py",
+      "line": 482,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py",
+      "line": 531,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py",
+      "line": 1285,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py",
+      "line": 1307,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py",
+      "line": 1316,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py",
+      "line": 1345,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py",
+      "line": 1349,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_design.py",
+      "line": 896,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_dose_response.py",
+      "line": 7,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_evaluate.py",
+      "line": 660,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_evaluate.py",
+      "line": 706,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_evaluate.py",
+      "line": 724,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_ledger_integrity.py",
+      "line": 101,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_nan_checklist.py",
+      "line": 277,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: print(\"  [ok] 排查步骤 2（代码）：NaN 参数定位到具体层 + log(0)/softmax 指引\")",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_ngram.py",
+      "line": 350,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_ngram.py",
+      "line": 378,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_ngram.py",
+      "line": 389,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_pipeline_audit.py",
+      "line": 7,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_pipeline_audit.py",
+      "line": 1094,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: softmax 的 lega 因而实现路径不同。旧实现只在“键存在”时才比较，导致",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_pipeline_baselines.py",
+      "line": 9,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_pipeline_factorial.py",
+      "line": 7,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_pipeline_pilot.py",
+      "line": 5,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_pipeline_pilot.py",
+      "line": 42,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_pipeline_pilot.py",
+      "line": 92,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_pipeline_ruler.py",
+      "line": 7,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_pipeline_sampling.py",
+      "line": 8,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_plots.py",
+      "line": 391,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_plots.py",
+      "line": 430,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_plots.py",
+      "line": 522,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_plots.py",
+      "line": 599,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_postrun.py",
+      "line": 156,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_postrun.py",
+      "line": 160,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_postrun.py",
+      "line": 162,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_reparameterization.py",
+      "line": 7,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_repro.py",
+      "line": 1168,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_tuning.py",
+      "line": 12,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_utils.py",
+      "line": 6,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_utils.py",
+      "line": 510,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_utils.py",
+      "line": 596,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_utils.py",
+      "line": 602,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_utils.py",
+      "line": 605,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_utils.py",
+      "line": 665,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_utils.py",
+      "line": 668,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_utils.py",
+      "line": 671,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_utils.py",
+      "line": 674,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_utils.py",
+      "line": 678,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_utils.py",
+      "line": 683,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_utils.py",
+      "line": 687,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_utils.py",
+      "line": 713,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_utils.py",
+      "line": 715,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_utils.py",
+      "line": 718,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_utils.py",
+      "line": 721,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_utils.py",
+      "line": 723,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_utils.py",
+      "line": 726,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_utils.py",
+      "line": 733,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_utils.py",
+      "line": 838,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/datacheck/reports.py",
+      "line": 130,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/datacheck/reports.py",
+      "line": 140,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/datacheck/reports.py",
+      "line": 1037,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/datacheck/reports.py",
+      "line": 1054,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/datacheck/reports.py",
+      "line": 1058,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/datacheck/reports.py",
+      "line": 1066,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/datacheck/reports.py",
+      "line": 1067,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/design/conformance.py",
+      "line": 329,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/design/conformance.py",
+      "line": 339,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/design/conformance.py",
+      "line": 349,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/design/conformance.py",
+      "line": 353,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/design/conformance.py",
+      "line": 354,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/common.py",
+      "line": 1953,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/common.py",
+      "line": 1954,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/common.py",
+      "line": 1956,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/common.py",
+      "line": 1958,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/datacheck.py",
+      "line": 415,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "softmax without explicit dim parameter: + \"。含集中度项的变体必须走显式 softmax，而其它变体走 SDPA，\"",
+      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/train.py",
+      "line": 316,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/train.py",
+      "line": 536,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/train.py",
+      "line": 537,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/train.py",
+      "line": 1285,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/train.py",
+      "line": 1286,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/eval/baselines.py",
+      "line": 365,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/eval/baselines.py",
+      "line": 666,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/eval/comparisons.py",
+      "line": 2110,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/eval/comparisons.py",
+      "line": 2842,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/eval/comparisons.py",
+      "line": 3151,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/eval/comparisons.py",
+      "line": 3154,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 45,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 200,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 228,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 654,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 686,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 837,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 1070,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 1269,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 1273,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 1308,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 1319,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 1336,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 1340,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/eval/factorial.py",
+      "line": 1372,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/eval/stats.py",
+      "line": 673,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/eval/stats.py",
+      "line": 713,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/eval/stats.py",
+      "line": 750,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/report/summary.py",
+      "line": 52,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/pipeline/report/summary.py",
+      "line": 2000,
+      "severity": "medium",
+      "category": "methodology",
+      "description": "Statistical test without effect size reporting",
+      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/ablate.py",
+      "line": 1311,
+      "severity": "medium",
+      "category": "numerical",
+      "description": "Potential division by zero without protection: out.append([float(v) for v in (sums[li] / counts[li]).tolist()])",
+      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/factorial.py",
+      "line": 231,
+      "severity": "medium",
+      "category": "numerical",
+      "description": "Potential division by zero without protection: share = f / total",
+      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/lengthcalib.py",
+      "line": 347,
+      "severity": "medium",
+      "category": "numerical",
+      "description": "Potential division by zero without protection: (neg * arr.size + 1.0) / (arr.size + 1.0),",
+      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/lengthcalib.py",
+      "line": 348,
+      "severity": "medium",
+      "category": "numerical",
+      "description": "Potential division by zero without protection: (pos * arr.size + 1.0) / (arr.size + 1.0),",
+      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/lengthppl.py",
+      "line": 322,
+      "severity": "medium",
+      "category": "numerical",
+      "description": "Potential division by zero without protection: (np.sum(np.abs(centered) >= abs(float(observed))) + 1.0) / (arr.size + 1.0)",
+      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/positional.py",
+      "line": 163,
+      "severity": "medium",
+      "category": "numerical",
+      "description": "Potential division by zero without protection: mean_nll = total_nll / total_valid",
+      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/uncertainty.py",
+      "line": 54,
+      "severity": "medium",
+      "category": "numerical",
+      "description": "Potential division by zero without protection: share = float(value / total)",
+      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/utils.py",
+      "line": 1150,
+      "severity": "medium",
+      "category": "numerical",
+      "description": "Potential division by zero without protection: y = ratio / (1.0 + ratio)",
+      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/ablate.py",
+      "line": 1032,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/ablate.py",
+      "line": 1172,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/ablate.py",
+      "line": 1272,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/ablate.py",
+      "line": 1444,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/attention.py",
+      "line": 609,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/attention.py",
+      "line": 794,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/evaluate.py",
+      "line": 115,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/latency.py",
+      "line": 606,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/model.py",
+      "line": 833,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/model.py",
+      "line": 1184,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/output_ablation.py",
+      "line": 260,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/sanity.py",
+      "line": 101,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/sanity.py",
+      "line": 647,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/train.py",
+      "line": 158,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/train.py",
+      "line": 831,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_analysis.py",
+      "line": 45,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_analysis.py",
+      "line": 105,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 237,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 302,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 369,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 405,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 406,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 430,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 562,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 563,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 564,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 669,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 670,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 723,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_evaluate.py",
+      "line": 43,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_evaluate.py",
+      "line": 115,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_evaluate.py",
+      "line": 354,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_evaluate.py",
+      "line": 477,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_latency.py",
+      "line": 64,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_latency.py",
+      "line": 86,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_latency.py",
+      "line": 196,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_lengthcalib.py",
+      "line": 133,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_lengthppl.py",
+      "line": 69,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_lengthppl.py",
+      "line": 110,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_model.py",
+      "line": 117,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_model.py",
+      "line": 138,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_model.py",
+      "line": 179,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_model.py",
+      "line": 233,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_model.py",
+      "line": 243,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_model.py",
+      "line": 277,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_model.py",
+      "line": 316,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_model.py",
+      "line": 469,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_model.py",
+      "line": 672,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_model.py",
+      "line": 682,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_nested.py",
+      "line": 253,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_output_ablation.py",
+      "line": 23,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_ruler.py",
+      "line": 281,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_ruler.py",
+      "line": 328,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_ruler.py",
+      "line": 398,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_ruler.py",
+      "line": 642,
+      "severity": "medium",
+      "category": "security",
+      "description": "eval/exec usage found - potential security and reproducibility risk",
+      "suggestion": "Replace eval/exec with explicit code where possible"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/lega/analysis.py",
+      "line": 1330,
+      "severity": "low",
+      "category": "maintenance",
+      "description": "Unresolved marker: # BUG FIX: mask must cover all records (length n_records), not just",
+      "suggestion": "Address or document this known issue"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_datacheck_exact_ngram.py",
+      "line": 19,
+      "severity": "low",
+      "category": "reproducibility",
+      "description": "Random operation without visible seed setting",
+      "suggestion": "Ensure random seed is set for reproducibility in experiments"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_artifacts.py",
+      "line": 359,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_artifacts.py",
+      "line": 387,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 69,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 380,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 630,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 631,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 634,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 657,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 674,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 684,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 686,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_attention.py",
+      "line": 713,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_badcase.py",
+      "line": 1768,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_controlled_dimension.py",
+      "line": 50,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_controlled_dimension.py",
+      "line": 63,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_controlled_dimension.py",
+      "line": 111,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_controlled_dimension.py",
+      "line": 166,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_controlled_dimension.py",
+      "line": 167,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_controlled_dimension.py",
+      "line": 177,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_controlled_dimension.py",
+      "line": 182,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_controlled_dimension.py",
+      "line": 183,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py",
+      "line": 113,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py",
+      "line": 211,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py",
+      "line": 213,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_datacheck_bins.py",
+      "line": 214,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py",
+      "line": 1236,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_datacheck_protocol.py",
+      "line": 1445,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_design.py",
+      "line": 222,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_design.py",
+      "line": 223,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_design.py",
+      "line": 281,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_design.py",
+      "line": 282,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_design.py",
+      "line": 283,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_discovery.py",
+      "line": 84,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_discovery.py",
+      "line": 107,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_discovery.py",
+      "line": 110,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_discovery.py",
+      "line": 209,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_discovery.py",
+      "line": 213,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_discovery.py",
+      "line": 222,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_doc_strata.py",
+      "line": 140,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_early_stop.py",
+      "line": 120,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_early_stop.py",
+      "line": 121,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_early_stop.py",
+      "line": 122,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_early_stop.py",
+      "line": 295,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_experiment.py",
+      "line": 103,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_length_effect.py",
+      "line": 787,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_length_effect.py",
+      "line": 806,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_length_effect.py",
+      "line": 807,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_model.py",
+      "line": 237,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_model.py",
+      "line": 261,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_model.py",
+      "line": 301,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_model.py",
+      "line": 303,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_model.py",
+      "line": 306,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_model.py",
+      "line": 321,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_model.py",
+      "line": 475,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_model.py",
+      "line": 476,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_model.py",
+      "line": 687,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_model.py",
+      "line": 847,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_model.py",
+      "line": 851,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_model.py",
+      "line": 915,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_model.py",
+      "line": 917,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_multiverse.py",
+      "line": 82,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_multiverse.py",
+      "line": 83,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_nan_checklist.py",
+      "line": 608,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_ngram.py",
+      "line": 128,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_pipeline_baselines.py",
+      "line": 361,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_pipeline_baselines.py",
+      "line": 453,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_pipeline_baselines.py",
+      "line": 832,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_pipeline_report.py",
+      "line": 2212,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_probe.py",
+      "line": 188,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_repo_hygiene.py",
+      "line": 89,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_repo_hygiene.py",
+      "line": 109,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_repro.py",
+      "line": 1816,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_sanity.py",
+      "line": 140,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_sanity.py",
+      "line": 141,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    },
+    {
+      "file": "/root/userdata/workspace/lega-attention/tests/test_sanity.py",
+      "line": 167,
+      "severity": "low",
+      "category": "robustness",
+      "description": "assert used for shape/size validation - disabled with -O flag",
+      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+    }
+  ]
+}
