@@ -1870,7 +1870,6 @@ class CausalSelfAttention(nn.Module):
                 # max_j p_j 直接取 softmax 输出的行最大值（在 dropout 之前）。
                 # stats_argmax=False（轻量诊断，如验证评测只需要 g）时不计算
                 # argmax；不含集中度项的变体（qgate 等）此时也不必计算 max_p/log_n。
-                full_stats = bool(need_stats) and stats_argmax
                 # log n 在门控含集中度项（c 的定义需要 n）或长度项时需要；
                 # 完整诊断也计算。注意 lega_no_len/lega_conc_only 虽无 b*log n，
                 # 但 a*c 仍需要 log n。
