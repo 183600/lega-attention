@@ -176,7 +176,7 @@ def _mean(values):
     if math.isfinite(total):
         return total / max(len(values), 1)
     scale = max(abs(value) for value in values)
-    if np.isclose(scale, 0.0):
+    if scale == 0.0:
         return 0.0
     if not math.isfinite(scale):
         return None

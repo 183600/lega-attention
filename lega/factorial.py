@@ -157,7 +157,7 @@ def shapley_values(values: Mapping[str, float]) -> Dict[str, float]:
     # 有限项随后互相抵消，朴素累加也会留下 inf/nan。Shapley 值对价值函数
     # 是尺度线性齐次的：先按最大绝对值缩放再还原，只影响舍入，不改变真值。
     scale = max(abs(val) for val in v.values())
-    if np.isclose(scale, 0.0):
+    if scale == 0.0:
         return phi
     scaled = _raw({c: val / scale for c, val in v.items()})
     out = {}

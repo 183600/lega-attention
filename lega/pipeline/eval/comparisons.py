@@ -630,7 +630,7 @@ def _fmt_bf(value, log_value=None) -> str:
         if log_f is not None and log_f < 0.0:
             return "<1e-300"
         return "-"
-    if np.isclose(f, 0.0):
+    if f == 0.0:
         return "<1e-300"
     if f >= 1000.0 or f < 0.001:
         return f"{f:.2e}"

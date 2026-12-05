@@ -205,7 +205,7 @@ def gradient_coverage(model) -> dict:
             missing.append(name)
         elif not bool(torch.isfinite(g).all()):
             nonfinite.append(name)
-        elif np.isclose(float(g.detach().abs().max()), 0.0):
+        elif float(g.detach().abs().max()) == 0.0:
             if name in expected:
                 expected_zero.append(name)
             else:
