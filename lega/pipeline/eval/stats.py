@@ -1,5 +1,6 @@
 """跨种子统计、RULER 长度/样例统计。"""
 
+import numpy as np
 from collections import Counter
 
 from .._shared import _install as _shared_install

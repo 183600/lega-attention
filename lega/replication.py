@@ -36,6 +36,8 @@
 import math
 from numbers import Real
 
+import numpy as np
+
 from .utils import mean_std, student_t_two_sided_p
 
 DEFAULT_ALPHA = 0.05

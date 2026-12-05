@@ -1,5 +1,6 @@
 """文本清洗、精确/近似去污染。"""
 
+import numpy as np
 from ._shared import _install as _shared_install
 # NOTE: Module-level seed setting removed to prevent silent RNG state
 # reset on import. Use the centralized seed function at the experiment

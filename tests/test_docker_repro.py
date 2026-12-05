@@ -22,6 +22,7 @@ fail-closed 环境闸门（``lega.repro.environment_gate``）会在正式实验�
     因为镜像构建与流水线都依赖它做 fail-closed 判定。
 """
 
+import numpy as np
 import os
 import re
 import sys

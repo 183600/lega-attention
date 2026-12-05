@@ -1,3 +1,5 @@
+import numpy as np
+
 """Independent code review — 2026-11-21 (fourth pass)
 
 Scope: full repository audit of all 167 Python files.

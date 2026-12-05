@@ -1,5 +1,6 @@
 """简单统计/线性探针基线与基线合理性渲染。"""
 
+import numpy as np
 from .._shared import _install as _shared_install
 
 _shared_install(globals())

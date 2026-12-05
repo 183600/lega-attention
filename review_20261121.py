@@ -1,3 +1,5 @@
+import numpy as np
+
 """Independent deep code review — 2026-11-21
 
 Review scope:

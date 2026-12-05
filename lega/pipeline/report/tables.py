@@ -1,5 +1,6 @@
 """汇总报告渲染（第三部分：检验表与 JSON 落盘）。"""
 
+import numpy as np
 import io
 
 from .._shared import _install as _shared_install

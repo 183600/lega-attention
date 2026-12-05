@@ -35,6 +35,7 @@
 时才按升序一一对齐，缺档/多档返回空，避免把任务组成变化当成新的长度档。
 """
 
+import numpy as np
 import math
 from decimal import Decimal, InvalidOperation
 from numbers import Integral, Real
