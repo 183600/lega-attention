@@ -1,5 +1,6 @@
 """汇总报告渲染（第二部分：曲线、坏案例、消融）。"""
 
+import numpy as np
 from .._shared import _install as _shared_install
 
 _shared_install(globals())

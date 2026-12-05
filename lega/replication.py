@@ -33,6 +33,7 @@
   是模型退化情形，单独标记，不能当作强复现证据。
 """
 
+import numpy as np
 import math
 from numbers import Real
 

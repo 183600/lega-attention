@@ -1,5 +1,6 @@
 """流水线通用工具、单因素审计与协议辅助函数。"""
 
+import numpy as np
 from ._shared import _install as _shared_install
 
 _shared_install(globals())

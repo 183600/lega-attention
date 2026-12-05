@@ -1,5 +1,6 @@
 """长度统计、token 流校验与泄漏筛查。"""
 
+import numpy as np
 from ._shared import _install as _shared_install
 
 _shared_install(globals())

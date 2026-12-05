@@ -1,5 +1,6 @@
 """全因子/推理期消融、预注册假设与门控。"""
 
+import numpy as np
 from .._shared import _install as _shared_install
 
 _shared_install(globals())

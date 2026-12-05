@@ -1,5 +1,6 @@
 """PPL 窗口级配对与 bootstrap。"""
 
+import numpy as np
 from .._shared import _install as _shared_install
 
 _shared_install(globals())

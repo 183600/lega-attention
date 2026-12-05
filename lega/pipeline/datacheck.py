@@ -1,5 +1,6 @@
 """受控变量与数据/评测协议核对。"""
 
+import numpy as np
 from ._shared import _install as _shared_install
 
 _shared_install(globals())

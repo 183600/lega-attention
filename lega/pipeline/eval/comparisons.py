@@ -1,5 +1,6 @@
 """配对检验、格式化、等价性与组件证据。"""
 
+import numpy as np
 from .._shared import _install as _shared_install
 
 _shared_install(globals())

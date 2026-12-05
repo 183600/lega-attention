@@ -1,5 +1,6 @@
 """汇总统计与 Markdown/JSON 报告生成（第一部分：数据聚合与主表）。"""
 
+import numpy as np
 from .._shared import _install as _shared_install
 
 _shared_install(globals())

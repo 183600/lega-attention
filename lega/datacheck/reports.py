@@ -1,5 +1,6 @@
 """测试集访问账本与数据报告组装。"""
 
+import numpy as np
 from ..ledger import chain_record, verify_chain
 from ._shared import _install as _shared_install
 # NOTE: Module-level seed setting removed to prevent silent RNG state
