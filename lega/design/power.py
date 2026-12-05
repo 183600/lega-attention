@@ -1,6 +1,9 @@
 """先验功效与灵敏度计算。"""
 
 from __future__ import annotations
+
+import numpy as np
+
 from ._shared import _install as _shared_install
 
 _shared_install(globals())
@@ -177,8 +180,6 @@ def paired_t_power_nct(
             "ncp": 0.0,
             "t_critical": _t_critical(n - 1, alpha),
         }
-    import numpy as np
-
     rng = np.random.default_rng(seed)
     ncp = effect / (sd / math.sqrt(n))
     df = n - 1
