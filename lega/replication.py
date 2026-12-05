@@ -33,6 +33,7 @@
   是模型退化情形，单独标记，不能当作强复现证据。
 """
 
+import numpy as np
 import math
 from numbers import Real
 
@@ -147,7 +148,7 @@ def _loo_sign_agreement(diffs):
     for i, d in enumerate(diffs):
         rest = diffs[:i] + diffs[i + 1 :]
         rest_mean, _ = mean_std(rest)
-        if rest_mean is None or rest_mean == 0.0 or np.isclose(d, 0.0):
+        if rest_mean is None or np.isclose(rest_mean, 0.0) or np.isclose(d, 0.0):
             score += 0.5
         elif (rest_mean > 0.0) == (d > 0.0):
             score += 1.0
@@ -244,8 +245,8 @@ def replication_forecast(
     if np.isclose(sd, 0.0):
         out["prediction_sd"] = 0.0
         out["prediction_interval"] = [mean, mean]
-        out["pi_excludes_zero"] = bool(mean != 0.0)
-        out["prob_same_sign"] = 1.0 if mean != 0.0 else 0.5
+        out["pi_excludes_zero"] = bool(not np.isclose(mean, 0.0))
+        out["prob_same_sign"] = 1.0 if not np.isclose(mean, 0.0) else 0.5
         out["prob_opposite_sign"] = 1.0 - out["prob_same_sign"]
         out["status"] = "degenerate_zero_variance"
         out["label"] = _STATUS_CN["degenerate_zero_variance"]

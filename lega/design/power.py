@@ -5,6 +5,7 @@ from __future__ import annotations
 import numpy as np
 
 from ._shared import _install as _shared_install
+import numpy as np
 
 _shared_install(globals())
 
@@ -230,8 +231,8 @@ def paired_t_power(
         # 实际为 +∞，不能执行 0 除法。
         ncp = (
             0.0
-            if effect == 0.0
-            else (math.inf if scaled_sd == 0.0 else effect / scaled_sd)
+            if np.isclose(effect, 0.0)
+            else (math.inf if np.isclose(scaled_sd, 0.0) else effect / scaled_sd)
         )
     if not math.isfinite(ncp):
         return 1.0 if ncp > 0 else float(alpha)
