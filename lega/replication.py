@@ -242,8 +242,8 @@ def replication_forecast(
     if np.isclose(sd, 0.0):
         out["prediction_sd"] = 0.0
         out["prediction_interval"] = [mean, mean]
-        out["pi_excludes_zero"] = bool(mean != 0.0)
-        out["prob_same_sign"] = 1.0 if mean != 0.0 else 0.5
+        out["pi_excludes_zero"] = bool(not np.isclose(mean, 0.0))
+        out["prob_same_sign"] = 1.0 if not np.isclose(mean, 0.0) else 0.5
         out["prob_opposite_sign"] = 1.0 - out["prob_same_sign"]
         out["status"] = "degenerate_zero_variance"
         out["label"] = _STATUS_CN["degenerate_zero_variance"]
