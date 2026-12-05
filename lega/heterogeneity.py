@@ -89,7 +89,7 @@ def _gammaincc(a, x):
     """正则化上不完全伽马函数 Q(a, x)（Numerical Recipes 级数/连分式）。"""
     if not (math.isfinite(a) and math.isfinite(x)) or a <= 0.0 or x < 0.0:
         raise ValueError("gammaincc 需要 a>0 且 x>=0 的有限值")
-    if x == 0.0:
+    if np.isclose(x, 0.0):
         return 1.0
     log_prefactor = a * math.log(max(x, 1e-12)) - x - math.lgamma(a)
     if x < a + 1.0:

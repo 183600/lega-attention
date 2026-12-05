@@ -106,7 +106,7 @@ def _window_bootstrap_stats(seed_diffs, n_resamples: int = 2000, seed: int = 0) 
     obs_trimmed_scaled = float(np.mean([_trimmed_mean(d, 0.10) for d in arrays_scaled]))
     obs_win_rate = float(np.mean([float(np.mean(d < 0.0)) for d in arrays_scaled]))
     obs_loss_rate = float(np.mean([float(np.mean(d > 0.0)) for d in arrays_scaled]))
-    obs_tie_rate = float(np.mean([float(np.mean(d == 0.0)) for d in arrays_scaled]))
+    obs_tie_rate = float(np.mean([float(np.mean(np.isclose(d, 0.0))) for d in arrays_scaled]))
     obs_quantiles_scaled = {
         f"p{int(round(q * 100))}": float(
             np.mean([float(np.quantile(d, q)) for d in arrays_scaled])
@@ -386,7 +386,7 @@ def _ppl_window_paired_tests(
         )
         window_wins_total = int(sum((d < 0.0).sum() for d in seed_diffs))
         window_losses_total = int(sum((d > 0.0).sum() for d in seed_diffs))
-        window_ties_total = int(sum((d == 0.0).sum() for d in seed_diffs))
+        window_ties_total = int(sum((np.isclose(d, 0.0)).sum() for d in seed_diffs))
         res = {
             "candidate": cand,
             "reference": ref,

@@ -441,7 +441,7 @@ def _seg_mean(pts: List[Dict], lo: float, hi: float) -> Optional[float]:
     # 与统计模块同口径按最大绝对值缩放：多个 1e308 的合法损失点在朴素
     # 求和时会溢出成 inf，使分段趋势/倒挂判断全部失真。
     scale = max(abs(v) for v in vals)
-    if scale == 0.0:
+    if np.isclose(scale, 0.0):
         return 0.0
     return float(scale * (sum(v / scale for v in vals) / max(len(vals), 1)))
 
@@ -954,8 +954,7 @@ def diagnose_curve(
     train_recent_flat = (
         recent_train_delta is not None and abs(recent_train_delta) <= REL_TOL
     )
-    train_recent_up = recent_train_delta is not None and recent_train_delta > REL_TOL
-    val_recent_down = recent_val_delta is not None and recent_val_delta < -val_tol
+
     val_recent_up = recent_val_delta is not None and recent_val_delta > val_tol
     val_recent_unresolved = (
         recent_val_delta is not None and abs(recent_val_delta) <= val_tol

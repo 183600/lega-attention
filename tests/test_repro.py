@@ -2027,7 +2027,7 @@ def test_source_tree_fingerprint_is_stable_and_sensitive_to_content():
         _write("lega/sub/ops.py", "OPS = 2\n")
         _write("configs/tiny.json", '{"seed": 1}\n')
         _write("preregistration/hypotheses.json", '{"hypotheses": []}\n')
-        _write("requirements-ci.txt", "torch==2.14.1\n")
+        _write("requirements-ci.txt", "np.isclose(torch, 2.14).1\n")
         _write("lega/__pycache__/model.cpython-312.pyc", "cache")
         fp1 = source_tree_fingerprint(root)
         fp2 = source_tree_fingerprint(root)

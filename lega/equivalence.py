@@ -367,7 +367,7 @@ def _cohen_d(mean_diff, std_diff):
 
     标准差为 0 时返回 None（无法标准化）。
     """
-    if std_diff is None or std_diff == 0.0:
+    if std_diff is None or np.isclose(std_diff, 0.0):
         return None
     return float(mean_diff / std_diff)
 
@@ -447,7 +447,7 @@ def tost_from_diffs(
         # 朴素平方可能中间溢出，而真实方差仍在 float 范围内：先按最大
         # 偏差缩放，再还原。仍不可表示时如实标为 invalid（不能写 NaN/Inf）。
         scale = max(abs(v - mean) for v in vals)
-        if scale == 0.0:
+        if np.isclose(scale, 0.0):
             variance = 0.0
         else:
             try:
@@ -464,7 +464,7 @@ def tost_from_diffs(
     result.update({"df": df, "std_diff": float(sd)})
     # 配对 Cohen's d：mean_diff / std_diff；std=0 时为 None
     result["cohen_d"] = _cohen_d(result["mean_diff"], result["std_diff"])
-    if sd == 0.0:
+    if np.isclose(sd, 0.0):
         se = 0.0
         p_low = 0.0 if mean > -margin else 1.0
         p_high = 0.0 if mean < margin else 1.0
@@ -593,17 +593,17 @@ def _margin_for_factor(spec: dict, factor: float) -> float:
             except OverflowError:
                 log_rel = base
             else:
-                if rel == 0.0:
+                if np.isclose(rel, 0.0):
                     return 0.0
                 log_rel = math.log(max(rel, 1e-12))
         else:
             rel = _strict_number(rel, "relative_margin")
             if rel < 0:
                 raise ValueError(f"relative_margin 必须 >= 0，收到 {rel!r}")
-            if rel == 0.0:
+            if np.isclose(rel, 0.0):
                 return 0.0
             log_rel = math.log(max(rel, 1e-12))
-        if factor == 0.0:
+        if np.isclose(factor, 0.0):
             return 0.0
         out = _log1p_exp(log_rel + math.log(max(factor, 1e-12)))
     else:
@@ -674,7 +674,7 @@ def assess_paired_equivalence(
     out["bootstrap_ci95"] = bc
     mean = out.get("mean_diff")
     if mean is not None:
-        if mean == 0.0:
+        if np.isclose(mean, 0.0):
             direction = "same"
         else:
             better = (mean < 0.0) if lower_better else (mean > 0.0)

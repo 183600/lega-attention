@@ -555,8 +555,8 @@ def auroc_cluster_bootstrap(
     # 恰有两类，再交给 roc_pr_aucs 按分数有限性逐记录过滤（与 summarize
     # 的点估计口径一致）。不能因为某个聚类含 NaN 分数就丢掉整个重采样：
     # 可用分数仍能估计指标，否则 CI 会在仅少量缺失时整体变成 null。
-    has_pos = np.array([bool((lb == 1.0).any()) for lb in labels])
-    has_neg = np.array([bool((lb == 0.0).any()) for lb in labels])
+    has_pos = np.array([bool((np.isclose(lb, 1.0)).any()) for lb in labels])
+    has_neg = np.array([bool((np.isclose(lb, 0.0)).any()) for lb in labels])
 
     def _finite(v):
         return v if (v is not None and np.isfinite(v)) else None

@@ -168,7 +168,7 @@ def paired_t_power_nct(
     alpha = _open_unit(alpha, "alpha")
     n_sim = _strict_int(n_sim, "n_sim", minimum=1000)
     seed = _strict_int(seed, "seed", minimum=0)
-    if effect == 0.0:
+    if np.isclose(effect, 0.0):
         return {
             "power": float(alpha),
             "method": "noncentral_t_simulation",

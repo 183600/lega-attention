@@ -324,7 +324,7 @@ def _simulate_once(
                 effect = float(effect)
             except (TypeError, ValueError):
                 effect = 0.0
-            if not math.isfinite(effect) or effect == 0.0:
+            if not math.isfinite(effect) or np.isclose(effect, 0.0):
                 continue
             diffs = rng.normal(loc=effect, scale=1.0, size=n_seeds)
             mean = float(diffs.mean())

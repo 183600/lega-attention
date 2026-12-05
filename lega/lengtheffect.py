@@ -356,7 +356,7 @@ def _mean(values):
     if math.isfinite(total):
         return (total / max(len(values), 1)) if values else float("nan")
     scale = max(abs(v) for v in values)
-    if scale == 0.0:
+    if np.isclose(scale, 0.0):
         return (total / max(len(values), 1)) if values else float("nan")
     return scale * (sum(v / scale for v in values) / max(len(values), 1))
 
@@ -386,7 +386,7 @@ def log2_slope(contexts, values):
     # 可表示（例如 [1e308, 1e308, -1e308]）。按最大绝对值缩放后重算，
     # 最后再把尺度乘回去；仍不可表示时返回 None。
     scale = max(abs(v) for v in ys)
-    if scale == 0.0:
+    if np.isclose(scale, 0.0):
         return 0.0
     scaled = [v / scale for v in ys]
     my = _mean(scaled)

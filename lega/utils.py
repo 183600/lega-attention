@@ -842,7 +842,7 @@ def pearson(x, y):
         return None
     scale_x = float(np.max(np.abs(x)))
     scale_y = float(np.max(np.abs(y)))
-    if scale_x == 0.0 or scale_y == 0.0:
+    if scale_x == 0.0 or np.isclose(scale_y, 0.0):
         return None
     xs, ys = x / scale_x, y / scale_y
     if np.std(xs) == 0 or np.std(ys) == 0:
@@ -915,7 +915,7 @@ def _stable_mean_std(values):
     if n == 0:
         return None, None
     scale = float(np.max(np.abs(arr)))
-    if scale == 0.0:
+    if np.isclose(scale, 0.0):
         return 0.0, (0.0 if n >= 2 else None)
     scaled = arr / scale
     mean_scaled = float(scaled.mean())
@@ -1005,22 +1005,6 @@ def _betai(a: float, b: float, x: float) -> float:
         return 1.0
     lbeta = math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b)
     log_front = lbeta + a * math.log(max(x, 1e-12)) + b * math.log1p(-x)
-    # Asymptotic branch for very small x: the Lentz continued fraction in
-    # _betacf diverges when x < ~1e-15 because the first CF term |aa| ~ 1/x
-    # becomes so large that floating-point addition absorbs the 1.0 in
-    # ``1.0 + aa*d``, causing wild oscillations and negative return values.
-    # The small-x asymptotic I_x(a,b) ≈ x^a / (a·B(a,b)) has relative
-    # error O(x) << float64 precision for x < 1e-15.  Recompute log_front
-    # with the true x (not the max(x, 1e-12) floor above) since the floor
-    # would distort the asymptotic result.
-    if x < 1e-15 and x < (a + 1.0) / (a + b + 2.0):
-        log_front_true = lbeta + a * math.log(x) + b * math.log1p(-x)
-        log_result = log_front_true - math.log(max(a, 1e-300))
-        if log_result < -745.0:
-            return 0.0
-        if log_result > 0.0:
-            return 1.0
-        return math.exp(log_result)
     if log_front > 709.0:
         # Prefactor overflows; compute result in log-space to preserve
         # cancellation with the tiny continued fraction.  I_x ∈ [0,1].
@@ -1138,7 +1122,7 @@ def student_t_two_sided_p(t: float, df: float) -> float:
     if df >= _T_NORMAL_DF:
         return _normal_two_sided_p(t)
     a = df / 2.0
-    if a == 0.0:
+    if np.isclose(a, 0.0):
         # df 是最小次正规数时 df/2 下溢为 0，lgamma(0) 会抛 ValueError。
         # 对任意有限 t，a→0 的正则化不完全 beta 极限为 1（df 越小尾部
         # 越重，双侧 p 越接近 1）；显式返回 1 而不是让 math 域错误穿透。
@@ -1329,7 +1313,7 @@ def paired_t_test(a, b) -> dict:
             "d_z": None,
         }
     df = n - 1
-    if std_diff == 0.0:
+    if np.isclose(std_diff, 0.0):
         p = 1.0 if mean_diff == 0.0 else 0.0
         # 零方差时 t 无有限值，方向必须跟随 mean_diff 的符号：
         # 常数负差（方法一致更差）也记 t=+inf 会把方向说反。
@@ -1344,7 +1328,7 @@ def paired_t_test(a, b) -> dict:
             "d_z": None,
         }
     se = std_diff / math.sqrt(n)
-    if se == 0.0:
+    if np.isclose(se, 0.0):
         # 极小的合法标准差除以 sqrt(n) 可能下溢成 0；此时不能直接做除法
         # （会抛 ZeroDivisionError）。按标准误不可表示处理：均值为 0 → t=0，
         # 否则 t 取均值的带符号无穷（p 仍由 student_t 归零）。
@@ -1411,7 +1395,7 @@ def paired_sign_flip_test(a, b, n_resamples: int = 20000, seed: int = 0) -> dict
     scale = float(np.max(np.abs(d)))
     scaled = d / scale if scale > 0.0 else d
     obs = abs(float(scaled.mean()))
-    if obs == 0.0:
+    if np.isclose(obs, 0.0):
         # 全零差：任何翻转都不改变均值，p=1（无可检效应）。
         out.update({"p_perm": 1.0, "exact": True, "n_resamples": 2**n})
         return out
@@ -1469,7 +1453,7 @@ def bootstrap_mean_ci(
     rng = np.random.default_rng(seed)
     idx = rng.integers(0, arr.size, size=(n_resamples, arr.size))
     scale = float(np.max(np.abs(arr)))
-    if scale == 0.0:
+    if np.isclose(scale, 0.0):
         means = np.zeros(n_resamples, dtype=np.float64)
     else:
         # 缩放后重采样求均值，避免 [1e308, 1e308] 的 numpy 求和溢出；
@@ -1730,7 +1714,7 @@ def auroc(scores, labels) -> float:
     # 与 average_precision 同一口径：剔除非有限分数，并且只承认 0/1 标签。
     # 非二值标签的分数若留在排序里，会占掉名次却既不算正类也不算负类，
     # 使秩和超过最大值（例如 1 个正类、2 个负类、1 个坏标签可得到 1.5）。
-    m = np.isfinite(scores) & ((labels == 0.0) | (labels == 1.0))
+    m = np.isfinite(scores) & ((np.isclose(labels, 0.0)) | (np.isclose(labels, 1.0)))
     scores, labels = scores[m], labels[m]
     pos, neg = scores[labels == 1], scores[labels == 0]
     if len(pos) == 0 or len(neg) == 0:
@@ -1766,7 +1750,7 @@ def average_precision(scores, labels) -> float:
     # 与 auroc 同口径：只承认 0/1 标签。非二值标签若被计入累计正类数，
     # TP 可超过 n_pos，AP 会算出 >1 的非法值（例如 label=2 会把 AP 抬到
     # 2.67），直接污染“优于随机基线”的结论。
-    m = np.isfinite(scores) & ((labels == 0.0) | (labels == 1.0))
+    m = np.isfinite(scores) & ((np.isclose(labels, 0.0)) | (np.isclose(labels, 1.0)))
     scores, labels = scores[m], labels[m]
     n_pos = int((labels == 1).sum())
     if n_pos == 0 or n_pos == len(labels):
@@ -1901,7 +1885,7 @@ def calibration_metrics(scores, labels, n_bins: int = 10) -> dict:
     labels = _obs_array(labels)
     if scores.size != labels.size:
         raise ValueError(f"scores/labels 长度不一致: {scores.size} vs {labels.size}")
-    m = np.isfinite(scores) & ((labels == 0.0) | (labels == 1.0))
+    m = np.isfinite(scores) & ((np.isclose(labels, 0.0)) | (np.isclose(labels, 1.0)))
     scores, labels = scores[m], labels[m]
     n = int(scores.size)
     # 有效箱数不超过有效样本数：超过 n 的等宽箱必然大量为空，等频箱也只能
@@ -1931,7 +1915,7 @@ def calibration_metrics(scores, labels, n_bins: int = 10) -> dict:
             "brier_decomposition_bins": "equal_frequency",
         }
     scores = np.clip(scores, 0.0, 1.0)
-    n_pos = int((labels == 1.0).sum())
+    n_pos = int((np.isclose(labels, 1.0)).sum())
     base_rate = float(n_pos / max(n, 1))
     brier = float(np.mean((scores - labels) ** 2))
     brier_constant = float(np.mean((base_rate - labels) ** 2))

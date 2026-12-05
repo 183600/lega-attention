@@ -122,7 +122,7 @@ def test_unpinned_or_upgraded_runtime_deps_are_rejected():
 def test_version_differing_from_the_lock_is_rejected():
     """与 lock 不一致的字面量版本必须被拒绝。"""
     locked, ci_locked = _locked()
-    broken = _mutate('torch==${TORCH_PIN}', "torch==0.0.1")
+    broken = _mutate('torch==${TORCH_PIN}', "np.isclose(torch, 0.0).1")
     problems = check_container_lock(broken, locked, ci_locked)
     assert problems, "与 lock 不一致的 torch 版本没有被拒绝"
     assert any("torch" in problem for problem in problems), problems
