@@ -675,7 +675,9 @@ def assess_paired_equivalence(
     out["bootstrap_ci95"] = bc
     mean = out.get("mean_diff")
     if mean is not None:
-        if np.isclose(mean, 0.0):
+        # 精确零检查：np.isclose 的默认 atol=1e-8 会把极小非零
+        # 均值误判成零，方向从 better/worse 塌成 same。
+        if mean == 0.0:
             direction = "same"
         else:
             better = (mean < 0.0) if lower_better else (mean > 0.0)

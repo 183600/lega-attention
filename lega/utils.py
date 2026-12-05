@@ -1331,11 +1331,11 @@ def paired_t_test(a, b) -> dict:
             "d_z": None,
         }
     df = n - 1
-    if np.isclose(std_diff, 0.0):
-        p = 1.0 if np.isclose(mean_diff, 0.0) else 0.0
+    if std_diff == 0.0:
+        p = 1.0 if mean_diff == 0.0 else 0.0
         # 零方差时 t 无有限值，方向必须跟随 mean_diff 的符号：
         # 常数负差（方法一致更差）也记 t=+inf 会把方向说反。
-        t_inf = math.copysign(float("inf"), mean_diff) if not np.isclose(mean_diff, 0.0) else 0.0
+        t_inf = math.copysign(float("inf"), mean_diff) if mean_diff != 0.0 else 0.0
         return {
             "n": n,
             "mean_diff": mean_diff,
@@ -1346,7 +1346,9 @@ def paired_t_test(a, b) -> dict:
             "d_z": None,
         }
     se = std_diff / math.sqrt(n)
-    if np.isclose(se, 0.0):
+    # 精确零检查：合法标准差除以 sqrt(n) 可能下溢成 0，
+    # 但 np.isclose 的 atol=1e-8 会把极小非零 SE 误判成零。
+    if se == 0.0:
         # 极小的合法标准差除以 sqrt(n) 可能下溢成 0；此时不能直接做除法
         # （会抛 ZeroDivisionError）。按标准误不可表示处理：均值为 0 → t=0，
         # 否则 t 取均值的带符号无穷（p 仍由 student_t 归零）。
