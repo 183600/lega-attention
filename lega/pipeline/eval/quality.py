@@ -203,7 +203,7 @@ def assumption_diagnostics(diffs, min_seeds=MIN_SEEDS) -> dict:
             out["std"] = std if math.isfinite(std) else None
         except (OverflowError, ValueError):
             out["std"] = None
-    if out["std"] == 0.0:
+    if math.isclose(out["std"], 0.0):
         out["degenerate"] = True
     skew, kurt = _qa_skew_kurt(values)
     out["skewness"] = skew

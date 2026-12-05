@@ -376,7 +376,7 @@ def _simulate_once(
         if padj_global >= look_alpha:
             continue
         confirmed.append(hid)
-        if float(effects.get(hid, 0.0) or 0.0) == 0.0:
+        if np.isclose(float(effects.get(hid, 0.0) or 0.0), 0.0):
             false_positive.append(hid)
         else:
             supported.append(hid)

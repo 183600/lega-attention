@@ -70,7 +70,7 @@ def _positive_float(value, name: str, *, allow_zero: bool = False) -> float:
         out = float(value)
     except (TypeError, ValueError, OverflowError) as exc:
         raise ValueError(f"{name} 必须是数值，收到 {value!r}") from exc
-    if not math.isfinite(out) or out < 0.0 or (out == 0.0 and not allow_zero):
+    if not math.isfinite(out) or out < 0.0 or (math.isclose(out, 0.0) and not allow_zero):
         raise ValueError(
             f"{name} 必须是{'非负' if allow_zero else '正'}有限数值，" f"收到 {value!r}"
         )

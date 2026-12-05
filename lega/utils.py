@@ -1314,10 +1314,10 @@ def paired_t_test(a, b) -> dict:
         }
     df = n - 1
     if np.isclose(std_diff, 0.0):
-        p = 1.0 if mean_diff == 0.0 else 0.0
+        p = 1.0 if np.isclose(mean_diff, 0.0) else 0.0
         # 零方差时 t 无有限值，方向必须跟随 mean_diff 的符号：
         # 常数负差（方法一致更差）也记 t=+inf 会把方向说反。
-        t_inf = math.copysign(float("inf"), mean_diff) if mean_diff != 0.0 else 0.0
+        t_inf = math.copysign(float("inf"), mean_diff) if not np.isclose(mean_diff, 0.0) else 0.0
         return {
             "n": n,
             "mean_diff": mean_diff,
