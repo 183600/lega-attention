@@ -1148,6 +1148,24 @@ def student_t_two_sided_p(t: float, df: float) -> float:
     # 可表示，且 I_y 通常远小于 1（如 df≈4.7e6、t≈1.8e-5 时尾部
     # ≈1.45e-5），不会发生二次抵消。
     y = ratio / (1.0 + ratio)
+    # 大自由度 + 极小 y 时，_betai 内部连分式对 B(a,b) 的隐式补偿失效
+    # （连分式收敛到 1 而非 1/B(0.5,a)，参数越极端偏差越大）。此时用
+    # 渐近公式 I_y(0.5, a) ≈ 2·√y / B(0.5, a)（y·a ≪ 1 时精确），
+    # 避免把 1.45e-5 的尾部概率错算成 1.7e-3。
+    if a > 1e4 and y < 1e-12:
+        # log_B = lgamma(a+0.5) - lgamma(a) - lgamma(0.5)
+        #       = log(Γ(a+0.5) / (Γ(a)·Γ(0.5)))
+        #       = -log(B(0.5, a))
+        # I_y ≈ 2√y / B(0.5,a) = 2√y · exp(log_B)
+        # log(I_y) = log(2) + 0.5·log(y) + log_B
+        log_B = (
+            math.lgamma(a + 0.5) - math.lgamma(a) - math.lgamma(0.5)
+        )
+        log_Iy = math.log(2.0) + 0.5 * math.log(y) + log_B
+        if log_Iy < -40.0:
+            return 1.0
+        Iy_approx = math.exp(log_Iy)
+        return float(max(0.0, min(1.0, 1.0 - Iy_approx)))
     return float(1.0 - _betai(0.5, a, y))
 
 
