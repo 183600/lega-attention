@@ -1323,7 +1323,7 @@ def _ruler_macro_hierarchical_bootstrap(
         return None
     lo, hi = np.percentile(reps, [2.5, 97.5])
     reps_arr = np.asarray(reps, dtype=float)
-    if np.isclose(observed, 0.0):
+    if observed == 0.0:
         p = 1.0
         same_sign = 0.0
     else:
@@ -1576,7 +1576,7 @@ def _ruler_sample_paired_tests(runs, pairs) -> list:
             s_cand = s_ref = s_both1 = s_both0 = 0
             for sid in sorted(oa):
                 a, b = oa[sid], ob[sid]
-                if a == 1.0 and np.isclose(b, 0.0):
+                if a == 1.0 and b == 0.0:
                     s_cand += 1
                 elif a == 0.0 and np.isclose(b, 1.0):
                     s_ref += 1

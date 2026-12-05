@@ -283,7 +283,7 @@ def _features(records: Sequence[Dict], names: Sequence[str], cache: dict = None)
     if hit is None or hit.shape[0] != n:
         hit = _hit_values(records)
         cache["_hit"] = hit
-    valid &= (np.isclose(hit, 0.0)) | (np.isclose(hit, 1.0))
+    valid &= (hit == 0.0) | (np.isclose(hit, 1.0))
     X[~valid] = np.nan
     valid_list = [r for r, v in zip(records, valid.tolist()) if v]
     return X, valid_list
@@ -615,7 +615,7 @@ def linear_probe(
     _features(records, ("log_n",), cache=col_cache)
     logn_col = col_cache["log_n"]
     hit_col = col_cache["_hit"]
-    valid_mask = np.isfinite(logn_col) & ((np.isclose(hit_col, 0.0)) | (np.isclose(hit_col, 1.0)))
+    valid_mask = np.isfinite(logn_col) & ((hit_col == 0.0) | (np.isclose(hit_col, 1.0)))
     valid_all = [r for r, v in zip(records, valid_mask.tolist()) if v]
     y_all = hit_col[valid_mask]
     for nm in ("log_maxp", "qterm"):

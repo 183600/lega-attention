@@ -817,7 +817,7 @@ def observed_design_sensitivity(tests) -> list:
             continue
         mde = (
             0.0
-            if np.isclose(sd_f, 0.0)
+            if sd_f == 0.0
             else min_detectable_effect(sd_f, n, DEFAULT_ALPHA, DEFAULT_POWER)
         )
         try:

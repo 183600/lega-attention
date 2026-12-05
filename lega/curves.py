@@ -441,7 +441,7 @@ def _seg_mean(pts: List[Dict], lo: float, hi: float) -> Optional[float]:
     # 与统计模块同口径按最大绝对值缩放：多个 1e308 的合法损失点在朴素
     # 求和时会溢出成 inf，使分段趋势/倒挂判断全部失真。
     scale = max(abs(v) for v in vals)
-    if np.isclose(scale, 0.0):
+    if scale == 0.0:
         return 0.0
     return float(scale * (sum(v / scale for v in vals) / max(len(vals), 1)))
 

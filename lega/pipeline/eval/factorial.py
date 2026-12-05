@@ -71,7 +71,7 @@ def _stable_factorial_interaction(cells):
     if any(v is None for v in values):
         return None
     scale = max(abs(v) for v in values)
-    if np.isclose(scale, 0.0):
+    if scale == 0.0:
         return 0.0
     total = math.fsum(
         sign * (v / scale) for v, sign in zip(values, (1, -1, -1, 1, 1, -1, -1, 1))
@@ -92,7 +92,7 @@ def _stable_factorial_three_way(cells):
     if any(v is None for v in values):
         return None
     scale = max(abs(v) for v in values)
-    if np.isclose(scale, 0.0):
+    if scale == 0.0:
         return 0.0
     total = math.fsum(
         sign * (v / scale)
