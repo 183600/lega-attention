@@ -842,7 +842,7 @@ def pearson(x, y):
         return None
     scale_x = float(np.max(np.abs(x)))
     scale_y = float(np.max(np.abs(y)))
-    if scale_x == 0.0 or np.isclose(scale_y, 0.0):
+    if np.isclose(scale_x, 0.0) or np.isclose(scale_y, 0.0):
         return None
     xs, ys = x / scale_x, y / scale_y
     if np.std(xs) == 0 or np.std(ys) == 0:

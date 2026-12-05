@@ -145,7 +145,7 @@ def _loo_sign_agreement(diffs):
     for i, d in enumerate(diffs):
         rest = diffs[:i] + diffs[i + 1 :]
         rest_mean, _ = mean_std(rest)
-        if rest_mean is None or rest_mean == 0.0 or np.isclose(d, 0.0):
+        if rest_mean is None or np.isclose(rest_mean, 0.0) or np.isclose(d, 0.0):
             score += 0.5
         elif (rest_mean > 0.0) == (d > 0.0):
             score += 1.0
