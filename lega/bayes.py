@@ -131,7 +131,7 @@ def _mean_sd(values):
     if arr.size < 2:
         return None
     peak = float(np.max(np.abs(arr)))
-    if not math.isfinite(peak) or peak == 0.0:
+    if not math.isfinite(peak) or np.isclose(peak, 0.0):
         return (0.0, 0.0) if peak == 0.0 else None
     scaled = arr / peak
     mean = float(np.mean(scaled)) * peak
@@ -206,7 +206,7 @@ def _grid(diffs, prior_scale, rope, n_delta, n_sigma):
     mflat = mu_z.ravel()
     # 数值网格可能恰有一个 δ=0 的节点（偶数点数通常不会）；连续后验在
     # 0 处没有原子，把它对称分给两侧，保证方向概率互补且不伪造偏向。
-    zero_mass = float(np.sum(wflat[mflat == 0.0]))
+    zero_mass = float(np.sum(wflat[np.isclose(mflat, 0.0)]))
     prob_positive = float(np.sum(wflat[mflat > 0.0])) + 0.5 * zero_mass
     prob_negative = float(np.sum(wflat[mflat < 0.0])) + 0.5 * zero_mass
     quantiles = _posterior_quantiles(mflat, wflat, (0.025, 0.5, 0.975))
@@ -458,7 +458,7 @@ def bayes_paired_evidence(
         )
         return base
     mean, sd = moments
-    if sd == 0.0:
+    if np.isclose(sd, 0.0):
         prob = 1.0 if mean > 0.0 else (0.0 if mean < 0.0 else 0.5)
         base.update(
             {

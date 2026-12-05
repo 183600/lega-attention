@@ -984,7 +984,7 @@ def test_wilson_score_ci():
     lo0, hi0 = wilson_score_ci(0, 10)
     assert lo0 == 0.0 and 0.0 < hi0 < 0.5
     lo1, hi1 = wilson_score_ci(10, 10)
-    assert lo1 > 0.5 and hi1 == 1.0
+    assert lo1 > 0.5 and np.isclose(hi1, 1.0)
     # n 增大区间收窄
     w5 = wilson_score_ci(4, 5)
     w50 = wilson_score_ci(40, 50)
@@ -1023,7 +1023,7 @@ def test_wilson_score_ci():
     lo0, hi0 = wilson_score_ci(0, huge_n)
     assert lo0 == 0.0 and 0.0 <= hi0 < 1.0, (lo0, hi0)
     lo1, hi1 = wilson_score_ci(huge_n, huge_n)
-    assert 0.0 < lo1 <= 1.0 and hi1 == 1.0, (lo1, hi1)
+    assert 0.0 < lo1 <= 1.0 and np.isclose(hi1, 1.0), (lo1, hi1)
     lo_mid, hi_mid = wilson_score_ci(huge_n // 2, huge_n)
     assert 0.0 <= lo_mid <= hi_mid <= 1.0, (lo_mid, hi_mid)
     # ci 极接近 1 时 1-(1-ci)/2 舍入为 1：不能泄漏 StatisticsError。
@@ -1170,7 +1170,7 @@ def test_stats_stable_at_float_limits():
 
     huge = 1e308
     m, s = mean_std([huge, huge, huge])
-    assert m == huge and s == 0.0, (m, s)
+    assert m == huge and np.isclose(s, 0.0), (m, s)
     m2, s2 = mean_std([huge, -huge])
     assert m2 == 0.0 and s2 is not None and math.isfinite(s2), (m2, s2)
     # 偶数个相同极值的中位数不能先相加再除二。

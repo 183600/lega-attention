@@ -959,7 +959,7 @@ def apply_lesion(
         # no-op。1e-12 与门控统计的判别阈值同量级，避免把浮点重算当效应。
         no_op = bool(max_delta <= 1e-12)
     else:
-        no_op = bool(max_delta == 0.0)
+        no_op = bool(np.isclose(max_delta, 0.0))
     return {
         "applied": True,
         "reason": "",

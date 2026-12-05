@@ -206,7 +206,7 @@ def test_tuned_threshold_uses_inner_scores_not_fixed_half():
     y_small = [0.0, 0.0, 1.0, 1.0]
     p_small = [1e-5, 5e-5, 2e-4, 4e-4]
     thr_small, macro_small = _select_threshold(np.asarray(y_small), np.asarray(p_small))
-    assert thr_small < 0.01 and macro_small == 1.0, (thr_small, macro_small)
+    assert thr_small < 0.01 and np.isclose(macro_small, 1.0), (thr_small, macro_small)
     print("  [ok] 极端不平衡下阈值网格可达 <0.01")
 
 

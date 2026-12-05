@@ -145,7 +145,7 @@ def _loo_sign_agreement(diffs):
     for i, d in enumerate(diffs):
         rest = diffs[:i] + diffs[i + 1 :]
         rest_mean, _ = mean_std(rest)
-        if rest_mean is None or rest_mean == 0.0 or d == 0.0:
+        if rest_mean is None or rest_mean == 0.0 or np.isclose(d, 0.0):
             score += 0.5
         elif (rest_mean > 0.0) == (d > 0.0):
             score += 1.0
@@ -237,9 +237,9 @@ def replication_forecast(
     df = n - 1
     out["df"] = df
     out["se_mean"] = sd / math.sqrt(n) if sd > 0.0 else 0.0
-    out["zero_variance"] = bool(sd == 0.0)
+    out["zero_variance"] = bool(np.isclose(sd, 0.0))
 
-    if sd == 0.0:
+    if np.isclose(sd, 0.0):
         out["prediction_sd"] = 0.0
         out["prediction_interval"] = [mean, mean]
         out["pi_excludes_zero"] = bool(mean != 0.0)
@@ -282,7 +282,7 @@ def replication_forecast(
 
     if margin is not None:
         pred_sd = out.get("prediction_sd")
-        if pred_sd == 0.0:
+        if np.isclose(pred_sd, 0.0):
             within = 1.0 if abs(mean) < margin else 0.0
             same = (
                 mean >= margin if mean > 0.0 else mean <= -margin if mean < 0.0 else 0.0

@@ -804,8 +804,8 @@ def fig_gate_hist(rdir, variant="lega"):
     if g is None or hit is None or g.size == 0:
         return False
     ok = np.isfinite(g) & (g >= 0.0) & (g <= 1.0)
-    g_hit = g[ok & (hit == 1.0)].tolist()
-    g_miss = g[ok & (hit == 0.0)].tolist()
+    g_hit = g[ok & (np.isclose(hit, 1.0))].tolist()
+    g_miss = g[ok & (np.isclose(hit, 0.0))].tolist()
     if not g_hit and not g_miss:
         return False
     fig, ax = plt.subplots(figsize=(6.4, 4.2), constrained_layout=True)
