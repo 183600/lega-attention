@@ -1734,7 +1734,7 @@ def auroc(scores, labels) -> float:
     # 与 average_precision 同一口径：剔除非有限分数，并且只承认 0/1 标签。
     # 非二值标签的分数若留在排序里，会占掉名次却既不算正类也不算负类，
     # 使秩和超过最大值（例如 1 个正类、2 个负类、1 个坏标签可得到 1.5）。
-    m = np.isfinite(scores) & ((labels == 0.0) | (np.isclose(labels, 1.0)))
+    m = np.isfinite(scores) & ((labels == 0.0) | (labels == 1.0))
     scores, labels = scores[m], labels[m]
     pos, neg = scores[labels == 1], scores[labels == 0]
     if len(pos) == 0 or len(neg) == 0:
@@ -1770,7 +1770,7 @@ def average_precision(scores, labels) -> float:
     # 与 auroc 同口径：只承认 0/1 标签。非二值标签若被计入累计正类数，
     # TP 可超过 n_pos，AP 会算出 >1 的非法值（例如 label=2 会把 AP 抬到
     # 2.67），直接污染“优于随机基线”的结论。
-    m = np.isfinite(scores) & ((labels == 0.0) | (np.isclose(labels, 1.0)))
+    m = np.isfinite(scores) & ((labels == 0.0) | (labels == 1.0))
     scores, labels = scores[m], labels[m]
     n_pos = int((labels == 1).sum())
     if n_pos == 0 or n_pos == len(labels):
@@ -1905,7 +1905,7 @@ def calibration_metrics(scores, labels, n_bins: int = 10) -> dict:
     labels = _obs_array(labels)
     if scores.size != labels.size:
         raise ValueError(f"scores/labels 长度不一致: {scores.size} vs {labels.size}")
-    m = np.isfinite(scores) & ((labels == 0.0) | (np.isclose(labels, 1.0)))
+    m = np.isfinite(scores) & ((labels == 0.0) | (labels == 1.0))
     scores, labels = scores[m], labels[m]
     n = int(scores.size)
     # 有效箱数不超过有效样本数：超过 n 的等宽箱必然大量为空，等频箱也只能
@@ -1935,7 +1935,7 @@ def calibration_metrics(scores, labels, n_bins: int = 10) -> dict:
             "brier_decomposition_bins": "equal_frequency",
         }
     scores = np.clip(scores, 0.0, 1.0)
-    n_pos = int((np.isclose(labels, 1.0)).sum())
+    n_pos = int((labels == 1.0).sum())
     base_rate = float(n_pos / max(n, 1))
     brier = float(np.mean((scores - labels) ** 2))
     brier_constant = float(np.mean((base_rate - labels) ** 2))
