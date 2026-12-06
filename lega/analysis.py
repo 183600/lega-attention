@@ -1287,13 +1287,13 @@ def main():
 
 def length_stratification_analysis(records: List[Dict], n_bins: int = 5) -> Dict:
     """Separate length-stratified analysis: analyze records stratified by context length.
-    
+
     This function is independent of summarize() and robust against malformed records.
     Returns dict: {bin_key: {"n": int, "hit_rate": float|None, "mean_g": float|None}}.
     """
     import numpy as np
     from typing import List, Dict
-    
+
     if not records:
         return {}
 
@@ -1337,7 +1337,7 @@ def length_stratification_analysis(records: List[Dict], n_bins: int = 5) -> Dict
         quantiles = np.linspace(0, 100, n_bins + 1)
         edges = np.percentile(ctx_valid, quantiles)
         edges = np.unique(edges)  # 去除因数据集中导致的重复边界
-        
+
         bins = {}
         for i in range(len(edges) - 1):
             lo, hi = edges[i], edges[i + 1]
@@ -1353,7 +1353,7 @@ def length_stratification_analysis(records: List[Dict], n_bins: int = 5) -> Dict
                 # 使用浮点数格式化避免分位数边界截断后导致的 key 重复覆盖
                 band_key = f"len_{lo:.2f}-{hi:.2f}"
                 bins[band_key] = mask
-    
+
     # Per-bin statistics (vectorised — no per-bin Python loop over records)
     result = {}
     for bin_key, bin_mask in bins.items():
