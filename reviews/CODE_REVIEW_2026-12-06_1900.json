@@ -1,0 +1,319 @@
+{
+  "date": "2026-12-06T19:06:19.866213",
+  "repo": "lega-attention",
+  "findings": [
+    {
+      "file": "lega/analysis.py",
+      "line": 313,
+      "severity": "warning",
+      "category": "numpy-no-detach",
+      "message": ".numpy() called without .detach(). This will fail if tensor requires grad. Use .detach().numpy()."
+    },
+    {
+      "file": "lega/data.py",
+      "line": 1312,
+      "severity": "warning",
+      "category": "numpy-no-detach",
+      "message": ".numpy() called without .detach(). This will fail if tensor requires grad. Use .detach().numpy()."
+    },
+    {
+      "file": "lega/ruler.py",
+      "line": 1062,
+      "severity": "warning",
+      "category": "numpy-no-detach",
+      "message": ".numpy() called without .detach(). This will fail if tensor requires grad. Use .detach().numpy()."
+    },
+    {
+      "file": "lega/utils.py",
+      "line": 245,
+      "severity": "warning",
+      "category": "numpy-no-detach",
+      "message": ".numpy() called without .detach(). This will fail if tensor requires grad. Use .detach().numpy()."
+    },
+    {
+      "file": "lega/utils.py",
+      "line": 263,
+      "severity": "warning",
+      "category": "numpy-no-detach",
+      "message": ".numpy() called without .detach(). This will fail if tensor requires grad. Use .detach().numpy()."
+    },
+    {
+      "file": "lega/utils.py",
+      "line": 318,
+      "severity": "warning",
+      "category": "numpy-no-detach",
+      "message": ".numpy() called without .detach(). This will fail if tensor requires grad. Use .detach().numpy()."
+    },
+    {
+      "file": "lega/utils.py",
+      "line": 320,
+      "severity": "warning",
+      "category": "numpy-no-detach",
+      "message": ".numpy() called without .detach(). This will fail if tensor requires grad. Use .detach().numpy()."
+    },
+    {
+      "file": "lega/analysis.py",
+      "line": 0,
+      "severity": "info",
+      "category": "numerical-stability",
+      "message": "Separate log and softmax operations detected. Consider using F.log_softmax for better numerical stability."
+    },
+    {
+      "file": "lega/attention.py",
+      "line": 0,
+      "severity": "info",
+      "category": "numerical-stability",
+      "message": "Separate log and softmax operations detected. Consider using F.log_softmax for better numerical stability."
+    },
+    {
+      "file": "lega/attention.py",
+      "line": 636,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/attention.py",
+      "line": 639,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/attention.py",
+      "line": 646,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/attention.py",
+      "line": 650,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/attention.py",
+      "line": 1155,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/attention.py",
+      "line": 1273,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/attention.py",
+      "line": 1306,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/attention.py",
+      "line": 1322,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/attention.py",
+      "line": 1474,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/attention.py",
+      "line": 1781,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/attention.py",
+      "line": 1811,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/attention.py",
+      "line": 1866,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/attention.py",
+      "line": 1924,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/attention.py",
+      "line": 1939,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/curves.py",
+      "line": 0,
+      "severity": "info",
+      "category": "numerical-stability",
+      "message": "Separate log and softmax operations detected. Consider using F.log_softmax for better numerical stability."
+    },
+    {
+      "file": "lega/length_null.py",
+      "line": 0,
+      "severity": "info",
+      "category": "numerical-stability",
+      "message": "Separate log and softmax operations detected. Consider using F.log_softmax for better numerical stability."
+    },
+    {
+      "file": "lega/model.py",
+      "line": 0,
+      "severity": "info",
+      "category": "numerical-stability",
+      "message": "Separate log and softmax operations detected. Consider using F.log_softmax for better numerical stability."
+    },
+    {
+      "file": "lega/model.py",
+      "line": 294,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/model.py",
+      "line": 312,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/model.py",
+      "line": 328,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/model.py",
+      "line": 513,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/model.py",
+      "line": 517,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/model.py",
+      "line": 767,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/model.py",
+      "line": 788,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/pipeline/datacheck.py",
+      "line": 0,
+      "severity": "info",
+      "category": "numerical-stability",
+      "message": "Separate log and softmax operations detected. Consider using F.log_softmax for better numerical stability."
+    },
+    {
+      "file": "lega/train.py",
+      "line": 924,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/train.py",
+      "line": 925,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/train.py",
+      "line": 929,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/train.py",
+      "line": 950,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/train.py",
+      "line": 952,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/train.py",
+      "line": 953,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/train.py",
+      "line": 954,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/train.py",
+      "line": 955,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    },
+    {
+      "file": "lega/train.py",
+      "line": 971,
+      "severity": "info",
+      "category": "item-in-loop",
+      "message": ".item() call inside or near a loop may cause GPU-CPU sync overhead. Consider vectorized operations."
+    },
+    {
+      "file": "lega/train.py",
+      "line": 1930,
+      "severity": "info",
+      "category": "inplace-op",
+      "message": "In-place operation detected. May cause issues with autograd if tensor is used in multiple computations."
+    }
+  ],
+  "summary": {
+    "errors": 0,
+    "warnings": 7,
+    "infos": 37
+  }
+}
