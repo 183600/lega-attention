@@ -1,0 +1,242 @@
+[
+  {
+    "file": "lega/equivalence.py",
+    "line": 300,
+    "severity": "info",
+    "category": "numerical",
+    "description": "log() of 'xf' without explicit zero-guard nearby",
+    "fix": null
+  },
+  {
+    "file": "lega/postrun.py",
+    "line": 234,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Direct os.environ mutation (use setdefault or centralized config)",
+    "fix": null
+  },
+  {
+    "file": "lega/postrun.py",
+    "line": 243,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Direct os.environ mutation (use setdefault or centralized config)",
+    "fix": null
+  },
+  {
+    "file": "lega/utils.py",
+    "line": 1164,
+    "severity": "info",
+    "category": "numerical",
+    "description": "log() of 'y' without explicit zero-guard nearby",
+    "fix": null
+  },
+  {
+    "file": "lega/utils.py",
+    "line": 453,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Direct os.environ mutation (use setdefault or centralized config)",
+    "fix": null
+  },
+  {
+    "file": "lega/pipeline/train.py",
+    "line": 483,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Direct os.environ mutation (use setdefault or centralized config)",
+    "fix": null
+  },
+  {
+    "file": "lega/pipeline/train.py",
+    "line": 625,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Direct os.environ mutation (use setdefault or centralized config)",
+    "fix": null
+  },
+  {
+    "file": "lega/pipeline/train.py",
+    "line": 684,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Direct os.environ mutation (use setdefault or centralized config)",
+    "fix": null
+  },
+  {
+    "file": "lega/pipeline/eval/curves.py",
+    "line": 25,
+    "severity": "info",
+    "category": "numerical",
+    "description": "log() of 'vocab' without explicit zero-guard nearby",
+    "fix": null
+  },
+  {
+    "file": "tests/run_tests.py",
+    "line": 148,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Direct os.environ mutation (use setdefault or centralized config)",
+    "fix": null
+  },
+  {
+    "file": "tests/run_tests.py",
+    "line": 176,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Direct os.environ mutation (use setdefault or centralized config)",
+    "fix": null
+  },
+  {
+    "file": "tests/test_determinism.py",
+    "line": 135,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Direct os.environ mutation (use setdefault or centralized config)",
+    "fix": null
+  },
+  {
+    "file": "tests/test_determinism.py",
+    "line": 164,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Direct os.environ mutation (use setdefault or centralized config)",
+    "fix": null
+  },
+  {
+    "file": "tests/test_determinism.py",
+    "line": 174,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Direct os.environ mutation (use setdefault or centralized config)",
+    "fix": null
+  },
+  {
+    "file": "tests/test_determinism.py",
+    "line": 186,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Direct os.environ mutation (use setdefault or centralized config)",
+    "fix": null
+  },
+  {
+    "file": "tests/test_determinism.py",
+    "line": 195,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Direct os.environ mutation (use setdefault or centralized config)",
+    "fix": null
+  },
+  {
+    "file": "tests/test_lengthppl.py",
+    "line": 30,
+    "severity": "info",
+    "category": "numerical",
+    "description": "log() of 'length' without explicit zero-guard nearby",
+    "fix": null
+  },
+  {
+    "file": "tests/test_pipeline_datacheck.py",
+    "line": 486,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Direct os.environ mutation (use setdefault or centralized config)",
+    "fix": null
+  },
+  {
+    "file": "tests/test_pipeline_datacheck.py",
+    "line": 487,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Direct os.environ mutation (use setdefault or centralized config)",
+    "fix": null
+  },
+  {
+    "file": "tests/test_repro.py",
+    "line": 80,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Direct os.environ mutation (use setdefault or centralized config)",
+    "fix": null
+  },
+  {
+    "file": "tests/test_repro.py",
+    "line": 82,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Direct os.environ mutation (use setdefault or centralized config)",
+    "fix": null
+  },
+  {
+    "file": "tests/test_repro.py",
+    "line": 84,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Direct os.environ mutation (use setdefault or centralized config)",
+    "fix": null
+  },
+  {
+    "file": "tests/test_repro.py",
+    "line": 96,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Direct os.environ mutation (use setdefault or centralized config)",
+    "fix": null
+  },
+  {
+    "file": "tests/test_repro.py",
+    "line": 520,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Direct os.environ mutation (use setdefault or centralized config)",
+    "fix": null
+  },
+  {
+    "file": "tests/test_repro.py",
+    "line": 2069,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Direct os.environ mutation (use setdefault or centralized config)",
+    "fix": null
+  },
+  {
+    "file": "tests/test_repro.py",
+    "line": 2123,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Direct os.environ mutation (use setdefault or centralized config)",
+    "fix": null
+  },
+  {
+    "file": "tests/test_run_tests.py",
+    "line": 42,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Direct os.environ mutation (use setdefault or centralized config)",
+    "fix": null
+  },
+  {
+    "file": "tests/test_run_tests.py",
+    "line": 49,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Direct os.environ mutation (use setdefault or centralized config)",
+    "fix": null
+  },
+  {
+    "file": "lega/heterogeneity.py",
+    "line": 0,
+    "severity": "info",
+    "category": "methodology",
+    "description": "P-values computed without mentioning multiple testing correction",
+    "fix": null
+  },
+  {
+    "file": "tests/test_design.py",
+    "line": 0,
+    "severity": "warning",
+    "category": "portability",
+    "description": "Hardcoded user path in test",
+    "fix": null
+  }
+]
