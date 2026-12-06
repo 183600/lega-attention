@@ -1,0 +1,4707 @@
+{
+  "generated": "2026-12-07T04:04:49.991233",
+  "repo": "lega-attention",
+  "files_analyzed": 89,
+  "total_issues": 522,
+  "issues": [
+    {
+      "file": "lega/ablate.py",
+      "line": 1057,
+      "severity": "warning",
+      "category": "unseeded_random",
+      "description": "Torch random operation without nearby seed",
+      "suggestion": "Set torch.manual_seed() for reproducibility",
+      "code_context": "x = torch.randn(1, int(n_pos), int(d_model), generator=gen)"
+    },
+    {
+      "file": "lega/ablate.py",
+      "line": 1032,
+      "severity": "critical",
+      "category": "eval_usage",
+      "description": "eval() is dangerous - code injection risk",
+      "suggestion": "Use ast.literal_eval or explicit parsing",
+      "code_context": "attn.eval()"
+    },
+    {
+      "file": "lega/ablate.py",
+      "line": 1172,
+      "severity": "critical",
+      "category": "eval_usage",
+      "description": "eval() is dangerous - code injection risk",
+      "suggestion": "Use ast.literal_eval or explicit parsing",
+      "code_context": "attn.eval()"
+    },
+    {
+      "file": "lega/ablate.py",
+      "line": 1272,
+      "severity": "critical",
+      "category": "eval_usage",
+      "description": "eval() is dangerous - code injection risk",
+      "suggestion": "Use ast.literal_eval or explicit parsing",
+      "code_context": "model.eval()"
+    },
+    {
+      "file": "lega/ablate.py",
+      "line": 1444,
+      "severity": "critical",
+      "category": "eval_usage",
+      "description": "eval() is dangerous - code injection risk",
+      "suggestion": "Use ast.literal_eval or explicit parsing",
+      "code_context": "model.eval()"
+    },
+    {
+      "file": "lega/ablate.py",
+      "line": 1679,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/ablate.py",
+      "line": 1684,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/ablate.py",
+      "line": 2002,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/ablate.py",
+      "line": 2009,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"  - {rec['lesion']}: 不适用（{rec.get('reason')}）\")"
+    },
+    {
+      "file": "lega/ablate.py",
+      "line": 2011,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/ablate.py",
+      "line": 2017,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[ablate] -> {args.out}\")"
+    },
+    {
+      "file": "lega/analysis.py",
+      "line": 947,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/analysis.py",
+      "line": 952,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/analysis.py",
+      "line": 1049,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/analysis.py",
+      "line": 1054,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/analysis.py",
+      "line": 1105,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[analysis] 没有可分析的样例（ctx 过小或缺少语料），跳过\")"
+    },
+    {
+      "file": "lega/analysis.py",
+      "line": 1129,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[analysis] variant={variant} ctx={ctx} 样例数={len(examples)} tau={tau}\")"
+    },
+    {
+      "file": "lega/analysis.py",
+      "line": 1220,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/analysis.py",
+      "line": 1227,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/analysis.py",
+      "line": 1232,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/analysis.py",
+      "line": 1241,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/analysis.py",
+      "line": 1249,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/analysis.py",
+      "line": 1259,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/analysis.py",
+      "line": 1272,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/analysis.py",
+      "line": 1282,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[analysis] 线性探针跳过：{probe.get('note', '')[:120]}\")"
+    },
+    {
+      "file": "lega/analysis.py",
+      "line": 1283,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[analysis] 完成 -> {args.out_dir}\")"
+    },
+    {
+      "file": "lega/analysis.py",
+      "line": 1329,
+      "severity": "info",
+      "category": "todo_marker",
+      "description": "Unresolved TODO/FIXME/HACK marker found",
+      "suggestion": "Address or track in issue system",
+      "code_context": "# BUG FIX: mask must cover all records (length n_records), not just"
+    },
+    {
+      "file": "lega/analysis.py",
+      "line": 1368,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "hit_rate = float(np.mean(hit_valid)) if n_hit_valid > 0 else None"
+    },
+    {
+      "file": "lega/analysis.py",
+      "line": 1369,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "mean_g = float(np.mean(g_valid)) if n_g_valid > 0 else None"
+    },
+    {
+      "file": "lega/artifacts.py",
+      "line": 500,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'REGISTRY_FILE' without visible zero-check",
+      "suggestion": "Add guard: 'REGISTRY_FILE = max(REGISTRY_FILE, 1e-8)' or check before division",
+      "code_context": "registry_path = Path(registry_dir) / REGISTRY_FILE"
+    },
+    {
+      "file": "lega/artifacts.py",
+      "line": 317,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'name' without visible zero-check",
+      "suggestion": "Add guard: 'name = max(name, 1e-8)' or check before division",
+      "code_context": "fp = Path(dirpath) / name"
+    },
+    {
+      "file": "lega/artifacts.py",
+      "line": 657,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'REGISTRY_FILE' without visible zero-check",
+      "suggestion": "Add guard: 'REGISTRY_FILE = max(REGISTRY_FILE, 1e-8)' or check before division",
+      "code_context": "registry_path = args.registry_dir / REGISTRY_FILE"
+    },
+    {
+      "file": "lega/artifacts.py",
+      "line": 674,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'REGISTRY_FILE' without visible zero-check",
+      "suggestion": "Add guard: 'REGISTRY_FILE = max(REGISTRY_FILE, 1e-8)' or check before division",
+      "code_context": "registry_path = args.registry_dir / REGISTRY_FILE"
+    },
+    {
+      "file": "lega/artifacts.py",
+      "line": 687,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'REGISTRY_FILE' without visible zero-check",
+      "suggestion": "Add guard: 'REGISTRY_FILE = max(REGISTRY_FILE, 1e-8)' or check before division",
+      "code_context": "registry_path = args.registry_dir / REGISTRY_FILE"
+    },
+    {
+      "file": "lega/artifacts.py",
+      "line": 637,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"Registered: {metadata.name}@{metadata.version}\")"
+    },
+    {
+      "file": "lega/artifacts.py",
+      "line": 638,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"  SHA-256: {metadata.content_sha256}\")"
+    },
+    {
+      "file": "lega/artifacts.py",
+      "line": 639,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"  Registry: {registry_path}\")"
+    },
+    {
+      "file": "lega/artifacts.py",
+      "line": 651,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"Registered: {metadata.name}@{metadata.version}\")"
+    },
+    {
+      "file": "lega/artifacts.py",
+      "line": 652,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"  SHA-256: {metadata.content_sha256}\")"
+    },
+    {
+      "file": "lega/artifacts.py",
+      "line": 653,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"  Files: {metadata.content_files}\")"
+    },
+    {
+      "file": "lega/artifacts.py",
+      "line": 654,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"  Registry: {registry_path}\")"
+    },
+    {
+      "file": "lega/artifacts.py",
+      "line": 661,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"ERROR: Artifact {args.name}@{args.version} not found in registry\")"
+    },
+    {
+      "file": "lega/artifacts.py",
+      "line": 665,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"VERIFIED: {args.name}@{args.version} content matches registry\")"
+    },
+    {
+      "file": "lega/artifacts.py",
+      "line": 667,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/artifacts.py",
+      "line": 676,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(json.dumps(report, ensure_ascii=False, indent=2))"
+    },
+    {
+      "file": "lega/artifacts.py",
+      "line": 678,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[artifacts] 登记册链完整\")"
+    },
+    {
+      "file": "lega/artifacts.py",
+      "line": 680,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/artifacts.py",
+      "line": 691,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"{e.name}@{e.version} [{e.artifact_type}] {e.content_sha256[:16]}... \""
+    },
+    {
+      "file": "lega/attention.py",
+      "line": 930,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n_heads' without visible zero-check",
+      "suggestion": "Add guard: 'n_heads = max(n_heads, 1e-8)' or check before division",
+      "code_context": "self.d_head = d_model // n_heads  # d_model % n_heads == 0 validated above"
+    },
+    {
+      "file": "lega/attention.py",
+      "line": 1203,
+      "severity": "info",
+      "category": "softmax_check",
+      "description": "Softmax call detected - verify temperature scaling is appropriate",
+      "suggestion": "",
+      "code_context": "return torch.softmax(att, dim=-1, out=att)"
+    },
+    {
+      "file": "lega/attention.py",
+      "line": 1202,
+      "severity": "info",
+      "category": "softmax_check",
+      "description": "Softmax call detected - verify temperature scaling is appropriate",
+      "suggestion": "",
+      "code_context": "return F.softmax(att, dim=-1)"
+    },
+    {
+      "file": "lega/attention.py",
+      "line": 1265,
+      "severity": "info",
+      "category": "softmax_check",
+      "description": "Softmax call detected - verify temperature scaling is appropriate",
+      "suggestion": "",
+      "code_context": "p = self._softmax_reuse(att)"
+    },
+    {
+      "file": "lega/attention.py",
+      "line": 973,
+      "severity": "warning",
+      "category": "unseeded_random",
+      "description": "Torch random operation without nearby seed",
+      "suggestion": "Set torch.manual_seed() for reproducibility",
+      "code_context": "self.k_null = nn.Parameter(torch.randn(n_heads, Dh, generator=gen) * 0.02)"
+    },
+    {
+      "file": "lega/attention.py",
+      "line": 1859,
+      "severity": "info",
+      "category": "softmax_check",
+      "description": "Softmax call detected - verify temperature scaling is appropriate",
+      "suggestion": "",
+      "code_context": "p = self._softmax_reuse(att)"
+    },
+    {
+      "file": "lega/attention.py",
+      "line": 609,
+      "severity": "critical",
+      "category": "eval_usage",
+      "description": "eval() is dangerous - code injection risk",
+      "suggestion": "Use ast.literal_eval or explicit parsing",
+      "code_context": "m.eval()"
+    },
+    {
+      "file": "lega/attention.py",
+      "line": 794,
+      "severity": "critical",
+      "category": "eval_usage",
+      "description": "eval() is dangerous - code injection risk",
+      "suggestion": "Use ast.literal_eval or explicit parsing",
+      "code_context": "m.eval()"
+    },
+    {
+      "file": "lega/badcase.py",
+      "line": 1494,
+      "severity": "info",
+      "category": "hardcoded_alpha",
+      "description": "Hardcoded alpha=0.05 - consider making configurable",
+      "suggestion": "Define alpha as a named constant or parameter",
+      "code_context": "\"差异显著\" if p_holm < 0.05 else \"差异不显著，只能作方向性线索\""
+    },
+    {
+      "file": "lega/badcase.py",
+      "line": 1515,
+      "severity": "info",
+      "category": "hardcoded_alpha",
+      "description": "Hardcoded alpha=0.05 - consider making configurable",
+      "suggestion": "Define alpha as a named constant or parameter",
+      "code_context": "\"高\" if p_holm is None or p_holm < 0.05 else \"中\","
+    },
+    {
+      "file": "lega/badcase.py",
+      "line": 1758,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[badcase] {args.results_dir} 下没有 ruler_*.json，跳过\")"
+    },
+    {
+      "file": "lega/badcase.py",
+      "line": 1768,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[badcase] 跳过 {fp}: {e}\")"
+    },
+    {
+      "file": "lega/badcase.py",
+      "line": 1776,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[badcase] {name}: 无错误样本\")"
+    },
+    {
+      "file": "lega/badcase.py",
+      "line": 1782,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[badcase] {name}: {ana['n_badcases']} 条错误样本 —— {top}\")"
+    },
+    {
+      "file": "lega/badcase.py",
+      "line": 1786,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[badcase]   {line}\")"
+    },
+    {
+      "file": "lega/badcase.py",
+      "line": 1794,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[badcase] 跳过 {fp}: {e}\")"
+    },
+    {
+      "file": "lega/badcase.py",
+      "line": 1804,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[badcase] {name}: 最差窗口 {ana['n_windows']} 个 —— {top}\")"
+    },
+    {
+      "file": "lega/badcase.py",
+      "line": 1807,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[badcase]   {line}\")"
+    },
+    {
+      "file": "lega/badcase.py",
+      "line": 1917,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[badcase] 改进方向 {len(agg_recs)} 条（去重后取前 3 条）：\")"
+    },
+    {
+      "file": "lega/badcase.py",
+      "line": 1925,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/badcase.py",
+      "line": 1931,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[badcase] 汇总 -> {out}\")"
+    },
+    {
+      "file": "lega/bayes.py",
+      "line": 136,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'peak' without visible zero-check",
+      "suggestion": "Add guard: 'peak = max(peak, 1e-8)' or check before division",
+      "code_context": "scaled = arr / peak"
+    },
+    {
+      "file": "lega/bayes.py",
+      "line": 114,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "return float(peak + math.log(float(np.sum(np.exp(arr - peak)))))"
+    },
+    {
+      "file": "lega/bayes.py",
+      "line": 137,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "mean = float(np.mean(scaled)) * peak"
+    },
+    {
+      "file": "lega/bayes.py",
+      "line": 138,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "sd = float(np.std(scaled, ddof=1)) * peak"
+    },
+    {
+      "file": "lega/bayes.py",
+      "line": 148,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "total = float(np.sum(w))"
+    },
+    {
+      "file": "lega/bayes.py",
+      "line": 171,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "sum_z = float(np.sum(z))"
+    },
+    {
+      "file": "lega/bayes.py",
+      "line": 172,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "sd_z = float(np.std(z, ddof=1))"
+    },
+    {
+      "file": "lega/bayes.py",
+      "line": 175,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "ss0 = float(np.sum(z * z))"
+    },
+    {
+      "file": "lega/bayes.py",
+      "line": 201,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "total = float(np.sum(weights))"
+    },
+    {
+      "file": "lega/bayes.py",
+      "line": 209,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "zero_mass = float(np.sum(wflat[mflat == 0.0]))"
+    },
+    {
+      "file": "lega/bayes.py",
+      "line": 210,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "prob_positive = float(np.sum(wflat[mflat > 0.0])) + 0.5 * zero_mass"
+    },
+    {
+      "file": "lega/bayes.py",
+      "line": 211,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "prob_negative = float(np.sum(wflat[mflat < 0.0])) + 0.5 * zero_mass"
+    },
+    {
+      "file": "lega/bayes.py",
+      "line": 213,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "mean_z = float(np.sum(wflat * mflat))"
+    },
+    {
+      "file": "lega/bayes.py",
+      "line": 235,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "inside = float(np.sum(wflat[np.abs(mflat) < rope_z]))"
+    },
+    {
+      "file": "lega/bayes.py",
+      "line": 240,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "\"prob_meaningful_positive\": float(np.sum(wflat[mflat >= rope_z])),"
+    },
+    {
+      "file": "lega/bayes.py",
+      "line": 241,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "\"prob_meaningful_negative\": float(np.sum(wflat[mflat <= -rope_z])),"
+    },
+    {
+      "file": "lega/bootstrap.py",
+      "line": 226,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/bootstrap.py",
+      "line": 235,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/config_schema.py",
+      "line": 398,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n_heads' without visible zero-check",
+      "suggestion": "Add guard: 'n_heads = max(n_heads, 1e-8)' or check before division",
+      "code_context": "elif (d_model // n_heads) % 2:  # d_model % n_heads == 0 validated above"
+    },
+    {
+      "file": "lega/config_schema.py",
+      "line": 559,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[config] 读取配置失败：{e}\", file=sys.stderr)"
+    },
+    {
+      "file": "lega/config_schema.py",
+      "line": 564,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(json.dumps(report, ensure_ascii=False, indent=2))"
+    },
+    {
+      "file": "lega/curves.py",
+      "line": 998,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'v' without visible zero-check",
+      "suggestion": "Add guard: 'v = max(v, 1e-8)' or check before division",
+      "code_context": "best_ci_rel = (hi - lo) / 2.0 / v"
+    },
+    {
+      "file": "lega/curves.py",
+      "line": 122,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'MIN_CURVE_EVAL_POINTS' without visible zero-check",
+      "suggestion": "Add guard: 'MIN_CURVE_EVAL_POINTS = max(MIN_CURVE_EVAL_POINTS, 1e-8)' or check before division",
+      "code_context": "suggest = max(1, steps // MIN_CURVE_EVAL_POINTS)"
+    },
+    {
+      "file": "lega/curves.py",
+      "line": 712,
+      "severity": "info",
+      "category": "hardcoded_alpha",
+      "description": "Hardcoded alpha=0.05 - consider making configurable",
+      "suggestion": "Define alpha as a named constant or parameter",
+      "code_context": "mean <= 0.02 and (std is None or std <= 0.05)"
+    },
+    {
+      "file": "lega/curves.py",
+      "line": 715,
+      "severity": "info",
+      "category": "hardcoded_alpha",
+      "description": "Hardcoded alpha=0.05 - consider making configurable",
+      "suggestion": "Define alpha as a named constant or parameter",
+      "code_context": "mean >= 0.98 and (std is None or std <= 0.05)"
+    },
+    {
+      "file": "lega/curves.py",
+      "line": 1660,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[curves] 诊断 -> {args.out}\")"
+    },
+    {
+      "file": "lega/curves.py",
+      "line": 1661,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[curves] {args.run_dir}: status={diag['status']}\")"
+    },
+    {
+      "file": "lega/curves.py",
+      "line": 1663,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[curves]   - {ev}\")"
+    },
+    {
+      "file": "lega/curves.py",
+      "line": 1665,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[curves]   * 建议: {rec}\")"
+    },
+    {
+      "file": "lega/data.py",
+      "line": 126,
+      "severity": "info",
+      "category": "while_true",
+      "description": "Infinite loop detected - verify exit condition exists",
+      "suggestion": "Ensure break/return exists in loop body",
+      "code_context": "while True:"
+    },
+    {
+      "file": "lega/data.py",
+      "line": 346,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[data] tiktoken 不可用({e})，退化为字符级分词\")"
+    },
+    {
+      "file": "lega/data.py",
+      "line": 528,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/data.py",
+      "line": 540,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/data.py",
+      "line": 546,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[data] 缓存 bin/meta 大小不一致，重建 bin\")"
+    },
+    {
+      "file": "lega/data.py",
+      "line": 548,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[data] 旧缓存词表可能在全量数据上拟合（泄露风险），重建 bin\")"
+    },
+    {
+      "file": "lega/data.py",
+      "line": 550,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[data] 近似去污染参数与缓存不一致（或旧缓存未记录），重建 bin\")"
+    },
+    {
+      "file": "lega/data.py",
+      "line": 552,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[data] {integrity_issue}，重建 bin\")"
+    },
+    {
+      "file": "lega/data.py",
+      "line": 554,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/data.py",
+      "line": 559,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[data] 缓存分词方式({cached_kind})与请求({kind})不一致，重建 bin\")"
+    },
+    {
+      "file": "lega/data.py",
+      "line": 628,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/data.py",
+      "line": 675,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/data.py",
+      "line": 682,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/data.py",
+      "line": 696,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/data.py",
+      "line": 701,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/data.py",
+      "line": 706,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/data.py",
+      "line": 715,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[data] 分词器: {tok.name}（词表仅在 train 上拟合）, vocab={tok.n_vocab}\")"
+    },
+    {
+      "file": "lega/data.py",
+      "line": 722,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/data.py",
+      "line": 744,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/data.py",
+      "line": 749,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[data] 群组级互斥性审计：三个 split 之间无共享文档/段落/行前缀\")"
+    },
+    {
+      "file": "lega/data.py",
+      "line": 1106,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"{msg} -> {data_dir}\")"
+    },
+    {
+      "file": "lega/data.py",
+      "line": 1109,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[data] {tag}：{alert.get('message')}\")"
+    },
+    {
+      "file": "lega/data.py",
+      "line": 1110,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[data] 防泄漏报告 -> {report_path}\")"
+    },
+    {
+      "file": "lega/datacheck/provenance.py",
+      "line": 51,
+      "severity": "info",
+      "category": "while_true",
+      "description": "Infinite loop detected - verify exit condition exists",
+      "suggestion": "Ensure break/return exists in loop body",
+      "code_context": "while True:"
+    },
+    {
+      "file": "lega/datacheck/structure.py",
+      "line": 642,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'ctx' without visible zero-check",
+      "suggestion": "Add guard: 'ctx = max(ctx, 1e-8)' or check before division",
+      "code_context": "n_windows = (c - 1) // ctx"
+    },
+    {
+      "file": "lega/datacheck/structure.py",
+      "line": 683,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'ctx' without visible zero-check",
+      "suggestion": "Add guard: 'ctx = max(ctx, 1e-8)' or check before division",
+      "code_context": "n_windows += (c - 1) // ctx"
+    },
+    {
+      "file": "lega/datacheck/structure.py",
+      "line": 67,
+      "severity": "info",
+      "category": "while_true",
+      "description": "Infinite loop detected - verify exit condition exists",
+      "suggestion": "Ensure break/return exists in loop body",
+      "code_context": "while True:"
+    },
+    {
+      "file": "lega/datacheck/text.py",
+      "line": 83,
+      "severity": "info",
+      "category": "while_true",
+      "description": "Infinite loop detected - verify exit condition exists",
+      "suggestion": "Ensure break/return exists in loop body",
+      "code_context": "while True:"
+    },
+    {
+      "file": "lega/datacheck/text.py",
+      "line": 209,
+      "severity": "info",
+      "category": "while_true",
+      "description": "Infinite loop detected - verify exit condition exists",
+      "suggestion": "Ensure break/return exists in loop body",
+      "code_context": "while True:"
+    },
+    {
+      "file": "lega/datacheck/text.py",
+      "line": 335,
+      "severity": "info",
+      "category": "while_true",
+      "description": "Infinite loop detected - verify exit condition exists",
+      "suggestion": "Ensure break/return exists in loop body",
+      "code_context": "while True:"
+    },
+    {
+      "file": "lega/datacheck/text.py",
+      "line": 1061,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "est = float(np.mean(sigs[a] == sigs[b]))"
+    },
+    {
+      "file": "lega/datacheck/tokens.py",
+      "line": 680,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'b' without visible zero-check",
+      "suggestion": "Add guard: 'b = max(b, 1e-8)' or check before division",
+      "code_context": "return float(np.sum(a * np.log2(a / b)))"
+    },
+    {
+      "file": "lega/datacheck/tokens.py",
+      "line": 12,
+      "severity": "info",
+      "category": "while_true",
+      "description": "Infinite loop detected - verify exit condition exists",
+      "suggestion": "Ensure break/return exists in loop body",
+      "code_context": "while True:"
+    },
+    {
+      "file": "lega/datacheck/tokens.py",
+      "line": 132,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "entropy_bits = float(-np.sum(probs * np.log2(np.maximum(probs, 1e-12)))) if probs.size else 0.0"
+    },
+    {
+      "file": "lega/datacheck/tokens.py",
+      "line": 140,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "float(np.sum(np.log(np.maximum(counts_sorted, 1e-10)) * np.log(np.maximum(ranks, 1e-10))))"
+    },
+    {
+      "file": "lega/datacheck/tokens.py",
+      "line": 214,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "counts[i] = np.sum((arr >= lo) & (arr < hi))"
+    },
+    {
+      "file": "lega/datacheck/tokens.py",
+      "line": 241,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "repeats = np.sum(arr[1:] == arr[:-1])"
+    },
+    {
+      "file": "lega/datacheck/tokens.py",
+      "line": 250,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "avg_local_uniqueness = float(np.mean(local_unique)) / window"
+    },
+    {
+      "file": "lega/datacheck/tokens.py",
+      "line": 680,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "return float(np.sum(a * np.log2(a / b)))"
+    },
+    {
+      "file": "lega/design/budget.py",
+      "line": 443,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[budget] 读取配置失败：{e}\", file=sys.stderr)"
+    },
+    {
+      "file": "lega/design/budget.py",
+      "line": 446,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[budget] 配置顶层必须是对象\", file=sys.stderr)"
+    },
+    {
+      "file": "lega/design/budget.py",
+      "line": 461,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[budget] 无法确定变体集合，请显式 --variants\", file=sys.stderr)"
+    },
+    {
+      "file": "lega/design/budget.py",
+      "line": 474,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[budget] 无法确定种子集合，请显式 --seeds\", file=sys.stderr)"
+    },
+    {
+      "file": "lega/design/budget.py",
+      "line": 515,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[budget] 生成失败：{e}\", file=sys.stderr)"
+    },
+    {
+      "file": "lega/design/budget.py",
+      "line": 524,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[budget] 写入失败：{e}\", file=sys.stderr)"
+    },
+    {
+      "file": "lega/design/budget.py",
+      "line": 528,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/design/budget.py",
+      "line": 534,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/design/calibration.py",
+      "line": 738,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[calibration] 读取计划失败：{e}\", file=sys.stderr)"
+    },
+    {
+      "file": "lega/design/calibration.py",
+      "line": 745,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[calibration] 校准失败：{e}\", file=sys.stderr)"
+    },
+    {
+      "file": "lega/design/calibration.py",
+      "line": 753,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[calibration] 写入失败：{e}\", file=sys.stderr)"
+    },
+    {
+      "file": "lega/design/calibration.py",
+      "line": 756,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[calibration] {check['status']}: {check['detail']}\")"
+    },
+    {
+      "file": "lega/design/calibration.py",
+      "line": 758,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/design/conformance.py",
+      "line": 1613,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[design] 读取配置失败：{e}\", file=sys.stderr)"
+    },
+    {
+      "file": "lega/design/conformance.py",
+      "line": 1616,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[design] 配置顶层必须是对象\", file=sys.stderr)"
+    },
+    {
+      "file": "lega/design/conformance.py",
+      "line": 1624,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[design] 没有可用变体（请显式 --variants）\", file=sys.stderr)"
+    },
+    {
+      "file": "lega/design/conformance.py",
+      "line": 1655,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/design/conformance.py",
+      "line": 1677,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[design] 计划生成失败：{e}\", file=sys.stderr)"
+    },
+    {
+      "file": "lega/design/conformance.py",
+      "line": 1681,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/design/conformance.py",
+      "line": 1687,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[design] {c['status']}: {c['title']} — {c['detail']}\")"
+    },
+    {
+      "file": "lega/design/pilot.py",
+      "line": 825,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[pilot] 读取配置失败：{e}\", file=sys.stderr)"
+    },
+    {
+      "file": "lega/design/pilot.py",
+      "line": 855,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[pilot] 非法种子 {part!r}\", file=sys.stderr)"
+    },
+    {
+      "file": "lega/design/pilot.py",
+      "line": 885,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[pilot] 写入失败：{e}\", file=sys.stderr)"
+    },
+    {
+      "file": "lega/design/pilot.py",
+      "line": 888,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/design/pilot.py",
+      "line": 894,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/design/pilot.py",
+      "line": 899,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[pilot] fail: {problem}\")"
+    },
+    {
+      "file": "lega/design/pilot.py",
+      "line": 901,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[pilot] warn: {warning}\")"
+    },
+    {
+      "file": "lega/design/planning.py",
+      "line": 376,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'train_tokens' without visible zero-check",
+      "suggestion": "Add guard: 'train_tokens = max(train_tokens, 1e-8)' or check before division",
+      "code_context": "tokens_seen / train_tokens if tokens_seen is not None and train_tokens else None"
+    },
+    {
+      "file": "lega/design/power.py",
+      "line": 318,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'z' without visible zero-check",
+      "suggestion": "Add guard: 'z = max(z, 1e-8)' or check before division",
+      "code_context": "out = effect * (root_n / z)"
+    },
+    {
+      "file": "lega/design/power.py",
+      "line": 191,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "pw = float(np.mean(np.abs(t) >= tcrit))"
+    },
+    {
+      "file": "lega/design/power.py",
+      "line": 357,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "return float(np.sum(weights * vals) * math.exp(shift))"
+    },
+    {
+      "file": "lega/doc_strata.py",
+      "line": 185,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "cross_mean = float(np.mean(cross_diffs))"
+    },
+    {
+      "file": "lega/doc_strata.py",
+      "line": 186,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "aligned_mean = float(np.mean(aligned_diffs))"
+    },
+    {
+      "file": "lega/dose_response.py",
+      "line": 434,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'base_ppl' without visible zero-check",
+      "suggestion": "Add guard: 'base_ppl = max(base_ppl, 1e-8)' or check before division",
+      "code_context": "best_ppl / base_ppl"
+    },
+    {
+      "file": "lega/dose_response.py",
+      "line": 367,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "ss_res = float(np.sum((y - pred) ** 2))"
+    },
+    {
+      "file": "lega/dose_response.py",
+      "line": 368,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "ss_tot = float(np.sum((y - y.mean()) ** 2))"
+    },
+    {
+      "file": "lega/dose_response.py",
+      "line": 520,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/dose_response.py",
+      "line": 525,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/dose_response.py",
+      "line": 772,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/dose_response.py",
+      "line": 778,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"  - {name}: 不适用（{rec.get('reason')}）\")"
+    },
+    {
+      "file": "lega/dose_response.py",
+      "line": 781,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/dose_response.py",
+      "line": 786,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[dose] -> {args.out}\")"
+    },
+    {
+      "file": "lega/evaluate.py",
+      "line": 257,
+      "severity": "info",
+      "category": "softmax_check",
+      "description": "Softmax call detected - verify temperature scaling is appropriate",
+      "suggestion": "",
+      "code_context": "logp = F.log_softmax(logits, dim=-1)"
+    },
+    {
+      "file": "lega/evaluate.py",
+      "line": 115,
+      "severity": "critical",
+      "category": "eval_usage",
+      "description": "eval() is dangerous - code injection risk",
+      "suggestion": "Use ast.literal_eval or explicit parsing",
+      "code_context": "model.eval()"
+    },
+    {
+      "file": "lega/evaluate.py",
+      "line": 699,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/evaluate.py",
+      "line": 704,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/evaluate.py",
+      "line": 735,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/evaluate.py",
+      "line": 766,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/evaluate.py",
+      "line": 773,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/evaluate.py",
+      "line": 802,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[eval] 警告：{cfg_path} 不是 JSON 对象，按缺失配置处理\")"
+    },
+    {
+      "file": "lega/evaluate.py",
+      "line": 810,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/evaluate.py",
+      "line": 827,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[eval] 全量窗口评测：{eval_iters} 个不重叠窗口\")"
+    },
+    {
+      "file": "lega/evaluate.py",
+      "line": 866,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/evaluate.py",
+      "line": 877,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/evaluate.py",
+      "line": 918,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/evaluate.py",
+      "line": 1004,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/evaluate.py",
+      "line": 1116,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/evaluate.py",
+      "line": 1139,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/evaluate.py",
+      "line": 1165,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/evaluate.py",
+      "line": 1169,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[eval] 警告：最差窗口转储失败（{e}）\")"
+    },
+    {
+      "file": "lega/evaluate.py",
+      "line": 1180,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/evaluate.py",
+      "line": 1195,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/evaluate.py",
+      "line": 1204,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/evaluate.py",
+      "line": 1219,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[eval] {res['variant']}: val_ppl=null（验证损失非有限）-> {args.out}\")"
+    },
+    {
+      "file": "lega/evaluate.py",
+      "line": 1221,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[eval] {res['variant']}: val_ppl={ppl:.3f} -> {args.out}\")"
+    },
+    {
+      "file": "lega/experiment.py",
+      "line": 1101,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(json.dumps(report, ensure_ascii=False, indent=2))"
+    },
+    {
+      "file": "lega/experiment.py",
+      "line": 1103,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/experiment.py",
+      "line": 1108,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/factorial.py",
+      "line": 218,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'total' without visible zero-check",
+      "suggestion": "Add guard: 'total = max(total, 1e-8)' or check before division",
+      "code_context": "if max_phi > 0 and max_phi / total > 1e300:"
+    },
+    {
+      "file": "lega/factorial.py",
+      "line": 231,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'total' without visible zero-check",
+      "suggestion": "Add guard: 'total = max(total, 1e-8)' or check before division",
+      "code_context": "share = f / total"
+    },
+    {
+      "file": "lega/factorial.py",
+      "line": 225,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'total' without visible zero-check",
+      "suggestion": "Add guard: 'total = max(total, 1e-8)' or check before division",
+      "code_context": "if any(abs(fv) / total > 1e15 for fv in phi.values()):"
+    },
+    {
+      "file": "lega/heterogeneity.py",
+      "line": 109,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'tiny' without visible zero-check",
+      "suggestion": "Add guard: 'tiny = max(tiny, 1e-8)' or check before division",
+      "code_context": "c = 1.0 / tiny"
+    },
+    {
+      "file": "lega/heterogeneity.py",
+      "line": 97,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'a' without visible zero-check",
+      "suggestion": "Add guard: 'a = max(a, 1e-8)' or check before division",
+      "code_context": "term = 1.0 / a"
+    },
+    {
+      "file": "lega/heterogeneity.py",
+      "line": 110,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'b' without visible zero-check",
+      "suggestion": "Add guard: 'b = max(b, 1e-8)' or check before division",
+      "code_context": "d = 1.0 / b if abs(b) > tiny else 1.0 / tiny"
+    },
+    {
+      "file": "lega/heterogeneity.py",
+      "line": 110,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'tiny' without visible zero-check",
+      "suggestion": "Add guard: 'tiny = max(tiny, 1e-8)' or check before division",
+      "code_context": "d = 1.0 / b if abs(b) > tiny else 1.0 / tiny"
+    },
+    {
+      "file": "lega/heterogeneity.py",
+      "line": 121,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'd' without visible zero-check",
+      "suggestion": "Add guard: 'd = max(d, 1e-8)' or check before division",
+      "code_context": "d = 1.0 / d"
+    },
+    {
+      "file": "lega/heterogeneity.py",
+      "line": 118,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'c' without visible zero-check",
+      "suggestion": "Add guard: 'c = max(c, 1e-8)' or check before division",
+      "code_context": "c = b + an / c"
+    },
+    {
+      "file": "lega/heterogeneity.py",
+      "line": 609,
+      "severity": "info",
+      "category": "no_multiple_testing",
+      "description": "P-value computed without visible multiple testing correction",
+      "suggestion": "Consider Bonferroni, Holm, or FDR correction if multiple hypotheses tested",
+      "code_context": "qp_values.append(qp)"
+    },
+    {
+      "file": "lega/heterogeneity.py",
+      "line": 631,
+      "severity": "warning",
+      "category": "mean_empty_list",
+      "description": "np.mean on list comprehension - may fail if list is empty",
+      "suggestion": "Add check for empty list before computing mean",
+      "code_context": "np.mean([_sign(v) == sign for v in pooled_values])"
+    },
+    {
+      "file": "lega/heterogeneity.py",
+      "line": 523,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "mean = float(np.mean(col))"
+    },
+    {
+      "file": "lega/heterogeneity.py",
+      "line": 525,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "sd = float(np.std(col, ddof=1)) if n_seeds >= 2 else None"
+    },
+    {
+      "file": "lega/heterogeneity.py",
+      "line": 575,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "mean = float(np.mean(col))"
+    },
+    {
+      "file": "lega/heterogeneity.py",
+      "line": 576,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "sd = float(np.std(col, ddof=1))"
+    },
+    {
+      "file": "lega/heterogeneity.py",
+      "line": 623,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "float(np.mean(np.asarray(i2_values) >= 0.5)) if i2_values else None"
+    },
+    {
+      "file": "lega/heterogeneity.py",
+      "line": 631,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "np.mean([_sign(v) == sign for v in pooled_values])"
+    },
+    {
+      "file": "lega/hypotheses.py",
+      "line": 753,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(json.dumps(report, ensure_ascii=False, indent=2))"
+    },
+    {
+      "file": "lega/hypotheses.py",
+      "line": 762,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/hypotheses.py",
+      "line": 769,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"  - {p}\")"
+    },
+    {
+      "file": "lega/hypotheses.py",
+      "line": 771,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"  ⚠ {w}\")"
+    },
+    {
+      "file": "lega/hypotheses.py",
+      "line": 777,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/hypotheses.py",
+      "line": 784,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/hypotheses.py",
+      "line": 789,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"✅ 无需升级：{up['reason']}\" f\"（摘要 {up['sha256']}）\")"
+    },
+    {
+      "file": "lega/hypotheses.py",
+      "line": 792,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/hypotheses.py",
+      "line": 798,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"⛔ {e}\")"
+    },
+    {
+      "file": "lega/latency.py",
+      "line": 267,
+      "severity": "warning",
+      "category": "unseeded_random",
+      "description": "Torch random operation without nearby seed",
+      "suggestion": "Set torch.manual_seed() for reproducibility",
+      "code_context": "x = torch.randint(0, vocab, (batch_size, ctx), device=device,"
+    },
+    {
+      "file": "lega/latency.py",
+      "line": 325,
+      "severity": "warning",
+      "category": "unseeded_random",
+      "description": "Torch random operation without nearby seed",
+      "suggestion": "Set torch.manual_seed() for reproducibility",
+      "code_context": "x = torch.randint(0, vocab, (1, pf_len), device=device,"
+    },
+    {
+      "file": "lega/latency.py",
+      "line": 236,
+      "severity": "warning",
+      "category": "unseeded_random",
+      "description": "Torch random operation without nearby seed",
+      "suggestion": "Set torch.manual_seed() for reproducibility",
+      "code_context": "x = torch.randint(0, model.vocab_size, (1, ctx), device=device,"
+    },
+    {
+      "file": "lega/latency.py",
+      "line": 606,
+      "severity": "critical",
+      "category": "eval_usage",
+      "description": "eval() is dangerous - code injection risk",
+      "suggestion": "Use ast.literal_eval or explicit parsing",
+      "code_context": "model.eval()"
+    },
+    {
+      "file": "lega/latency.py",
+      "line": 637,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/latency.py",
+      "line": 683,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/latency.py",
+      "line": 723,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[latency] 完成 -> {args.out}\")"
+    },
+    {
+      "file": "lega/length_null.py",
+      "line": 187,
+      "severity": "info",
+      "category": "hardcoded_alpha",
+      "description": "Hardcoded alpha=0.05 - consider making configurable",
+      "suggestion": "Define alpha as a named constant or parameter",
+      "code_context": "\"length_independent\": (None if slope is None else bool(abs(slope) <= 0.05)),"
+    },
+    {
+      "file": "lega/length_null.py",
+      "line": 222,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[length_null] -> {args.out}\")"
+    },
+    {
+      "file": "lega/length_null.py",
+      "line": 224,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(text)"
+    },
+    {
+      "file": "lega/lengthcalib.py",
+      "line": 341,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "neg = float(np.mean(arr <= 0.0))"
+    },
+    {
+      "file": "lega/lengthcalib.py",
+      "line": 342,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "pos = float(np.mean(arr >= 0.0))"
+    },
+    {
+      "file": "lega/lengthcalib.py",
+      "line": 742,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[lengthcalib] -> {args.out}\")"
+    },
+    {
+      "file": "lega/lengthcalib.py",
+      "line": 744,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(json.dumps(payload, ensure_ascii=False, indent=2))"
+    },
+    {
+      "file": "lega/lengthcalib.py",
+      "line": 745,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/lengthcalib.py",
+      "line": 751,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/lengthppl.py",
+      "line": 322,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "(np.sum(np.abs(centered) >= abs(float(observed))) + 1.0) / (arr.size + 1.0)"
+    },
+    {
+      "file": "lega/lengthppl.py",
+      "line": 477,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "\"win_rate_shorter_better\": float(np.mean(np.asarray(deltas) < 0.0)),"
+    },
+    {
+      "file": "lega/lengthppl.py",
+      "line": 649,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "\"win_rate_candidate_better\": float(np.mean(values < 0.0)),"
+    },
+    {
+      "file": "lega/lengthppl.py",
+      "line": 1012,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[lengthppl] -> {args.out}\")"
+    },
+    {
+      "file": "lega/lengthppl.py",
+      "line": 1014,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(json.dumps(payload, ensure_ascii=False, indent=2))"
+    },
+    {
+      "file": "lega/lengthppl.py",
+      "line": 1015,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/lengthppl.py",
+      "line": 1024,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/missingness.py",
+      "line": 143,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'den' without visible zero-check",
+      "suggestion": "Add guard: 'den = max(den, 1e-8)' or check before division",
+      "code_context": "out = num / den"
+    },
+    {
+      "file": "lega/model.py",
+      "line": 189,
+      "severity": "info",
+      "category": "softmax_check",
+      "description": "Softmax call detected - verify temperature scaling is appropriate",
+      "suggestion": "",
+      "code_context": "probs = torch.softmax(lcf, dim=-1, out=lcf)"
+    },
+    {
+      "file": "lega/model.py",
+      "line": 578,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n_heads' without visible zero-check",
+      "suggestion": "Add guard: 'n_heads = max(n_heads, 1e-8)' or check before division",
+      "code_context": "self.rope = RoPE(d_model // n_heads, block_size)  # d_model % n_heads == 0 已在上方 __init__ 入口校验"
+    },
+    {
+      "file": "lega/model.py",
+      "line": 749,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'T' without visible zero-check",
+      "suggestion": "Add guard: 'T = max(T, 1e-8)' or check before division",
+      "code_context": "rows = torch.arange(flat.size(0), device=flat.device) // T"
+    },
+    {
+      "file": "lega/model.py",
+      "line": 970,
+      "severity": "info",
+      "category": "softmax_check",
+      "description": "Softmax call detected - verify temperature scaling is appropriate",
+      "suggestion": "",
+      "code_context": "nxt = torch.multinomial(F.softmax(logits, dim=-1), 1)[:, 0]"
+    },
+    {
+      "file": "lega/model.py",
+      "line": 833,
+      "severity": "critical",
+      "category": "eval_usage",
+      "description": "eval() is dangerous - code injection risk",
+      "suggestion": "Use ast.literal_eval or explicit parsing",
+      "code_context": "self.eval()"
+    },
+    {
+      "file": "lega/model.py",
+      "line": 1184,
+      "severity": "critical",
+      "category": "eval_usage",
+      "description": "eval() is dangerous - code injection risk",
+      "suggestion": "Use ast.literal_eval or explicit parsing",
+      "code_context": "model.eval()"
+    },
+    {
+      "file": "lega/nested.py",
+      "line": 933,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/nested.py",
+      "line": 1022,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/nested.py",
+      "line": 1026,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/nested.py",
+      "line": 1092,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/nested.py",
+      "line": 1097,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[nested] ⚠ 干扰语料取自 test.txt 且访问账本写入失败\")"
+    },
+    {
+      "file": "lega/nested.py",
+      "line": 1099,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/nested.py",
+      "line": 1104,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[nested] ⚠ 未找到可用干扰语料；niah_corpus 将无有效样例\")"
+    },
+    {
+      "file": "lega/nested.py",
+      "line": 1106,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[nested] niah_corpus 干扰语料来源: {corpus_source}.txt\")"
+    },
+    {
+      "file": "lega/nested.py",
+      "line": 1160,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[nested] 完成 -> {args.out}\")"
+    },
+    {
+      "file": "lega/nested.py",
+      "line": 1162,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[nested] 设计自检: {checks}\")"
+    },
+    {
+      "file": "lega/nested.py",
+      "line": 1164,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[nested] 预测错误样本 {len(badcases)} 条已随结果落盘\")"
+    },
+    {
+      "file": "lega/ngram.py",
+      "line": 407,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'alpha' without visible zero-check",
+      "suggestion": "Add guard: 'alpha = max(alpha, 1e-8)' or check before division",
+      "code_context": "np.asarray(context, dtype=np.float64) / alpha + vocab_size,"
+    },
+    {
+      "file": "lega/ngram.py",
+      "line": 1061,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/ngram.py",
+      "line": 1066,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/ngram.py",
+      "line": 1097,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(text)"
+    },
+    {
+      "file": "lega/ngram.py",
+      "line": 1098,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/output_ablation.py",
+      "line": 72,
+      "severity": "info",
+      "category": "softmax_check",
+      "description": "Softmax call detected - verify temperature scaling is appropriate",
+      "suggestion": "",
+      "code_context": "logp = F.log_softmax(pred, dim=-1)"
+    },
+    {
+      "file": "lega/output_ablation.py",
+      "line": 224,
+      "severity": "info",
+      "category": "softmax_check",
+      "description": "Softmax call detected - verify temperature scaling is appropriate",
+      "suggestion": "",
+      "code_context": "logp = F.log_softmax(pred, dim=-1)"
+    },
+    {
+      "file": "lega/output_ablation.py",
+      "line": 260,
+      "severity": "critical",
+      "category": "eval_usage",
+      "description": "eval() is dangerous - code injection risk",
+      "suggestion": "Use ast.literal_eval or explicit parsing",
+      "code_context": "model.eval()"
+    },
+    {
+      "file": "lega/output_ablation.py",
+      "line": 291,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[output_ablation] -> {args.out}\")"
+    },
+    {
+      "file": "lega/output_ablation.py",
+      "line": 293,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(text)"
+    },
+    {
+      "file": "lega/pipeline/common.py",
+      "line": 2250,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"+\", \" \".join(cmd), flush=True)"
+    },
+    {
+      "file": "lega/pipeline/common.py",
+      "line": 2389,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[repro] ⚠ 失败终态写入 repro.json 失败（{e}）\")"
+    },
+    {
+      "file": "lega/pipeline/common.py",
+      "line": 2434,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[repro] ⚠ run 快照失败 {v}/seed{seed}: {e}\")"
+    },
+    {
+      "file": "lega/pipeline/common.py",
+      "line": 2531,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[repro] ⚠ 失败终态写入 repro.json 异常（{repro_err}）\")"
+    },
+    {
+      "file": "lega/pipeline/common.py",
+      "line": 2552,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[repro] ⚠ aborted 台账写入失败（{ledger_err}）；\" f\"原异常仍将抛出\")"
+    },
+    {
+      "file": "lega/pipeline/datacheck.py",
+      "line": 363,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/datacheck.py",
+      "line": 369,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/datacheck.py",
+      "line": 375,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/datacheck.py",
+      "line": 384,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/datacheck.py",
+      "line": 392,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/datacheck.py",
+      "line": 399,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/datacheck.py",
+      "line": 406,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/datacheck.py",
+      "line": 426,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[audit] {msg}\")"
+    },
+    {
+      "file": "lega/pipeline/datacheck.py",
+      "line": 429,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[audit] 受控变量自检通过：{checked} 个 run 的优化器/LR/步数等配置一致\")"
+    },
+    {
+      "file": "lega/pipeline/datacheck.py",
+      "line": 431,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/datacheck.py",
+      "line": 437,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/datacheck.py",
+      "line": 442,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/eval/__init__.py",
+      "line": 1,
+      "severity": "info",
+      "category": "missing_all",
+      "description": "__init__.py missing __all__ declaration",
+      "suggestion": "Add __all__ to explicitly define public API",
+      "code_context": ""
+    },
+    {
+      "file": "lega/pipeline/eval/curves.py",
+      "line": 40,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/eval/factorial.py",
+      "line": 340,
+      "severity": "warning",
+      "category": "mean_empty_list",
+      "description": "np.mean on list comprehension - may fail if list is empty",
+      "suggestion": "Add check for empty list before computing mean",
+      "code_context": "np.mean("
+    },
+    {
+      "file": "lega/pipeline/eval/factorial.py",
+      "line": 582,
+      "severity": "warning",
+      "category": "mean_empty_list",
+      "description": "np.mean on list comprehension - may fail if list is empty",
+      "suggestion": "Add check for empty list before computing mean",
+      "code_context": "np.mean("
+    },
+    {
+      "file": "lega/pipeline/eval/factorial.py",
+      "line": 316,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "total_mean = float(np.mean(totals)) if totals else None"
+    },
+    {
+      "file": "lega/pipeline/eval/factorial.py",
+      "line": 336,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "float(np.std(totals, ddof=1)) if len(totals) >= 2 else None"
+    },
+    {
+      "file": "lega/pipeline/eval/factorial.py",
+      "line": 340,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "np.mean("
+    },
+    {
+      "file": "lega/pipeline/eval/factorial.py",
+      "line": 557,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "total_mean = float(np.mean(totals)) if totals else None"
+    },
+    {
+      "file": "lega/pipeline/eval/factorial.py",
+      "line": 578,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "float(np.std(totals, ddof=1)) if len(totals) >= 2 else None"
+    },
+    {
+      "file": "lega/pipeline/eval/factorial.py",
+      "line": 582,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "np.mean("
+    },
+    {
+      "file": "lega/pipeline/eval/factorial.py",
+      "line": 1797,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[summary] 警告：注册假设文件不可读（{e}），跳过判定\")"
+    },
+    {
+      "file": "lega/pipeline/eval/factorial.py",
+      "line": 1800,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[summary] 警告：注册假设文件顶层不是 JSON 对象，跳过判定\")"
+    },
+    {
+      "file": "lega/pipeline/eval/factorial.py",
+      "line": 1803,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[summary] 警告：注册假设文件无 hypotheses 条目，跳过判定\")"
+    },
+    {
+      "file": "lega/pipeline/eval/stats.py",
+      "line": 151,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'ppl' without visible zero-check",
+      "suggestion": "Add guard: 'ppl = max(ppl, 1e-8)' or check before division",
+      "code_context": "rel = half / ppl * 100.0"
+    },
+    {
+      "file": "lega/pipeline/eval/stats.py",
+      "line": 1568,
+      "severity": "warning",
+      "category": "mean_empty_list",
+      "description": "np.mean on list comprehension - may fail if list is empty",
+      "suggestion": "Add check for empty list before computing mean",
+      "code_context": "float(np.mean([np.mean(v) for v in task_cell_diffs.values()]))"
+    },
+    {
+      "file": "lega/pipeline/eval/stats.py",
+      "line": 1231,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "task_means.append(float(np.mean(cell_means)))"
+    },
+    {
+      "file": "lega/pipeline/eval/stats.py",
+      "line": 1233,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "seed_means.append(float(np.mean(task_means)))"
+    },
+    {
+      "file": "lega/pipeline/eval/stats.py",
+      "line": 1235,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "reps.append(float(np.mean(seed_means)))"
+    },
+    {
+      "file": "lega/pipeline/eval/stats.py",
+      "line": 1304,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "task_means.append(float(np.mean(cell_means)))"
+    },
+    {
+      "file": "lega/pipeline/eval/stats.py",
+      "line": 1305,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "return float(np.mean(task_means)) if task_means else None"
+    },
+    {
+      "file": "lega/pipeline/eval/stats.py",
+      "line": 1310,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "observed = float(np.mean(observed_seed_macros))"
+    },
+    {
+      "file": "lega/pipeline/eval/stats.py",
+      "line": 1321,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "reps.append(float(np.mean(seed_macros)))"
+    },
+    {
+      "file": "lega/pipeline/eval/stats.py",
+      "line": 1330,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "ge = int(np.sum(np.abs(reps_arr - observed) >= abs(observed)))"
+    },
+    {
+      "file": "lega/pipeline/eval/stats.py",
+      "line": 1332,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "same_sign = float(np.mean((reps_arr > 0) == (observed > 0)))"
+    },
+    {
+      "file": "lega/pipeline/eval/stats.py",
+      "line": 1472,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "task_means.append(float(np.mean(cell_means)))"
+    },
+    {
+      "file": "lega/pipeline/eval/stats.py",
+      "line": 1473,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "seed_macros.append(float(np.mean(task_means)))"
+    },
+    {
+      "file": "lega/pipeline/eval/stats.py",
+      "line": 1474,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "reps.append(float(np.mean(seed_macros)))"
+    },
+    {
+      "file": "lega/pipeline/eval/stats.py",
+      "line": 1568,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "float(np.mean([np.mean(v) for v in task_cell_diffs.values()]))"
+    },
+    {
+      "file": "lega/pipeline/eval/stats.py",
+      "line": 1635,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "cluster_vals = [float(np.mean(v)) for v in cluster_sums.values() if v]"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 100,
+      "severity": "warning",
+      "category": "mean_empty_list",
+      "description": "np.mean on list comprehension - may fail if list is empty",
+      "suggestion": "Add check for empty list before computing mean",
+      "code_context": "obs_scaled = float(np.mean([d.mean() for d in arrays_scaled]))"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 106,
+      "severity": "warning",
+      "category": "mean_empty_list",
+      "description": "np.mean on list comprehension - may fail if list is empty",
+      "suggestion": "Add check for empty list before computing mean",
+      "code_context": "obs_median_scaled = float(np.mean([float(np.median(d)) for d in arrays_scaled]))"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 107,
+      "severity": "warning",
+      "category": "mean_empty_list",
+      "description": "np.mean on list comprehension - may fail if list is empty",
+      "suggestion": "Add check for empty list before computing mean",
+      "code_context": "obs_trimmed_scaled = float(np.mean([_trimmed_mean(d, 0.10) for d in arrays_scaled]))"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 108,
+      "severity": "warning",
+      "category": "mean_empty_list",
+      "description": "np.mean on list comprehension - may fail if list is empty",
+      "suggestion": "Add check for empty list before computing mean",
+      "code_context": "obs_win_rate = float(np.mean([float(np.mean(d < 0.0)) for d in arrays_scaled]))"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 109,
+      "severity": "warning",
+      "category": "mean_empty_list",
+      "description": "np.mean on list comprehension - may fail if list is empty",
+      "suggestion": "Add check for empty list before computing mean",
+      "code_context": "obs_loss_rate = float(np.mean([float(np.mean(d > 0.0)) for d in arrays_scaled]))"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 110,
+      "severity": "warning",
+      "category": "mean_empty_list",
+      "description": "np.mean on list comprehension - may fail if list is empty",
+      "suggestion": "Add check for empty list before computing mean",
+      "code_context": "obs_tie_rate = float(np.mean([float(np.mean(d == 0.0)) for d in arrays_scaled]))"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 113,
+      "severity": "warning",
+      "category": "mean_empty_list",
+      "description": "np.mean on list comprehension - may fail if list is empty",
+      "suggestion": "Add check for empty list before computing mean",
+      "code_context": "np.mean([float(np.quantile(d, q)) for d in arrays_scaled])"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 100,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "obs_scaled = float(np.mean([d.mean() for d in arrays_scaled]))"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 106,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "obs_median_scaled = float(np.mean([float(np.median(d)) for d in arrays_scaled]))"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 107,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "obs_trimmed_scaled = float(np.mean([_trimmed_mean(d, 0.10) for d in arrays_scaled]))"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 108,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "obs_win_rate = float(np.mean([float(np.mean(d < 0.0)) for d in arrays_scaled]))"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 109,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "obs_loss_rate = float(np.mean([float(np.mean(d > 0.0)) for d in arrays_scaled]))"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 110,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "obs_tie_rate = float(np.mean([float(np.mean(d == 0.0)) for d in arrays_scaled]))"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 113,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "np.mean([float(np.quantile(d, q)) for d in arrays_scaled])"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 133,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "wins.append(float(np.mean(sample < 0.0)))"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 134,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "reps_scaled[r] = float(np.mean(means))"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 135,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "reps_median_scaled[r] = float(np.mean(medians))"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 136,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "reps_trimmed_scaled[r] = float(np.mean(trimmed))"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 137,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "reps_win_rate[r] = float(np.mean(wins))"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 159,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "float(np.mean((reps_scaled > 0) == (obs_scaled > 0)))"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 191,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "wins.append(float(np.mean(sample < 0.0)))"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 192,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "block_reps_scaled[r] = float(np.mean(means))"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 193,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "block_reps_median_scaled[r] = float(np.mean(medians))"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 194,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "block_reps_trimmed_scaled[r] = float(np.mean(trimmed))"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 195,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "block_reps_win_rate[r] = float(np.mean(wins))"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 206,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "float(np.mean((block_reps_scaled > 0) == (obs_scaled > 0)))"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 220,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "if np.std(x) > 0 and np.std(y) > 0:"
+    },
+    {
+      "file": "lega/pipeline/eval/windows.py",
+      "line": 250,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "\"mean_lag1_autocorr\": (float(np.mean(lag1)) if lag1 else None),"
+    },
+    {
+      "file": "lega/pipeline/report/__init__.py",
+      "line": 1,
+      "severity": "info",
+      "category": "missing_all",
+      "description": "__init__.py missing __all__ declaration",
+      "suggestion": "Add __all__ to explicitly define public API",
+      "code_context": ""
+    },
+    {
+      "file": "lega/pipeline/report/sections.py",
+      "line": 2549,
+      "severity": "info",
+      "category": "hardcoded_alpha",
+      "description": "Hardcoded alpha=0.05 - consider making configurable",
+      "suggestion": "Define alpha as a named constant or parameter",
+      "code_context": "if isinstance(random_slope, float) and abs(random_slope) > 0.05:"
+    },
+    {
+      "file": "lega/pipeline/report/sections.py",
+      "line": 2564,
+      "severity": "info",
+      "category": "hardcoded_alpha",
+      "description": "Hardcoded alpha=0.05 - consider making configurable",
+      "suggestion": "Define alpha as a named constant or parameter",
+      "code_context": "if isinstance(slopes.get(m), float) and abs(slopes[m]) > 0.05"
+    },
+    {
+      "file": "lega/pipeline/report/sections.py",
+      "line": 2874,
+      "severity": "info",
+      "category": "hardcoded_alpha",
+      "description": "Hardcoded alpha=0.05 - consider making configurable",
+      "suggestion": "Define alpha as a named constant or parameter",
+      "code_context": "elif p < 0.05 and slope < 0:"
+    },
+    {
+      "file": "lega/pipeline/report/sections.py",
+      "line": 2876,
+      "severity": "info",
+      "category": "hardcoded_alpha",
+      "description": "Hardcoded alpha=0.05 - consider making configurable",
+      "suggestion": "Define alpha as a named constant or parameter",
+      "code_context": "elif p < 0.05 and slope > 0:"
+    },
+    {
+      "file": "lega/pipeline/report/summary.py",
+      "line": 675,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[run_all] ⚠ 单因素消融审计未通过：\" + \"；\".join(sf_audit[\"problems\"]))"
+    },
+    {
+      "file": "lega/pipeline/report/tables.py",
+      "line": 1643,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 154,
+      "severity": "info",
+      "category": "hardcoded_alpha",
+      "description": "Hardcoded alpha=0.05 - consider making configurable",
+      "suggestion": "Define alpha as a named constant or parameter",
+      "code_context": "if isinstance(random_slope, (int, float)) and abs(random_slope) > 0.05:"
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 114,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[length_null] 配置已禁用；汇总页将标注长度主张缺少零假设证据\")"
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 140,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 146,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 155,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 190,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 204,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[run_all] ⚠ n-gram 基线跳过：{e}\")"
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 521,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 541,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[run_all] 试点模式：评测固定在 val，不访问 test；本轮结果只用于\""
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 554,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 577,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 595,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[env] {env_gate['status']}: {env_gate['message']}\")"
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 597,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 652,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[run_all] 变体={variants}\")"
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 653,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[run_all] 种子={seeds}（{n_seeds} 个）tag={tag}\")"
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 656,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[run_all] jobs={jobs}（sanity/训练/评测/机制分析并发；--jobs 可覆盖）\")"
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 671,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 676,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 708,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 714,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 721,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 727,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[tuning] --skip_train：跳过基线调优（没有要训练的新 run）\")"
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 750,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 765,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 788,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 793,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 808,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[repro] 警告：无法计算数据指纹（{e}）\")"
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 818,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 823,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[design] ⚠ 数据身份不可用：设计计划无法绑定输入数据\")"
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 824,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 850,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 882,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 912,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 919,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 926,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 953,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 961,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 969,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 1100,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 1138,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[repro] 实验台账 run_id={run_id} -> {ledger}\")"
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 1153,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[run_all] sanity check 已跳过（--skip_sanity/--skip_train）\")"
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 1179,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"+\", \" \".join(cmd), flush=True)"
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 1188,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 1229,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[run_all] sanity check 全部通过: {', '.join(sanity.keys())}\")"
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 1307,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"+\", \" \".join(cmd), flush=True)"
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 1326,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 1362,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[badcase] 跳过 {fp}: {e}\")"
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 1372,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 1386,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[badcase] 跳过 {fp}: {e}\")"
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 1397,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 1414,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[ablate] 跳过 {v}/seed{seed}：找不到 checkpoint\")"
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 1436,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"+\", \" \".join(cmd), flush=True)"
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 1451,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[dose] 跳过 {v}/seed{seed}：找不到 checkpoint\")"
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 1475,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"+\", \" \".join(cmd), flush=True)"
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 1538,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 1547,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 1551,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 1647,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 1657,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 1681,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[repro] 实验台账已记录 completed（run_id={run_id}）-> {ledger}\")"
+    },
+    {
+      "file": "lega/pipeline/train.py",
+      "line": 1682,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"\\n[run_all] 全部完成；结果目录: {results_dir}\")"
+    },
+    {
+      "file": "lega/plots.py",
+      "line": 58,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/plots.py",
+      "line": 1233,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[plots] 未安装 matplotlib，跳过全部图表生成（不阻塞流水线）\")"
+    },
+    {
+      "file": "lega/plots.py",
+      "line": 1253,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[plots] {name} 生成失败: {e}\")"
+    },
+    {
+      "file": "lega/plots.py",
+      "line": 1257,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[plots] 已生成 {name}\")"
+    },
+    {
+      "file": "lega/plots.py",
+      "line": 1259,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[plots] {name} 跳过（结果文件不足）\")"
+    },
+    {
+      "file": "lega/plots.py",
+      "line": 1260,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[plots] 完成：{len(made)} 张图 -> {rdir}\")"
+    },
+    {
+      "file": "lega/postrun.py",
+      "line": 249,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/postrun.py",
+      "line": 260,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/postrun.py",
+      "line": 267,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/postrun.py",
+      "line": 380,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/probe.py",
+      "line": 341,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "return float(-np.mean(y * np.log(np.maximum(p, 1e-12)) + (1.0 - y) * np.log(1.0 - p)))"
+    },
+    {
+      "file": "lega/probe.py",
+      "line": 347,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "return float(np.mean((p - y) ** 2))"
+    },
+    {
+      "file": "lega/repro.py",
+      "line": 680,
+      "severity": "info",
+      "category": "while_true",
+      "description": "Infinite loop detected - verify exit condition exists",
+      "suggestion": "Ensure break/return exists in loop body",
+      "code_context": "while True:"
+    },
+    {
+      "file": "lega/repro.py",
+      "line": 2039,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(json.dumps(report, ensure_ascii=False, indent=2))"
+    },
+    {
+      "file": "lega/repro.py",
+      "line": 2041,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[repro] 环境与 lock 一致\")"
+    },
+    {
+      "file": "lega/repro.py",
+      "line": 2044,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[repro] 环境与 lock 不一致\")"
+    },
+    {
+      "file": "lega/repro.py",
+      "line": 2046,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[repro] 无法核对环境锁\")"
+    },
+    {
+      "file": "lega/repro.py",
+      "line": 2050,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(json.dumps(report, ensure_ascii=False, indent=2))"
+    },
+    {
+      "file": "lega/repro.py",
+      "line": 2052,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[repro] run 核验通过：{report['run_dir']}\")"
+    },
+    {
+      "file": "lega/repro.py",
+      "line": 2054,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/ruler.py",
+      "line": 663,
+      "severity": "info",
+      "category": "while_true",
+      "description": "Infinite loop detected - verify exit condition exists",
+      "suggestion": "Ensure break/return exists in loop body",
+      "code_context": "while True:"
+    },
+    {
+      "file": "lega/ruler.py",
+      "line": 1087,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/ruler.py",
+      "line": 1383,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/ruler.py",
+      "line": 1390,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[ruler] 跳过: {s}\")"
+    },
+    {
+      "file": "lega/ruler.py",
+      "line": 1549,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/ruler.py",
+      "line": 1554,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/ruler.py",
+      "line": 1645,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/ruler.py",
+      "line": 1651,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/ruler.py",
+      "line": 1656,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/ruler.py",
+      "line": 1662,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/ruler.py",
+      "line": 1667,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[ruler] niah_corpus 干扰语料来源: {corpus_source}.txt（held-out）\")"
+    },
+    {
+      "file": "lega/ruler.py",
+      "line": 1724,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[ruler] 完成 -> {args.out}\")"
+    },
+    {
+      "file": "lega/ruler.py",
+      "line": 1726,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/sample_efficiency.py",
+      "line": 224,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "float(np.mean(log_ratios)) if log_ratios else None"
+    },
+    {
+      "file": "lega/sanity.py",
+      "line": 101,
+      "severity": "critical",
+      "category": "eval_usage",
+      "description": "eval() is dangerous - code injection risk",
+      "suggestion": "Use ast.literal_eval or explicit parsing",
+      "code_context": "model.eval()"
+    },
+    {
+      "file": "lega/sanity.py",
+      "line": 647,
+      "severity": "critical",
+      "category": "eval_usage",
+      "description": "eval() is dangerous - code injection risk",
+      "suggestion": "Use ast.literal_eval or explicit parsing",
+      "code_context": "model.eval()"
+    },
+    {
+      "file": "lega/sanity.py",
+      "line": 788,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/sanity.py",
+      "line": 793,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/sanity.py",
+      "line": 883,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/sanity.py",
+      "line": 890,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/sanity.py",
+      "line": 939,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/sanity.py",
+      "line": 944,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/sanity.py",
+      "line": 955,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/sanity.py",
+      "line": 963,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[sanity] 结果 -> {args.out}\")"
+    },
+    {
+      "file": "lega/testreuse.py",
+      "line": 147,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'planned' without visible zero-check",
+      "suggestion": "Add guard: 'planned = max(planned, 1e-8)' or check before division",
+      "code_context": "report[\"look_adjusted_alpha\"] = float(alpha) / planned"
+    },
+    {
+      "file": "lega/testreuse.py",
+      "line": 187,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'planned' without visible zero-check",
+      "suggestion": "Add guard: 'planned = max(planned, 1e-8)' or check before division",
+      "code_context": "float(alpha) / planned"
+    },
+    {
+      "file": "lega/train.py",
+      "line": 1177,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'vl' without visible zero-check",
+      "suggestion": "Add guard: 'vl = max(vl, 1e-8)' or check before division",
+      "code_context": "out = (hi - lo) / 2.0 / vl"
+    },
+    {
+      "file": "lega/train.py",
+      "line": 1363,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n_heads' without visible zero-check",
+      "suggestion": "Add guard: 'n_heads = max(n_heads, 1e-8)' or check before division",
+      "code_context": "if (d_model // n_heads) % 2:  # d_model % n_heads == 0 validated above"
+    },
+    {
+      "file": "lega/train.py",
+      "line": 895,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'batch_windows' without visible zero-check",
+      "suggestion": "Add guard: 'batch_windows = max(batch_windows, 1e-8)' or check before division",
+      "code_context": "n_batches = (len(starts) + batch_windows - 1) // batch_windows"
+    },
+    {
+      "file": "lega/train.py",
+      "line": 970,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'gate_w_total' without visible zero-check",
+      "suggestion": "Add guard: 'gate_w_total = max(gate_w_total, 1e-8)' or check before division",
+      "code_context": "gate_frac_high = float(gate_high_acc.item()) / gate_w_total"
+    },
+    {
+      "file": "lega/train.py",
+      "line": 971,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'gate_w_total' without visible zero-check",
+      "suggestion": "Add guard: 'gate_w_total = max(gate_w_total, 1e-8)' or check before division",
+      "code_context": "gate_layer_mean = [float(x.item()) / gate_w_total for x in gate_layer_acc]"
+    },
+    {
+      "file": "lega/train.py",
+      "line": 581,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'med' without visible zero-check",
+      "suggestion": "Add guard: 'med = max(med, 1e-8)' or check before division",
+      "code_context": "spike_note = f\"（尖峰 ×{last / med:.0f}，**疑似梯度爆炸**）\""
+    },
+    {
+      "file": "lega/train.py",
+      "line": 1017,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'ctx' without visible zero-check",
+      "suggestion": "Add guard: 'ctx = max(ctx, 1e-8)' or check before division",
+      "code_context": "out[\"window_indices\"] = [int(i // ctx) for i in starts]"
+    },
+    {
+      "file": "lega/train.py",
+      "line": 158,
+      "severity": "critical",
+      "category": "eval_usage",
+      "description": "eval() is dangerous - code injection risk",
+      "suggestion": "Use ast.literal_eval or explicit parsing",
+      "code_context": "model.eval()"
+    },
+    {
+      "file": "lega/train.py",
+      "line": 682,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/train.py",
+      "line": 695,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/train.py",
+      "line": 699,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[train] 建议动作（按顺序）:\")"
+    },
+    {
+      "file": "lega/train.py",
+      "line": 701,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[train]   {a}\")"
+    },
+    {
+      "file": "lega/train.py",
+      "line": 831,
+      "severity": "critical",
+      "category": "eval_usage",
+      "description": "eval() is dangerous - code injection risk",
+      "suggestion": "Use ast.literal_eval or explicit parsing",
+      "code_context": "model.eval()"
+    },
+    {
+      "file": "lega/train.py",
+      "line": 1282,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/train.py",
+      "line": 1291,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/train.py",
+      "line": 1488,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/train.py",
+      "line": 1502,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/train.py",
+      "line": 1597,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[train] torch.compile 已启用\")"
+    },
+    {
+      "file": "lega/train.py",
+      "line": 1599,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[train] torch.compile 失败（回退 eager）: {e}\")"
+    },
+    {
+      "file": "lega/train.py",
+      "line": 1608,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/train.py",
+      "line": 1614,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/train.py",
+      "line": 1631,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[train] ⚠ 曲线可观测性: {_w}\")"
+    },
+    {
+      "file": "lega/train.py",
+      "line": 1652,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[train] WandB 已启动\")"
+    },
+    {
+      "file": "lega/train.py",
+      "line": 1654,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[train] WandB 启动失败（忽略，继续本地训练）: {e}\")"
+    },
+    {
+      "file": "lega/train.py",
+      "line": 1861,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/train.py",
+      "line": 1867,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[train] ⚠ {hint}\")"
+    },
+    {
+      "file": "lega/train.py",
+      "line": 2040,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/train.py",
+      "line": 2278,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/train.py",
+      "line": 2283,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[train] 完成: val_ppl={final_ppl:.3f} -> {out_dir}\")"
+    },
+    {
+      "file": "lega/tuning.py",
+      "line": 767,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[tuning] trial lr={lr:.3g} wd={wd:.3g} seed={s} -> {tdir}\")"
+    },
+    {
+      "file": "lega/tuning.py",
+      "line": 785,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[tuning]   {status}\")"
+    },
+    {
+      "file": "lega/tuning.py",
+      "line": 840,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/tuning.py",
+      "line": 891,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print("
+    },
+    {
+      "file": "lega/uncertainty.py",
+      "line": 93,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "ss_seed = float(n_units * np.sum((row_means - grand) ** 2))"
+    },
+    {
+      "file": "lega/uncertainty.py",
+      "line": 94,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "ss_unit = float(n_seeds * np.sum((col_means - grand) ** 2))"
+    },
+    {
+      "file": "lega/uncertainty.py",
+      "line": 96,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "ss_resid = float(np.sum(resid**2))"
+    },
+    {
+      "file": "lega/utils.py",
+      "line": 1204,
+      "severity": "info",
+      "category": "hardcoded_alpha",
+      "description": "Hardcoded alpha=0.05 - consider making configurable",
+      "suggestion": "Define alpha as a named constant or parameter",
+      "code_context": "while student_t_two_sided_p(hi, df) > 0.05:"
+    },
+    {
+      "file": "lega/utils.py",
+      "line": 1358,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'std_diff' without visible zero-check",
+      "suggestion": "Add guard: 'std_diff = max(std_diff, 1e-8)' or check before division",
+      "code_context": "d_z = mean_diff / std_diff"
+    },
+    {
+      "file": "lega/utils.py",
+      "line": 847,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'scale_y' without visible zero-check",
+      "suggestion": "Add guard: 'scale_y = max(scale_y, 1e-8)' or check before division",
+      "code_context": "xs, ys = x / scale_x, y / scale_y"
+    },
+    {
+      "file": "lega/utils.py",
+      "line": 969,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'qap' without visible zero-check",
+      "suggestion": "Add guard: 'qap = max(qap, 1e-8)' or check before division",
+      "code_context": "d = 1.0 - qab * x / qap"
+    },
+    {
+      "file": "lega/utils.py",
+      "line": 1024,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'a' without visible zero-check",
+      "suggestion": "Add guard: 'a = max(a, 1e-8)' or check before division",
+      "code_context": "return front * _betacf(a, b, x) / a"
+    },
+    {
+      "file": "lega/utils.py",
+      "line": 1025,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'b' without visible zero-check",
+      "suggestion": "Add guard: 'b = max(b, 1e-8)' or check before division",
+      "code_context": "return 1.0 - front * _betacf(b, a, 1.0 - x) / b"
+    },
+    {
+      "file": "lega/utils.py",
+      "line": 1210,
+      "severity": "info",
+      "category": "hardcoded_alpha",
+      "description": "Hardcoded alpha=0.05 - consider making configurable",
+      "suggestion": "Define alpha as a named constant or parameter",
+      "code_context": "if student_t_two_sided_p(mid, df) > 0.05:"
+    },
+    {
+      "file": "lega/utils.py",
+      "line": 1357,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'se' without visible zero-check",
+      "suggestion": "Add guard: 'se = max(se, 1e-8)' or check before division",
+      "code_context": "t = mean_diff / se"
+    },
+    {
+      "file": "lega/utils.py",
+      "line": 1164,
+      "severity": "warning",
+      "category": "log_without_clip",
+      "description": "log() called on variable without visible clipping (risk of log(0) or log(negative))",
+      "suggestion": "Use np.log(np.clip(x, 1e-10, None)) or similar",
+      "code_context": "log_Iy = math.log(2.0) + 0.5 * math.log(y) + log_B"
+    },
+    {
+      "file": "lega/utils.py",
+      "line": 1481,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'scale' without visible zero-check",
+      "suggestion": "Add guard: 'scale = max(scale, 1e-8)' or check before division",
+      "code_context": "means = (arr / scale)[idx].mean(axis=1) * scale"
+    },
+    {
+      "file": "lega/utils.py",
+      "line": 848,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "if np.std(xs) == 0 or np.std(ys) == 0:"
+    },
+    {
+      "file": "lega/utils.py",
+      "line": 1940,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "brier = float(np.mean((scores - labels) ** 2))"
+    },
+    {
+      "file": "lega/utils.py",
+      "line": 1941,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "brier_constant = float(np.mean((base_rate - labels) ** 2))"
+    },
+    {
+      "file": "lega/utils.py",
+      "line": 2014,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "within_score += (nb / max(n, 1)) * float(np.mean((gs - mean_score) ** 2))"
+    },
+    {
+      "file": "lega/utils.py",
+      "line": 2015,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "within_cov += (nb / max(n, 1)) * float(np.mean((gs - mean_score) * (gl - mean_label)))"
+    },
+    {
+      "file": "lega/utils.py",
+      "line": 2108,
+      "severity": "info",
+      "category": "nan_propagation",
+      "description": "NumPy aggregation - NaN values will propagate. Consider nanmean/nansum if NaN is possible",
+      "suggestion": "Use np.nanmean/np.nansum if data may contain NaN",
+      "code_context": "macro = float(np.mean(f1s)) if f1s else None"
+    }
+  ],
+  "fixes_applied": []
+}
