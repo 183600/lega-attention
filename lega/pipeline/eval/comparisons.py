@@ -538,7 +538,7 @@ def _render_equivalence_section(tests) -> list:
             f"{eq.get('label', '-')} | {_eq_sensitivity_str(eq)} |"
         )
     counts = {}
-    for t in rows:
+    for t in list(rows):
         status = (t.get("equivalence") or {}).get("status")
         counts[status] = counts.get(status, 0) + 1
     md.append("")

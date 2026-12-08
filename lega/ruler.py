@@ -662,7 +662,7 @@ def build_fwe(tok, ctx: int, rng: random.Random) -> Dict:
         k = 3
     while True:
         tokens: List[str] = []
-        for w in words:
+        for w in list(words):
             tokens.extend([w] * (k if w in freq else 2))
         rng.shuffle(tokens)
         lines = []

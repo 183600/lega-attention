@@ -1314,7 +1314,7 @@ def build_design_plan(
     # ---- 检查 4：登记假设的候选/参照变体都必须在计划矩阵内
     missing_hyps = []
     unmapped = []
-    for h in hyps:
+    for h in list(hyps):
         hid = h.get("id", "?")
         cand = h.get("candidate")
         ref = h.get("reference")
