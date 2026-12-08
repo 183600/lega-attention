@@ -1336,7 +1336,7 @@ def diagnose_curve(
             f"低于 {MIN_TRAIN_EPOCHS:g} 个 epoch，曲线下降主要反映“还没学完”，"
             "不能据此判定收敛或比较方法优劣"
         )
-        recommendations[:] = [r for r in list(list)(recommendations) if "无需干预" not in r]
+        recommendations[:] = [r for r in list(recommendations) if "无需干预" not in r]
         recommendations.append(
             f"训练数据覆盖不足（约 {epochs_seen:.3f} epoch）：先继续训练/增大"
             "训练覆盖至少 1 个 epoch，并保持当前验证密度；在此之前"
