@@ -693,6 +693,9 @@ def _summary_part_a(
         # log-PPL 差是两个有限 log 值之差，但 exp(Δ) 仍可能超出 float 上限
         # （例如候选 PPL=1e300、参照 PPL=1e-300）。比值不可表示时记为缺失，
         # 不能抛 OverflowError 让整份汇总失败；原始 log 差与 p 值仍保留。
+        # 即使 exp(Δ) 可表示，当 |Δ| > 20（exp(20) ≈ 4.85e8）时派生百分比
+        # 已无科学意义；按缺失处理，与 ablate.py 的 min(20, max(-20, delta)) 一致。
+        _PPL_LOG_CAP = 20.0
         ratio_overflow = False
         t["ppl_ratio"] = None
         if md is not None and math.isfinite(float(md)):
@@ -710,9 +713,14 @@ def _summary_part_a(
                 t["ppl_ratio_ci95"] = [math.exp(float(ci[0])), math.exp(float(ci[1]))]
             except OverflowError:
                 ratio_overflow = True
+        # 当比值本身有限但远超合理范围（|Δ| > 20）时，也标记为溢出
+        if md is not None and math.isfinite(float(md)) and abs(float(md)) > _PPL_LOG_CAP:
+            ratio_overflow = True
         t["ppl_ratio_overflow"] = bool(ratio_overflow)
         t["ppl_delta_pct"] = None
-        if t["ppl_ratio"] is not None:
+        # 只有未溢出且有限的比值才计算派生百分比；溢出时即使比值可表示
+        # 也按缺失处理，不能把 1e168 这类无意义的数字写进汇总表。
+        if t["ppl_ratio"] is not None and not ratio_overflow:
             delta_pct = (t["ppl_ratio"] - 1.0) * 100.0
             # exp(Δ) 本身可表示时，再乘 100 仍可能溢出；派生百分比按缺失
             # 处理，不能把 inf 写进 significance.json。
