@@ -627,11 +627,9 @@ def meta_analysis_from_seed_matrix(
     full_pooled = _safe_float(res.get("pooled_random"))
     if full_pooled is not None and abs(full_pooled) > 1e-12 and pooled_values:
         sign = _sign(full_pooled)
-        boot["prob_pooled_random_same_sign"] = float(
-            _list_temp = [_sign(v) == sign for v in pooled_values]
-            _result = np.mean(np.mean(_list_temp)) if _list_temp else float('nan')
-            _result)
-        )
+        _list_temp = [_sign(v) == sign for v in pooled_values]
+        _result = np.mean(_list_temp) if _list_temp else float('nan')
+        boot["prob_pooled_random_same_sign"] = float(_result)
     else:
         boot["prob_pooled_random_same_sign"] = None
     return res

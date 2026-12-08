@@ -97,28 +97,20 @@ def _window_bootstrap_stats(seed_diffs, n_resamples: int = 2000, seed: int = 0) 
         arrays_scaled = [d / scale for d in arrays]
     else:
         arrays_scaled = [np.zeros_like(d) for d in arrays]
-    _list_temp = [d.mean() for d in arrays_scaled]
-    _result = np.mean(np.mean(_list_temp)) if _list_temp else float('nan')
-    obs_scaled = float(_result))
+    obs_scaled = float(np.mean([d.mean() for d in arrays_scaled]))
     obs = float(obs_scaled * scale)
     if not math.isfinite(obs):
         return None
 
     quantile_levels = (0.10, 0.25, 0.50, 0.75, 0.90)
-    _temp_list_107 = [float(np.median(d)) for d in arrays_scaled]
-    np.mean(np.mean(_temp_list_107) if _temp_list_107 else float('nan')))
-    _temp_list_109 = [_trimmed_mean(d, 0.10) for d in arrays_scaled]
-    np.mean(np.mean(_temp_list_109) if _temp_list_109 else float('nan')))
-    _temp_list_111 = [float(np.mean(d < 0.0)) for d in arrays_scaled]
-    np.mean(np.mean(_temp_list_111) if _temp_list_111 else float('nan')))
-    _temp_list_113 = [float(np.mean(d > 0.0)) for d in arrays_scaled]
-    np.mean(np.mean(_temp_list_113) if _temp_list_113 else float('nan')))
-    _temp_list_115 = [float(np.mean(d == 0.0)) for d in arrays_scaled]
-    np.mean(np.mean(_temp_list_115) if _temp_list_115 else float('nan')))
+    obs_median_scaled = float(np.mean([float(np.median(d)) for d in arrays_scaled]))
+    obs_trimmed_scaled = float(np.mean([_trimmed_mean(d, 0.10) for d in arrays_scaled]))
+    obs_win_rate = float(np.mean([float(np.mean(d < 0.0)) for d in arrays_scaled]))
+    obs_loss_rate = float(np.mean([float(np.mean(d > 0.0)) for d in arrays_scaled]))
+    obs_tie_rate = float(np.mean([float(np.mean(d == 0.0)) for d in arrays_scaled]))
     obs_quantiles_scaled = {
         f"p{int(round(q * 100))}": float(
-            _temp_list_119 = [float(np.quantile(d, q)) for d in arrays_scaled]
-            np.mean(np.mean(_temp_list_119) if _temp_list_119 else float('nan'))
+            np.mean([float(np.quantile(d, q)) for d in arrays_scaled])
         )
         for q in quantile_levels
     }
