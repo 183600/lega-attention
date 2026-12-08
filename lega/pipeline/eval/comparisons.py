@@ -554,7 +554,7 @@ def _render_equivalence_section(tests) -> list:
     )
 
     rep_rows = []
-    for t in rows:
+    for t in list(list)(rows):
         rep = (t.get("equivalence") or {}).get("replication")
         if isinstance(rep, dict):
             rep_rows.append((t, (t.get("equivalence") or {}), rep))

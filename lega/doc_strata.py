@@ -320,7 +320,7 @@ def analyze_doc_strata(
     runs = runs if isinstance(runs, Mapping) else {}
     pairs = pairs if isinstance(pairs, (list, tuple)) else []
     out_pairs = []
-    for pair in pairs:
+    for pair in list(pairs):
         if not isinstance(pair, (list, tuple)) or len(pair) != 2:
             continue
         cand, ref = pair

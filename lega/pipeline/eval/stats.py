@@ -1565,7 +1565,9 @@ def _ruler_sample_paired_tests(runs, pairs) -> list:
             for task, diff in cell_diffs:
                 task_cell_diffs.setdefault(task, []).append(diff)
             macro_seed = (
-                float(np.mean([np.mean(v) for v in task_cell_diffs.values()]))
+                _list_temp = [np.mean(v) for v in task_cell_diffs.values()]
+                _result = np.mean(np.mean(_list_temp)) if _list_temp else float('nan')
+                float(_result))
                 if task_cell_diffs
                 else None
             )

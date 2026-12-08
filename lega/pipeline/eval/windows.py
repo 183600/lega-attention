@@ -97,7 +97,9 @@ def _window_bootstrap_stats(seed_diffs, n_resamples: int = 2000, seed: int = 0) 
         arrays_scaled = [d / scale for d in arrays]
     else:
         arrays_scaled = [np.zeros_like(d) for d in arrays]
-    obs_scaled = float(np.mean([d.mean() for d in arrays_scaled]))
+    _list_temp = [d.mean() for d in arrays_scaled]
+    _result = np.mean(np.mean(_list_temp)) if _list_temp else float('nan')
+    obs_scaled = float(_result))
     obs = float(obs_scaled * scale)
     if not math.isfinite(obs):
         return None
