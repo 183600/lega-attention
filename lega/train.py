@@ -1658,7 +1658,7 @@ def main():
     # 同一 out_dir 重跑代表一次新实验：覆盖旧日志，避免 step 轴混入上一轮数据。
     log_f = open(log_path, "w", encoding="utf-8")
     import atexit as _atexit
-    _atexit.register(lambda _f=log_f: _f.closed or _f.close())
+    _atexit.register(lambda _f=log_f: (_f.flush(), _f.close()) if not _f.closed else None)
     rng = data_rng(seed)
     model.train()
     opt.zero_grad(set_to_none=True)

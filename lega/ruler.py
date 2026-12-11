@@ -662,7 +662,7 @@ def build_fwe(tok, ctx: int, rng: random.Random) -> Dict:
         k = 3
     while True:
         tokens: List[str] = []
-        for w in words:
+        for w in list(words):
             tokens.extend([w] * (k if w in freq else 2))
         rng.shuffle(tokens)
         lines = []
@@ -673,7 +673,7 @@ def build_fwe(tok, ctx: int, rng: random.Random) -> Dict:
             break
         # 估算偏保守时的兜底：优先删掉部分低频词（不影响 top-10 结构）；
         # 低频词删完仍超长度空间则降低 k。
-        removable = [w for w in words if w not in freq]
+        removable = [w for w in list(words) if w not in freq]
         if removable:
             words.remove(removable[0])
         elif k > 3:

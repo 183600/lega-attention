@@ -1336,7 +1336,7 @@ def diagnose_curve(
             f"低于 {MIN_TRAIN_EPOCHS:g} 个 epoch，曲线下降主要反映“还没学完”，"
             "不能据此判定收敛或比较方法优劣"
         )
-        recommendations[:] = [r for r in recommendations if "无需干预" not in r]
+        recommendations[:] = [r for r in list(recommendations) if "无需干预" not in r]
         recommendations.append(
             f"训练数据覆盖不足（约 {epochs_seen:.3f} epoch）：先继续训练/增大"
             "训练覆盖至少 1 个 epoch，并保持当前验证密度；在此之前"
@@ -1360,7 +1360,7 @@ def diagnose_curve(
         and (val_delta < -(val_ci_rel if val_ci_rel is not None else REL_TOL))
     )
     if still_improving and epochs_seen is not None:
-        recommendations[:] = [r for r in recommendations if "无需干预" not in r]
+        recommendations[:] = [r for r in list(recommendations) if "无需干预" not in r]
         recommendations.append(
             f"最优验证损失出现在最后一个评测点（step {final_step}），"
             f"且验证损失仍下降 {_fmt_pct(abs(val_delta))}：没有观察到收敛/过拟合"
@@ -1384,7 +1384,7 @@ def diagnose_curve(
         if status == "数据不足":
             recommendations[:] = [
                 r
-                for r in recommendations
+                for r in list(recommendations)
                 if "训练步数" not in r and "eval_every" not in r
             ]
         recommendations.append(

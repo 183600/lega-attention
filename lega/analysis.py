@@ -1325,7 +1325,7 @@ def length_stratification_analysis(records: List[Dict], n_bins: int = 5) -> Dict
         return {}
     ctx_valid = ctx_vals[valid_mask]
     c_min, c_max = float(ctx_valid.min()), float(ctx_valid.max())
-    if c_min == c_max:
+    if abs(c_min - c_max) < 1e-12:  # tolerance for float equality
         # BUG FIX: mask must cover all records (length n_records), not just
         # the valid subset.  Previously used np.ones_like(ctx_valid) which is
         # shorter when NaN records exist, causing IndexError or wrong results.

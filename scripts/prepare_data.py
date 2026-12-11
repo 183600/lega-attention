@@ -165,7 +165,7 @@ def from_parquet(
     for split, files in HF_FILES.items():
 
         def _iter_lines(files=files):
-            for fn in files:
+            for fn in list(files):
                 dst = os.path.join(out_dir, fn)
                 url = f"{base}/{fn}"
                 entry = _download(
