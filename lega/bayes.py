@@ -132,7 +132,7 @@ def _mean_sd(values):
         return None
     peak = float(np.max(np.abs(arr)))
     if not math.isfinite(peak) or peak == 0.0:
-        return (0.0, 0.0) if (peak == 0.0 or peak == 0.0) else None
+        return (0.0, 0.0) if peak == 0.0 else None
     scaled = arr / peak
     mean = float(np.mean(scaled)) * peak
     sd = float(np.std(scaled, ddof=1)) * peak
