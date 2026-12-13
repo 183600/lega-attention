@@ -414,7 +414,7 @@ def _ce_chunk_size(vocab_size: int, device: torch.device, *, train: bool) -> int
             try:
                 total = torch.cuda.get_device_properties(device).total_memory
                 elems = min(max(total // 64, 33_554_432), elems)
-            except Exception:
+            except (RuntimeError, OSError, AttributeError):
                 import logging as _logging; _logging.warning("Suppressed exception in model.py:414", exc_info=True)
     return max(256, min(4096, elems // max(1, int(vocab_size))))
 
