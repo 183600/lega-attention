@@ -963,7 +963,7 @@ class GPT(nn.Module):
                 if greedy:
                     nxt = logits.argmax(dim=-1)
                 else:
-                    logits = logits / max(temperature, 1e-6)
+                    logits = logits / temperature
                     if top_k is not None:
                         v, _ = torch.topk(logits, min(top_k, logits.size(-1)))
                         logits[logits < v[:, [-1]]] = float("-inf")
