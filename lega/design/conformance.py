@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import numpy as np
+import sys
 from ._shared import _install as _shared_install
 
 _shared_install(globals())

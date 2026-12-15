@@ -1,4 +1,5 @@
 """一键流水线主流程编排（argparse、阶段调度与实验台账）。"""
+import sys
 
 from ._shared import _install as _shared_install
 
