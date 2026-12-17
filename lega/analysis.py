@@ -310,7 +310,7 @@ def collect_records(
                 if st.get("qterm") is not None:
                     packed.append(st["qterm"][r][:, qs:qe].float())
                 per_layer.append(torch.stack(packed))
-            merged_all = torch.stack(per_layer).cpu().numpy()  # (L, N, H, width)
+            merged_all = torch.stack(per_layer).detach().cpu().numpy()  # (L, N, H, width)
             # log_n 为 (width,)：逐层扩成 (H, width) 再堆进合并表会白白多拷
             # H 倍数据；单独整表堆叠一次转回设备（单次传输），消费时按层取。
             log_ns_all = (
